@@ -1,1 +1,419 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=/baixar/"><link rel="canonical" href="https://cambio.duriup.com.br/baixar/"><title>Duriup Câmbio</title></head><body><a href="/baixar/">Duriup Câmbio</a></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 1127 웹 배포 공동지시: cambio.duriup.com.br 첫 화면 "환율·IOF 계산기" 한 장.
+     원본은 이 파일. python site/build_site.py 가 site/index.html 로 복사한다.
+     계산식은 앱 calc/.../CambioCalculator.kt 와 같다(기준액 → 스프레드 → IOF). 시세·세율은 우리 서버 /v1/rates·/v1/config. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de câmbio e IOF — Duriup Câmbio</title>
+<meta name="description" content="Quanto você paga de verdade no dólar e no euro: cartão de crédito, cartão pré-pago, conta global ou dinheiro em espécie, com spread e IOF. Cripto com taxa da corretora. Grátis, sem cadastro.">
+<link rel="canonical" href="https://cambio.duriup.com.br/">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e7a46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Câmbio">
+<meta property="og:title" content="Calculadora de câmbio e IOF — Duriup Câmbio">
+<meta property="og:description" content="Quanto você paga de verdade no dólar, euro e cripto. Grátis.">
+<meta property="og:image" content="https://cambio.duriup.com.br/icons/icon-512.png">
+<style>
+:root{--bg:#f3f4f1;--card:#fff;--chip:#f3f4f1;--seg:#e6e8e3;--t1:#0b0f0d;--t2:#5b635e;--t3:#6b736e;--bd:#ebede8;--green:#0e7a46;--up:#0e6b3e;--upbg:#ddf3e6;--down:#b42318;--now:#1d4ed8;--nowbg:#eaf1ff;--warnbg:#fff1dc;--warn:#7a4100;--btn:#0b0f0d;--btnt:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--card:#161c19;--chip:#222a26;--seg:#1c2320;--t1:#f2f4f2;--t2:#aeb6b1;--t3:#949c97;--bd:#262e2a;--green:#5fd497;--up:#8fe3b5;--upbg:#1f3a2b;--down:#ff8a80;--now:#8ab4ff;--nowbg:#1a2433;--warnbg:#3a2b14;--warn:#ffc978;--btn:#f2f4f2;--btnt:#0b0f0d}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto;padding:16px 16px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--t1);font-size:17px}
+.brand img{width:34px;height:34px;border-radius:9px;background:#fff}
+.langs{display:flex;gap:4px}
+.langs button{border:1px solid var(--bd);background:var(--card);color:var(--t1);border-radius:8px;padding:5px 8px;font-weight:700;font-size:13px;cursor:pointer}
+.langs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+@media (prefers-color-scheme:dark){.langs button.on{color:#0b0f0d}}
+h1{font-size:22px;line-height:1.25;margin:18px 0 4px}
+.sub{color:var(--t2);margin:0 0 14px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-top:12px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate{background:var(--chip);border-radius:12px;padding:8px 10px;min-width:0}
+.rate b{display:block;font-size:12px;color:var(--t2);font-weight:600}
+.rate span{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rate i{display:block;font-style:normal;font-size:12px;font-variant-numeric:tabular-nums}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.stamp{color:var(--t3);font-size:12px;margin-top:8px}
+.seg{display:flex;background:var(--seg);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--t2);font-weight:700;font-size:14px;padding:8px 4px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--t1);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+label.f{display:block;font-size:13px;color:var(--t2);font-weight:600;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--bd);background:var(--chip);color:var(--t1);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.inp{display:flex;align-items:center;background:var(--chip);border-radius:12px;padding:0 12px;border:1px solid transparent}
+.inp:focus-within{border-color:var(--green)}
+.inp em{font-style:normal;color:var(--t2);font-weight:700;margin-right:6px}
+.inp input{flex:1;min-width:0;border:0;background:transparent;color:var(--t1);font:inherit;font-size:22px;font-weight:700;padding:10px 0;outline:none;font-variant-numeric:tabular-nums}
+.inp.small input{font-size:17px}
+.inp u{text-decoration:none;color:var(--t2);margin-left:6px}
+.hint{font-size:12px;color:var(--t3);margin-top:4px}
+.result{margin-top:16px;border-top:1px solid var(--bd);padding-top:14px}
+.total{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.extra{display:inline-block;margin-top:6px;background:var(--warnbg);color:var(--warn);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700}
+.lines{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--bd);font-variant-numeric:tabular-nums}
+.lines li span:first-child{color:var(--t2)}
+.need{color:var(--warn);background:var(--warnbg);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px}
+.note{font-size:12px;color:var(--t3);margin-top:12px}
+.err{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:10px;display:none}
+.app{display:flex;gap:12px;align-items:center}
+.app img{width:52px;height:52px;border-radius:12px;background:#fff;flex:none}
+.app p{margin:0;font-size:14px;color:var(--t2)}
+.app a.go{margin-left:auto;flex:none}
+a{color:var(--green)}
+.btn{display:inline-block;background:var(--btn);color:var(--btnt);text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px;border:0;cursor:pointer}
+.more{display:grid;gap:8px;margin-top:8px}
+.more a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--t1);background:var(--chip);border-radius:12px;padding:8px 10px}
+.more img{width:36px;height:36px;border-radius:9px;object-fit:cover;background:#fff;flex:none}
+.more small{display:block;color:var(--t2);font-size:13px;line-height:1.3}
+h2{font-size:16px;margin:0 0 4px}
+.ios{display:none}
+.ios ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.ios svg{vertical-align:-3px}
+footer{text-align:center;font-size:13px;color:var(--t3);margin-top:18px}
+footer a{color:var(--t2)}
+.strip{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:none}
+.strip a{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;text-decoration:none;color:var(--t1)}
+.strip img{width:40px;height:40px;border-radius:10px;object-fit:cover;background:#fff;flex:none}
+.strip b{display:block;font-size:14px}
+.strip small{display:block;color:var(--t2);font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip span.t{min-width:0;flex:1}
+.strip .ad{font-size:10px;color:var(--t3);border:1px solid var(--bd);border-radius:4px;padding:0 4px;flex:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="/"><img src="/icons/icon-192.png" alt="">Duriup Câmbio</a>
+  <div class="langs" id="langs"></div>
+</header>
+
+<h1 data-t="h1"></h1>
+<p class="sub" data-t="sub"></p>
+
+<div class="card">
+  <div class="rates" id="rates"></div>
+  <div class="stamp" id="stamp"></div>
+  <div class="err" id="err"></div>
+</div>
+
+<div class="card">
+  <div class="seg" id="mode">
+    <button data-m="usd">US$</button><button data-m="eur">€</button><button data-m="coin" data-t="crypto"></button>
+  </div>
+
+  <div id="fiat">
+    <label class="f" data-t="amountFx"></label>
+    <div class="inp"><em id="cur">US$</em><input id="amt" inputmode="decimal" autocomplete="off" value="100"></div>
+    <label class="f" data-t="how"></label>
+    <div class="chips" id="methods"></div>
+    <div id="presetBox"><label class="f" id="presetLabel"></label><div class="chips" id="presets"></div></div>
+    <div id="customBox"><label class="f" id="customLabel"></label>
+      <div class="inp small"><em id="customPre"></em><input id="custom" inputmode="decimal" autocomplete="off"><u id="customSuf"></u></div>
+      <div class="hint" id="customHint"></div></div>
+  </div>
+
+  <div id="coinBox">
+    <label class="f" data-t="coin"></label>
+    <div class="chips" id="coins"></div>
+    <label class="f" data-t="invest"></label>
+    <div class="inp"><em>R$</em><input id="inv" inputmode="decimal" autocomplete="off" value="1000"></div>
+    <label class="f" data-t="exchange"></label>
+    <div class="chips" id="exchanges"></div>
+    <div id="feeBox"><label class="f" data-t="feeLabel"></label>
+      <div class="inp small"><input id="fee" inputmode="decimal" autocomplete="off"><u>%</u></div></div>
+  </div>
+
+  <div class="result" id="result"></div>
+  <p class="note" data-t="disclaimer"></p>
+</div>
+
+<div class="card">
+  <div class="app">
+    <img src="/icons/icon-192.png" alt="">
+    <div><h2 data-t="appTitle"></h2><p data-t="appText"></p></div>
+  </div>
+  <p style="margin:10px 0 0"><a class="btn" href="/baixar/" id="appLink" data-t="appBtn"></a></p>
+</div>
+
+<div class="card ios" id="ios">
+  <h2 data-t="iosTitle"></h2>
+  <ol>
+    <li><span data-t="ios1"></span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg></li>
+    <li data-t="ios2"></li>
+    <li data-t="ios3"></li>
+  </ol>
+</div>
+
+<div class="card" id="moreCard" style="display:none">
+  <h2 data-t="moreTitle"></h2>
+  <div class="more" id="more"></div>
+</div>
+
+<div class="card">
+  <h2 data-t="fbTitle"></h2>
+  <p style="margin:4px 0 10px;font-size:14px;color:var(--t2)" data-t="fbText"></p>
+  <a class="btn" id="fb" data-t="fbBtn"></a>
+</div>
+
+<footer>
+  <a href="/baixar/" data-t="about"></a> · <a id="priv" href="/privacidade/" data-t="privacy"></a> · <a href="mailto:contato@duriup.com.br">contato@duriup.com.br</a><br>
+  <span data-t="source"></span>
+</footer>
+</main>
+
+<div class="strip" id="strip"></div>
+
+<script>
+(function(){
+var API = "https://duriup-cambio.duriup-cambio-server.workers.dev";
+var LANGS = [["pt","pt-BR","PT"],["es","es","ES"],["en","en","EN"],["ko","ko","KO"],["zh","zh-Hans","中文"]];
+var T = {
+ pt:{h1:"Calculadora de câmbio e IOF",sub:"Quanto você paga de verdade no dólar, no euro e em cripto — com spread, IOF e taxas.",crypto:"Cripto",
+  amountFx:"Quanto você vai gastar",how:"Como você vai pagar",card:"Cartão de crédito",prepaid:"Cartão pré-pago",global:"Conta global",cash:"Dinheiro (casa de câmbio)",
+  bank:"Seu banco",account:"Sua conta",prepaidCard:"Seu cartão",spreadL:"Spread do seu banco",spreadHint:"Veja na fatura ou no app do banco. Ex.: 4",
+  cashL:"Cotação que a casa de câmbio te deu",cashHint:"Vazio = dólar turismo de agora",loadL:"Cotação de recarga do cartão",loadHint:"A cotação que aparece no app do cartão",
+  total:"Você paga",base:"Valor na cotação",spread:"Spread",iof:"IOF",eff:"Cotação efetiva",extra:"{p} acima do dólar comercial",extraE:"{p} acima do euro comercial",
+  needSpread:"Digite o spread do seu banco para calcular.",needRate:"Digite a cotação para calcular.",needFee:"Digite a taxa da corretora.",
+  coin:"Moeda",invest:"Quanto você vai investir",exchange:"Corretora",feeLabel:"Taxa da corretora",other:"Outro",otherF:"Outra",
+  receive:"Você recebe",price:"Preço",feeAmt:"Taxa",
+  usd:"Dólar",usdT:"Dólar turismo",eur:"Euro",updated:"Atualizado {t}",delayed:"Mercado fechado — última cotação",offline:"Sem conexão com o servidor. Tente de novo em instantes.",
+  disclaimer:"Estimativa de referência com a cotação de venda de agora. O valor final depende do seu banco no dia da compra. Não é recomendação de investimento.",
+  appTitle:"Também como app (Android)",appText:"Alertas de preço, resumo da manhã, widgets e preço médio de cripto.",appBtn:"Saiba mais",
+  iosTitle:"Instale no iPhone",ios1:"Toque em Compartilhar",ios2:"Escolha \"Adicionar à Tela de Início\"",ios3:"Toque em Adicionar — pronto, vira um app",
+  moreTitle:"Mais da Duriup",fbTitle:"Mande sua opinião",fbText:"Faltou algum banco, moeda ou função? Conte para a gente — lemos tudo.",fbBtn:"Enviar opinião",
+  fbSubject:"Opinião — calculadora Duriup Câmbio",about:"Sobre o app",privacy:"Privacidade",source:"Cotações: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
+ es:{h1:"Calculadora de cambio e IOF",sub:"Cuánto pagas de verdad por el dólar, el euro y las cripto en Brasil — con spread, IOF y comisiones.",crypto:"Cripto",
+  amountFx:"Cuánto vas a gastar",how:"Cómo vas a pagar",card:"Tarjeta de crédito",prepaid:"Tarjeta prepago",global:"Cuenta global",cash:"Efectivo (casa de cambio)",
+  bank:"Tu banco",account:"Tu cuenta",prepaidCard:"Tu tarjeta",spreadL:"Spread de tu banco",spreadHint:"Míralo en la factura o en la app del banco. Ej.: 4",
+  cashL:"Cotización que te dio la casa de cambio",cashHint:"Vacío = dólar turismo de ahora",loadL:"Cotización de recarga de la tarjeta",loadHint:"La cotización que muestra la app de la tarjeta",
+  total:"Pagas",base:"Valor a la cotización",spread:"Spread",iof:"IOF",eff:"Cotización efectiva",extra:"{p} más que el dólar comercial",extraE:"{p} más que el euro comercial",
+  needSpread:"Escribe el spread de tu banco para calcular.",needRate:"Escribe la cotización para calcular.",needFee:"Escribe la comisión del exchange.",
+  coin:"Moneda",invest:"Cuánto vas a invertir",exchange:"Exchange",feeLabel:"Comisión del exchange",other:"Otro",otherF:"Otra",
+  receive:"Recibes",price:"Precio",feeAmt:"Comisión",
+  usd:"Dólar",usdT:"Dólar turismo",eur:"Euro",updated:"Actualizado {t}",delayed:"Mercado cerrado — última cotización",offline:"Sin conexión con el servidor. Inténtalo de nuevo en un momento.",
+  disclaimer:"Estimación de referencia con la cotización de venta actual. El valor final depende de tu banco el día de la compra. No es recomendación de inversión.",
+  appTitle:"También como app (Android)",appText:"Alertas de precio, resumen de la mañana, widgets y precio medio de cripto.",appBtn:"Más información",
+  iosTitle:"Instálala en el iPhone",ios1:"Toca Compartir",ios2:"Elige \"Añadir a pantalla de inicio\"",ios3:"Toca Añadir — listo, queda como app",
+  moreTitle:"Más de Duriup",fbTitle:"Envíanos tu opinión",fbText:"¿Falta algún banco, moneda o función? Cuéntanos — leemos todo.",fbBtn:"Enviar opinión",
+  fbSubject:"Opinión — calculadora Duriup Câmbio",about:"Sobre la app",privacy:"Privacidad",source:"Cotizaciones: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
+ en:{h1:"Exchange rate and IOF calculator",sub:"What you really pay for dollars, euros and crypto in Brazil — with spread, IOF and fees.",crypto:"Crypto",
+  amountFx:"How much you will spend",how:"How you will pay",card:"Credit card",prepaid:"Prepaid card",global:"Global account",cash:"Cash (exchange office)",
+  bank:"Your bank",account:"Your account",prepaidCard:"Your card",spreadL:"Your bank's spread",spreadHint:"See your statement or bank app. E.g. 4",
+  cashL:"Rate the exchange office gave you",cashHint:"Empty = current tourist dollar",loadL:"Card top-up rate",loadHint:"The rate shown in the card app",
+  total:"You pay",base:"Amount at the rate",spread:"Spread",iof:"IOF",eff:"Effective rate",extra:"{p} above the commercial dollar",extraE:"{p} above the commercial euro",
+  needSpread:"Enter your bank's spread to calculate.",needRate:"Enter the rate to calculate.",needFee:"Enter the broker fee.",
+  coin:"Coin",invest:"How much you will invest",exchange:"Broker",feeLabel:"Broker fee",other:"Other",otherF:"Other",
+  receive:"You receive",price:"Price",feeAmt:"Fee",
+  usd:"Dollar",usdT:"Tourist dollar",eur:"Euro",updated:"Updated {t}",delayed:"Market closed — last rate",offline:"Can't reach the server. Try again in a moment.",
+  disclaimer:"Reference estimate using the current selling rate. The final amount depends on your bank on the day. Not investment advice.",
+  appTitle:"Also as an app (Android)",appText:"Price alerts, morning summary, widgets and crypto average price.",appBtn:"Learn more",
+  iosTitle:"Install on iPhone",ios1:"Tap Share",ios2:"Choose \"Add to Home Screen\"",ios3:"Tap Add — done, it works like an app",
+  moreTitle:"More from Duriup",fbTitle:"Send us feedback",fbText:"Missing a bank, coin or feature? Tell us — we read everything.",fbBtn:"Send feedback",
+  fbSubject:"Feedback — Duriup Câmbio calculator",about:"About the app",privacy:"Privacy",source:"Rates: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
+ ko:{h1:"환율·IOF 계산기",sub:"브라질에서 달러·유로·코인을 살 때 실제로 내는 돈 — 스프레드·IOF·수수료 포함.",crypto:"코인",
+  amountFx:"쓸 금액",how:"결제 방법",card:"신용카드",prepaid:"선불카드",global:"글로벌 계좌",cash:"현금(환전소)",
+  bank:"내 은행",account:"내 계좌",prepaidCard:"내 카드",spreadL:"내 은행 스프레드",spreadHint:"카드 명세서나 은행 앱에서 확인. 예: 4",
+  cashL:"환전소에서 받은 시세",cashHint:"비우면 지금 여행자 달러 시세",loadL:"카드 충전 시세",loadHint:"카드 앱에 찍힌 시세",
+  total:"내는 돈",base:"시세로 바꾼 금액",spread:"스프레드",iof:"IOF",eff:"실제 시세",extra:"상업 달러보다 {p} 더",extraE:"상업 유로보다 {p} 더",
+  needSpread:"은행 스프레드를 넣으면 계산합니다.",needRate:"시세를 넣으면 계산합니다.",needFee:"거래소 수수료를 넣어 주세요.",
+  coin:"코인",invest:"투자 금액",exchange:"거래소",feeLabel:"거래소 수수료",other:"기타",otherF:"기타",
+  receive:"받는 수량",price:"가격",feeAmt:"수수료",
+  usd:"달러",usdT:"여행자 달러",eur:"유로",updated:"{t} 갱신",delayed:"장 마감 — 마지막 시세",offline:"서버에 연결되지 않습니다. 잠시 뒤 다시 해 보세요.",
+  disclaimer:"지금 매도 시세로 낸 참고용 추정치입니다. 최종 금액은 결제 당일 은행에 따라 다릅니다. 투자 권유가 아닙니다.",
+  appTitle:"앱으로도 있어요(안드로이드)",appText:"가격 알림, 아침 요약, 위젯, 코인 평균 단가.",appBtn:"자세히",
+  iosTitle:"아이폰에 설치하기",ios1:"공유 버튼 누르기",ios2:"\"홈 화면에 추가\" 고르기",ios3:"추가 누르기 — 앱처럼 열립니다",
+  moreTitle:"두리업의 다른 것",fbTitle:"의견 보내기",fbText:"없는 은행·코인·기능이 있나요? 알려 주세요 — 모두 읽습니다.",fbBtn:"의견 보내기",
+  fbSubject:"의견 — Duriup Câmbio 계산기",about:"앱 소개",privacy:"개인정보처리방침",source:"시세: AwesomeAPI · Binance · 브라질 중앙은행(PTAX)",ad:"Duriup"},
+ zh:{h1:"汇率与 IOF 计算器",sub:"在巴西买美元、欧元和加密货币实际要付多少钱——含价差、IOF 和手续费。",crypto:"加密货币",
+  amountFx:"要花多少",how:"支付方式",card:"信用卡",prepaid:"预付卡",global:"全球账户",cash:"现金（兑换处）",
+  bank:"你的银行",account:"你的账户",prepaidCard:"你的卡",spreadL:"你的银行价差",spreadHint:"可在账单或银行 App 中查看。例：4",
+  cashL:"兑换处给你的汇率",cashHint:"留空 = 当前旅游美元汇率",loadL:"卡充值汇率",loadHint:"卡 App 上显示的汇率",
+  total:"你需支付",base:"按汇率折算",spread:"价差",iof:"IOF",eff:"实际汇率",extra:"比商业美元高 {p}",extraE:"比商业欧元高 {p}",
+  needSpread:"输入银行价差即可计算。",needRate:"输入汇率即可计算。",needFee:"请输入交易所手续费。",
+  coin:"币种",invest:"投资金额",exchange:"交易所",feeLabel:"交易所手续费",other:"其他",otherF:"其他",
+  receive:"你将得到",price:"价格",feeAmt:"手续费",
+  usd:"美元",usdT:"旅游美元",eur:"欧元",updated:"{t} 更新",delayed:"休市 — 最新汇率",offline:"无法连接服务器，请稍后再试。",
+  disclaimer:"按当前卖出汇率计算的参考估算。最终金额取决于你的银行当天的汇率。不构成投资建议。",
+  appTitle:"也有 App（安卓）",appText:"价格提醒、早间摘要、小组件和加密货币平均成本。",appBtn:"了解更多",
+  iosTitle:"在 iPhone 上安装",ios1:"点按“分享”",ios2:"选择“添加到主屏幕”",ios3:"点按“添加”——像 App 一样打开",
+  moreTitle:"Duriup 的更多内容",fbTitle:"发送意见",fbText:"缺少某家银行、币种或功能？告诉我们——每条都会看。",fbBtn:"发送意见",
+  fbSubject:"意见 — Duriup Câmbio 计算器",about:"关于 App",privacy:"隐私政策",source:"行情：AwesomeAPI · Binance · 巴西央行（PTAX）",ad:"Duriup"}
+};
+// 앱 BuiltInFeeConfig 와 같은 내장값 — 서버 /v1/config 가 오면 덮어쓴다.
+var CFG = {iof:{card:0.035,prepaid:0.035,globalAccount:0.035,cash:0.035},
+ cardSpread:[{id:"nubank",name:"Nubank",spread:null},{id:"inter",name:"Inter",spread:null},{id:"itau",name:"Itaú",spread:0.055},{id:"bradesco",name:"Bradesco",spread:0.053},{id:"santander",name:"Santander",spread:0.06},{id:"bb",name:"Banco do Brasil",spread:0.04},{id:"caixa",name:"Caixa",spread:0.04},{id:"c6",name:"C6 Bank",spread:0.0525},{id:"mercadopago",name:"Mercado Pago",spread:0},{id:"custom",name:"",spread:null}],
+ globalAccountSpread:[{id:"nubank_global",name:"Nubank Global",spread:0},{id:"wise",name:"Wise",spread:0.008},{id:"inter_global",name:"Inter Global",spread:0.0099},{id:"c6_global",name:"C6 Global",spread:0.009},{id:"nomad",name:"Nomad",spread:0.02},{id:"custom",name:"",spread:null}],
+ prepaidSpread:[{id:"daycoval",name:"Daycoval Cartão Viagem",spread:0.04},{id:"custom",name:"",spread:null}],
+ exchangeFee:[{id:"binance",name:"Binance",taker:0.001},{id:"bitso",name:"Bitso",taker:0.001},{id:"foxbit",name:"Foxbit",taker:0.005},{id:"mercadobitcoin",name:"Mercado Bitcoin",taker:0.007},{id:"custom",name:"",taker:null}],
+ houseAds:[]};
+var COINS = [["btc","BTC"],["eth","ETH"],["sol","SOL"],["xrp","XRP"],["doge","DOGE"],["ltc","LTC"],["bnb","BNB"]];
+var METHODS = [["card","card","cardSpread","bank"],["prepaid","prepaid","prepaidSpread","prepaidCard"],["global","globalAccount","globalAccountSpread","account"],["cash","cash",null,null]];
+
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var st = {lang:"pt",mode:"usd",method:"card",preset:{card:"itau",prepaid:"daycoval",global:"wise"},coin:"btc",ex:"binance"};
+try{var saved=JSON.parse(ls("cambio.web")||"{}");for(var k in saved)st[k]=saved[k]}catch(e){}
+var q=new URLSearchParams(location.search).get("lang");
+if(q&&T[q])st.lang=q;else if(!ls("cambio.web")){var nl=(navigator.language||"pt").slice(0,2);if(T[nl])st.lang=nl}
+var rates=null;
+function save(){ls("cambio.web",JSON.stringify({lang:st.lang,mode:st.mode,method:st.method,preset:st.preset,coin:st.coin,ex:st.ex}))}
+function t(k){return (T[st.lang]&&T[st.lang][k])||T.pt[k]||""}
+
+// 숫자: 언어와 상관없이 R$ 1.234,56 (앱 BrFormat 과 같음)
+function nf(d){return new Intl.NumberFormat("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function brl(v){return "R$ "+nf(2).format(v)}
+function num(v,d){return nf(d).format(v)}
+function coinFmt(v){return nf(v>=1000?0:v>=10?2:4).format(v)}
+function pct(v){return nf(2).format(v*100)+"%"}
+// 입력: "1000,5" "1.000,50" "100.5" 모두 받는다
+function parse(s){s=String(s||"").trim().replace(/\s/g,"");if(!s)return null;
+ if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");
+ else if(/^\d+\.\d{1,2}$/.test(s)){} else s=s.replace(/\./g,"");
+ var v=Number(s);return isFinite(v)&&v>=0?v:null}
+
+function el(id){return document.getElementById(id)}
+function chip(label,on,fn){var b=document.createElement("button");b.type="button";b.textContent=label;if(on)b.className="on";b.onclick=fn;return b}
+
+function renderStatic(){
+ var lang=LANGS.filter(function(l){return l[0]==st.lang})[0];
+ document.documentElement.lang=lang[1];
+ el("langs").innerHTML="";
+ LANGS.forEach(function(l){var b=chip(l[2],l[0]==st.lang,function(){st.lang=l[0];save();renderAll()});el("langs").appendChild(b)});
+ document.querySelectorAll("[data-t]").forEach(function(n){n.textContent=t(n.getAttribute("data-t"))});
+ el("priv").href="/privacidade/?lang="+st.lang;
+ el("appLink").href="/baixar/?lang="+st.lang;
+ el("fb").href="mailto:contato@duriup.com.br?subject="+encodeURIComponent(t("fbSubject"));
+ document.querySelectorAll("#mode button").forEach(function(b){b.className=b.dataset.m==st.mode?"on":"";b.onclick=function(){st.mode=b.dataset.m;save();renderAll()}});
+}
+
+function renderRates(){
+ var box=el("rates");box.innerHTML="";
+ var items=[["usd",t("usd")],["usdTourism",t("usdT")],["eur",t("eur")]];
+ items.forEach(function(it){var v=rates&&rates[it[0]]!=null?Number(rates[it[0]]):null;
+  var c=rates&&rates.change24h&&rates.change24h[it[0]]!=null?Number(rates.change24h[it[0]]):null;
+  var d=document.createElement("div");d.className="rate";
+  d.innerHTML="<b></b><span></span><i></i>";d.children[0].textContent=it[1];
+  d.children[1].textContent=v==null?"—":"R$ "+num(v,4);
+  if(c!=null){d.children[2].textContent=(c>=0?"+":"")+pct(c);d.children[2].className=c>=0?"pos":"neg"}
+  box.appendChild(d)});
+ if(rates&&rates.updatedAt){var dt=new Date(rates.updatedAt);
+  var s=dt.toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  el("stamp").textContent=(rates.marketClosed?t("delayed")+" · ":"")+t("updated").replace("{t}",s)} else el("stamp").textContent="";
+}
+
+function presetName(p){return p.id=="custom"?(st.mode=="coin"?t("otherF"):t("other")):p.name}
+
+function renderForm(){
+ var coin=st.mode=="coin";
+ el("fiat").style.display=coin?"none":"";el("coinBox").style.display=coin?"":"none";
+ if(coin){
+  el("coins").innerHTML="";COINS.forEach(function(c){el("coins").appendChild(chip(c[1],st.coin==c[0],function(){st.coin=c[0];save();renderForm()}))});
+  el("exchanges").innerHTML="";CFG.exchangeFee.forEach(function(p){el("exchanges").appendChild(chip(presetName(p),st.ex==p.id,function(){st.ex=p.id;save();renderForm()}))});
+  var ex=CFG.exchangeFee.filter(function(p){return p.id==st.ex})[0];
+  el("feeBox").style.display=(!ex||ex.taker==null)?"":"none";
+ } else {
+  el("cur").textContent=st.mode=="eur"?"€":"US$";
+  el("methods").innerHTML="";METHODS.forEach(function(m){el("methods").appendChild(chip(t(m[0]),st.method==m[0],function(){st.method=m[0];save();renderForm()}))});
+  var m=METHODS.filter(function(x){return x[0]==st.method})[0];
+  var list=m[2]?CFG[m[2]]:null;
+  el("presetBox").style.display=list?"":"none";
+  if(list){el("presetLabel").textContent=t(m[3]);el("presets").innerHTML="";
+   if(!list.some(function(p){return p.id==st.preset[m[0]]}))st.preset[m[0]]=list[0].id;
+   list.forEach(function(p){el("presets").appendChild(chip(presetName(p)+(p.spread!=null?" · "+num(p.spread*100,p.spread*100%1?2:0)+"%":""),st.preset[m[0]]==p.id,function(){st.preset[m[0]]=p.id;el("custom").value="";save();renderForm()}))})}
+  var p=list?list.filter(function(x){return x.id==st.preset[m[0]]})[0]:null;
+  var kind=null; // "spread" | "rate" | "cash"
+  if(m[0]=="cash")kind="cash"; else if(m[0]=="prepaid"&&p&&p.spread==null)kind="rate"; else if(p&&p.spread==null)kind="spread";
+  el("customBox").style.display=kind?"":"none";
+  el("customBox").dataset.kind=kind||"";
+  if(kind=="spread"){el("customLabel").textContent=t("spreadL");el("customPre").textContent="";el("customSuf").textContent="%";el("customHint").textContent=t("spreadHint")}
+  if(kind=="rate"){el("customLabel").textContent=t("loadL");el("customPre").textContent="R$";el("customSuf").textContent="";el("customHint").textContent=t("loadHint")}
+  if(kind=="cash"){el("customLabel").textContent=t("cashL");el("customPre").textContent="R$";el("customSuf").textContent="";el("customHint").textContent=t("cashHint")}
+ }
+ calc();
+}
+
+function line(a,b){return "<li><span>"+a+"</span><span>"+b+"</span></li>"}
+
+// 앱 CambioCalculator.fiat 와 같은 식
+function fiat(amount,rate,spread,iof,ref){var base=amount*rate,sp=base*spread,io=(base+sp)*iof,total=base+sp+io;
+ return {base:base,sp:sp,io:io,total:total,extraRef:(ref>0&&amount>0)?total/(amount*ref)-1:null}}
+
+function calc(){
+ var out=el("result");
+ if(st.mode=="coin"){
+  var inv=parse(el("inv").value),ex=CFG.exchangeFee.filter(function(p){return p.id==st.ex})[0];
+  var fee=ex&&ex.taker!=null?ex.taker:(parse(el("fee").value)!=null?parse(el("fee").value)/100:null);
+  var price=rates&&rates[st.coin]!=null?Number(rates[st.coin]):null;
+  if(fee==null){out.innerHTML='<div class="need">'+t("needFee")+"</div>";return}
+  if(price==null||inv==null||fee>=1){out.innerHTML="";return}
+  var qty=inv*(1-fee)/price,sym=COINS.filter(function(c){return c[0]==st.coin})[0][1];
+  out.innerHTML='<div class="sub" style="margin:0">'+t("receive")+'</div><div class="total">'+num(qty,qty>=1?6:8)+" "+sym+"</div>"+
+   '<ul class="lines">'+line(t("price")+" "+sym,"R$ "+coinFmt(price))+line(t("feeAmt")+" ("+pct(fee)+")",brl(inv*fee))+"</ul>";
+  return}
+ var amount=parse(el("amt").value),m=METHODS.filter(function(x){return x[0]==st.method})[0];
+ var comm=rates?Number(rates[st.mode]):null,tour=rates&&st.mode=="usd"&&rates.usdTourism!=null?Number(rates.usdTourism):null;
+ var iof=CFG.iof[m[1]];var kind=el("customBox").dataset.kind;var cv=parse(el("custom").value);
+ var list=m[2]?CFG[m[2]]:null,p=list?list.filter(function(x){return x.id==st.preset[m[0]]})[0]:null;
+ var r;
+ if(amount==null||!comm){out.innerHTML="";return}
+ if(kind=="cash"){var rate=cv||tour;if(!rate){out.innerHTML='<div class="need">'+t("needRate")+"</div>";return}r=fiat(amount,rate,0,iof,comm)}
+ else if(kind=="rate"){if(!cv){out.innerHTML='<div class="need">'+t("needRate")+"</div>";return}r=fiat(amount,cv,0,iof,comm)}
+ else if(kind=="spread"){if(cv==null){out.innerHTML='<div class="need">'+t("needSpread")+"</div>";return}r=fiat(amount,comm,cv/100,iof,comm)}
+ else r=fiat(amount,comm,p.spread,iof,comm);
+ var extra=r.extraRef!=null&&r.extraRef>0.00005?'<div class="extra">'+t(st.mode=="eur"?"extraE":"extra").replace("{p}",pct(r.extraRef))+"</div>":"";
+ out.innerHTML='<div class="sub" style="margin:0">'+t("total")+'</div><div class="total">'+brl(r.total)+"</div>"+extra+
+  '<ul class="lines">'+line(t("base"),brl(r.base))+(r.sp>0?line(t("spread"),brl(r.sp)):"")+line(t("iof")+" ("+num(iof*100,iof*100%1?1:0)+"%)",brl(r.io))+
+  line(t("eff"),"R$ "+num(r.total/amount,4))+"</ul>";
+}
+
+// 서로 광고: 아래 띠 하나(열 때마다 다음 것) + "더 보기" 목록. 목록은 서버 config.houseAds(공용 자체광고.json, 자기 앱 뺌)
+function adName(a){return a.title||a.name||""}
+function adIcon(a){return a.iconUrl||a.icon||"/icons/icon-192.png"}
+function adText(a){var d=a.descriptions||{};return d[st.lang]||d.pt||a.description||""}
+function adUrl(a){return a.url||(a.playPackage?"https://play.google.com/store/apps/details?id="+a.playPackage:"#")}
+function renderAds(){
+ var ads=(CFG.houseAds||[]).filter(function(a){return a&&(a.url||a.playPackage)});
+ if(!ads.length){el("strip").style.display="none";el("moreCard").style.display="none";return}
+ var n=Number(ls("cambio.web.launch")||0),a=ads[n%ads.length];
+ var s=el("strip");s.innerHTML='<a target="_blank" rel="noopener"><img alt=""><span class="t"><b></b><small></small></span><span class="ad">AD</span></a>';
+ var ln=s.firstChild;ln.href=adUrl(a);ln.querySelector("img").src=adIcon(a);ln.querySelector("b").textContent=adName(a);ln.querySelector("small").textContent=adText(a);
+ s.style.display="block";
+ var mo=el("more");mo.innerHTML="";
+ ads.forEach(function(x){var e=document.createElement("a");e.target="_blank";e.rel="noopener";e.href=adUrl(x);
+  e.innerHTML="<img alt=''><span><b></b><small></small></span>";e.querySelector("img").src=adIcon(x);
+  e.querySelector("b").textContent=adName(x);e.querySelector("small").textContent=adText(x);mo.appendChild(e)});
+ el("moreCard").style.display="";
+}
+
+function renderAll(){renderStatic();renderRates();renderForm();renderAds()}
+
+function showErr(on){var e=el("err");e.style.display=on?"block":"none";e.textContent=on?t("offline"):""}
+function loadRates(){return fetch(API+"/v1/rates").then(function(r){return r.json()}).then(function(j){if(j&&j.usd){rates=j;ls("cambio.web.rates",JSON.stringify(j));showErr(false)}else throw 0})
+ .catch(function(){if(!rates){try{rates=JSON.parse(ls("cambio.web.rates")||"null")}catch(e){}}showErr(true)}).then(function(){renderRates();calc()})}
+function loadConfig(){return fetch(API+"/v1/config").then(function(r){return r.json()}).then(function(c){
+ ["iof","cardSpread","globalAccountSpread","prepaidSpread","exchangeFee","houseAds"].forEach(function(k){if(c&&c[k])CFG[k]=c[k]});renderForm();renderAds()}).catch(function(){})}
+
+["amt","custom","inv","fee"].forEach(function(id){el(id).addEventListener("input",calc)});
+
+// 아이폰(사파리)에서 아직 홈 화면 앱이 아니면 설치 안내를 보인다
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+var standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+if(ios&&!standalone)el("ios").style.display="block";
+
+ls("cambio.web.launch",String(Number(ls("cambio.web.launch")||0)+1));
+try{rates=JSON.parse(ls("cambio.web.rates")||"null")}catch(e){}
+renderAll();loadRates();loadConfig();
+setInterval(loadRates,60000);
+})();
+</script>
+</body>
+</html>
