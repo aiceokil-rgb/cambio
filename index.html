@@ -296,7 +296,7 @@ function renderForm(){
   el("feeBox").style.display=(!ex||ex.taker==null)?"":"none";
  } else {
   el("cur").textContent=st.mode=="eur"?"€":"US$";
-  el("methods").innerHTML="";METHODS.forEach(function(m){el("methods").appendChild(chip(t(m[0]),st.method==m[0],function(){st.method=m[0];save();renderForm()}))});
+  el("methods").innerHTML="";METHODS.forEach(function(m){el("methods").appendChild(chip(t(m[0]),st.method==m[0],function(){if(st.method!=m[0])el("custom").value="";st.method=m[0];save();renderForm()}))});
   var m=METHODS.filter(function(x){return x[0]==st.method})[0];
   var list=m[2]?CFG[m[2]]:null;
   el("presetBox").style.display=list?"":"none";
