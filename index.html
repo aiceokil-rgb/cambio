@@ -96,6 +96,7 @@ footer a{color:var(--t2)}
 <div class="card">
   <div class="rates" id="rates"></div>
   <div class="stamp" id="stamp"></div>
+  <div class="stamp" id="ptax"></div>
   <div class="err" id="err"></div>
 </div>
 
@@ -171,7 +172,7 @@ var T = {
   needSpread:"Digite o spread do seu banco para calcular.",needRate:"Digite a cotação para calcular.",needFee:"Digite a taxa da corretora.",
   coin:"Moeda",invest:"Quanto você vai investir",exchange:"Corretora",feeLabel:"Taxa da corretora",other:"Outro",otherF:"Outra",
   receive:"Você recebe",price:"Preço",feeAmt:"Taxa",
-  usd:"Dólar",usdT:"Dólar turismo",eur:"Euro",updated:"Atualizado {t}",delayed:"Mercado fechado — última cotação",offline:"Sem conexão com o servidor. Tente de novo em instantes.",
+  ptaxLine:"PTAX (Banco Central): R$ {v} · {d}",usd:"Dólar",usdT:"Dólar turismo",eur:"Euro",updated:"Atualizado {t}",delayed:"Mercado fechado — última cotação",offline:"Sem conexão com o servidor. Tente de novo em instantes.",
   disclaimer:"Estimativa de referência com a cotação de venda de agora. O valor final depende do seu banco no dia da compra. Não é recomendação de investimento.",
   appTitle:"Também como app (Android)",appText:"Alertas de preço, resumo da manhã, widgets e preço médio de cripto.",appBtn:"Saiba mais",
   about:"Sobre o app",privacy:"Privacidade",source:"Cotações: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
@@ -183,7 +184,7 @@ var T = {
   needSpread:"Escribe el spread de tu banco para calcular.",needRate:"Escribe la cotización para calcular.",needFee:"Escribe la comisión del exchange.",
   coin:"Moneda",invest:"Cuánto vas a invertir",exchange:"Exchange",feeLabel:"Comisión del exchange",other:"Otro",otherF:"Otra",
   receive:"Recibes",price:"Precio",feeAmt:"Comisión",
-  usd:"Dólar",usdT:"Dólar turismo",eur:"Euro",updated:"Actualizado {t}",delayed:"Mercado cerrado — última cotización",offline:"Sin conexión con el servidor. Inténtalo de nuevo en un momento.",
+  ptaxLine:"PTAX (Banco Central): R$ {v} · {d}",usd:"Dólar",usdT:"Dólar turismo",eur:"Euro",updated:"Actualizado {t}",delayed:"Mercado cerrado — última cotización",offline:"Sin conexión con el servidor. Inténtalo de nuevo en un momento.",
   disclaimer:"Estimación de referencia con la cotización de venta actual. El valor final depende de tu banco el día de la compra. No es recomendación de inversión.",
   appTitle:"También como app (Android)",appText:"Alertas de precio, resumen de la mañana, widgets y precio medio de cripto.",appBtn:"Más información",
   about:"Sobre la app",privacy:"Privacidad",source:"Cotizaciones: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
@@ -195,7 +196,7 @@ var T = {
   needSpread:"Enter your bank's spread to calculate.",needRate:"Enter the rate to calculate.",needFee:"Enter the broker fee.",
   coin:"Coin",invest:"How much you will invest",exchange:"Broker",feeLabel:"Broker fee",other:"Other",otherF:"Other",
   receive:"You receive",price:"Price",feeAmt:"Fee",
-  usd:"Dollar",usdT:"Tourist dollar",eur:"Euro",updated:"Updated {t}",delayed:"Market closed — last rate",offline:"Can't reach the server. Try again in a moment.",
+  ptaxLine:"PTAX (Central Bank): R$ {v} · {d}",usd:"Dollar",usdT:"Tourist dollar",eur:"Euro",updated:"Updated {t}",delayed:"Market closed — last rate",offline:"Can't reach the server. Try again in a moment.",
   disclaimer:"Reference estimate using the current selling rate. The final amount depends on your bank on the day. Not investment advice.",
   appTitle:"Also as an app (Android)",appText:"Price alerts, morning summary, widgets and crypto average price.",appBtn:"Learn more",
   about:"About the app",privacy:"Privacy",source:"Rates: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
@@ -207,7 +208,7 @@ var T = {
   needSpread:"은행 스프레드를 넣으면 계산합니다.",needRate:"시세를 넣으면 계산합니다.",needFee:"거래소 수수료를 넣어 주세요.",
   coin:"코인",invest:"투자 금액",exchange:"거래소",feeLabel:"거래소 수수료",other:"기타",otherF:"기타",
   receive:"받는 수량",price:"가격",feeAmt:"수수료",
-  usd:"달러",usdT:"여행자 달러",eur:"유로",updated:"{t} 갱신",delayed:"장 마감 — 마지막 시세",offline:"서버에 연결되지 않습니다. 잠시 뒤 다시 해 보세요.",
+  ptaxLine:"PTAX(중앙은행): R$ {v} · {d}",usd:"달러",usdT:"여행자 달러",eur:"유로",updated:"{t} 갱신",delayed:"장 마감 — 마지막 시세",offline:"서버에 연결되지 않습니다. 잠시 뒤 다시 해 보세요.",
   disclaimer:"지금 매도 시세로 낸 참고용 추정치입니다. 최종 금액은 결제 당일 은행에 따라 다릅니다. 투자 권유가 아닙니다.",
   appTitle:"앱으로도 있어요(안드로이드)",appText:"가격 알림, 아침 요약, 위젯, 코인 평균 단가.",appBtn:"자세히",
   about:"앱 소개",privacy:"개인정보처리방침",source:"시세: AwesomeAPI · Binance · 브라질 중앙은행(PTAX)",ad:"Duriup"},
@@ -219,7 +220,7 @@ var T = {
   needSpread:"输入银行价差即可计算。",needRate:"输入汇率即可计算。",needFee:"请输入交易所手续费。",
   coin:"币种",invest:"投资金额",exchange:"交易所",feeLabel:"交易所手续费",other:"其他",otherF:"其他",
   receive:"你将得到",price:"价格",feeAmt:"手续费",
-  usd:"美元",usdT:"旅游美元",eur:"欧元",updated:"{t} 更新",delayed:"休市 — 最新汇率",offline:"无法连接服务器，请稍后再试。",
+  ptaxLine:"PTAX（巴西央行）：R$ {v} · {d}",usd:"美元",usdT:"旅游美元",eur:"欧元",updated:"{t} 更新",delayed:"休市 — 最新汇率",offline:"无法连接服务器，请稍后再试。",
   disclaimer:"按当前卖出汇率计算的参考估算。最终金额取决于你的银行当天的汇率。不构成投资建议。",
   appTitle:"也有 App（安卓）",appText:"价格提醒、早间摘要、小组件和加密货币平均成本。",appBtn:"了解更多",
   about:"关于 App",privacy:"隐私政策",source:"行情：AwesomeAPI · Binance · 巴西央行（PTAX）",ad:"Duriup"}
@@ -282,6 +283,10 @@ function renderRates(){
  if(rates&&rates.updatedAt){var dt=new Date(rates.updatedAt);
   var s=dt.toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   el("stamp").textContent=(rates.marketClosed?t("delayed")+" · ":"")+t("updated").replace("{t}",s)} else el("stamp").textContent="";
+ // [1202] PTAX 와 그 날짜 — 예비 출처(BrasilAPI)는 어제 값이라 날짜가 꼭 보여야 함
+ var p=rates&&rates.ptax,pd=p&&(p.date||(p.at||"").slice(0,10));
+ if(p&&p.sell&&pd){var dd=new Date(pd+"T12:00:00Z").toLocaleDateString(document.documentElement.lang,{day:"2-digit",month:"2-digit",timeZone:"UTC"});
+  el("ptax").textContent=t("ptaxLine").replace("{v}",num(Number(p.sell),4)).replace("{d}",dd)} else el("ptax").textContent="";
 }
 
 function presetName(p){return p.id=="custom"?(st.mode=="coin"?t("otherF"):t("other")):p.name}
