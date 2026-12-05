@@ -143,12 +143,14 @@ footer a{color:var(--t2)}
 
 <section id="pMais" hidden>
 <div id="dkMais"></div>
+<div class="card" id="aboutCard"><h2 style="margin:0 0 6px;font-size:17px" data-t="aboutTitle"></h2><p style="margin:0;color:var(--t2)" data-t="aboutText"></p>
+  <p style="margin:10px 0 0"><a class="btn" href="https://duriup.com.br/apps/duriup-cambio/?src=cambio-mais" id="aboutLink" data-t="aboutBtn" target="_blank" rel="noopener"></a></p></div>
 </section>
 
 <div id="dkStrip"></div>
 
 <footer>
-  <a href="/baixar/" data-t="about"></a> · <a id="priv" href="/privacidade/" data-t="privacy"></a> · <a href="mailto:contato@duriup.com.br">contato@duriup.com.br</a><br>
+  <a href="https://duriup.com.br/apps/duriup-cambio/?src=cambio-mais" data-t="about"></a> · <a id="priv" href="/privacidade/" data-t="privacy"></a> · <a href="mailto:contato@duriup.com.br">contato@duriup.com.br</a><br>
   <span data-t="source"></span>
 </footer>
 </main>
@@ -164,7 +166,7 @@ footer a{color:var(--t2)}
 var API = "https://duriup-cambio.duriup-cambio-server.workers.dev";
 var LANGS = [["pt","pt-BR","PT"],["es","es","ES"],["en","en","EN"],["ko","ko","KO"],["zh","zh-Hans","中文"]];
 var T = {
- pt:{tabCalc:"Calculadora",tabMais:"Mais",h1:"Calculadora de câmbio e IOF",sub:"Quanto você paga de verdade no dólar, no euro e em cripto — com spread, IOF e taxas.",crypto:"Cripto",
+ pt:{aboutTitle:"Sobre o Duriup Câmbio",aboutText:"Como usar, perguntas frequentes e vídeos.",aboutBtn:"Ver página do app",tabCalc:"Calculadora",tabMais:"Mais",h1:"Calculadora de câmbio e IOF",sub:"Quanto você paga de verdade no dólar, no euro e em cripto — com spread, IOF e taxas.",crypto:"Cripto",
   amountFx:"Quanto você vai gastar",how:"Como você vai pagar",card:"Cartão de crédito",prepaid:"Cartão pré-pago",global:"Conta global",cash:"Dinheiro (casa de câmbio)",
   bank:"Seu banco",account:"Sua conta",prepaidCard:"Seu cartão",spreadL:"Spread do seu banco",spreadHint:"Veja na fatura ou no app do banco. Ex.: 4",
   cashL:"Cotação que a casa de câmbio te deu",cashHint:"Vazio = dólar turismo de agora",loadL:"Cotação de recarga do cartão",loadHint:"A cotação que aparece no app do cartão",
@@ -176,7 +178,7 @@ var T = {
   disclaimer:"Estimativa de referência com a cotação de venda de agora. O valor final depende do seu banco no dia da compra. Não é recomendação de investimento.",
   appTitle:"Também como app (Android)",appText:"Alertas de preço, resumo da manhã, widgets e preço médio de cripto.",appBtn:"Saiba mais",
   about:"Sobre o app",privacy:"Privacidade",source:"Cotações: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
- es:{tabCalc:"Calculadora",tabMais:"Más",h1:"Calculadora de cambio e IOF",sub:"Cuánto pagas de verdad por el dólar, el euro y las cripto en Brasil — con spread, IOF y comisiones.",crypto:"Cripto",
+ es:{aboutTitle:"Sobre Duriup Câmbio",aboutText:"Cómo usarla, preguntas frecuentes y videos.",aboutBtn:"Ver página de la app",tabCalc:"Calculadora",tabMais:"Más",h1:"Calculadora de cambio e IOF",sub:"Cuánto pagas de verdad por el dólar, el euro y las cripto en Brasil — con spread, IOF y comisiones.",crypto:"Cripto",
   amountFx:"Cuánto vas a gastar",how:"Cómo vas a pagar",card:"Tarjeta de crédito",prepaid:"Tarjeta prepago",global:"Cuenta global",cash:"Efectivo (casa de cambio)",
   bank:"Tu banco",account:"Tu cuenta",prepaidCard:"Tu tarjeta",spreadL:"Spread de tu banco",spreadHint:"Míralo en la factura o en la app del banco. Ej.: 4",
   cashL:"Cotización que te dio la casa de cambio",cashHint:"Vacío = dólar turismo de ahora",loadL:"Cotización de recarga de la tarjeta",loadHint:"La cotización que muestra la app de la tarjeta",
@@ -188,7 +190,7 @@ var T = {
   disclaimer:"Estimación de referencia con la cotización de venta actual. El valor final depende de tu banco el día de la compra. No es recomendación de inversión.",
   appTitle:"También como app (Android)",appText:"Alertas de precio, resumen de la mañana, widgets y precio medio de cripto.",appBtn:"Más información",
   about:"Sobre la app",privacy:"Privacidad",source:"Cotizaciones: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
- en:{tabCalc:"Calculator",tabMais:"More",h1:"Exchange rate and IOF calculator",sub:"What you really pay for dollars, euros and crypto in Brazil — with spread, IOF and fees.",crypto:"Crypto",
+ en:{aboutTitle:"About Duriup Câmbio",aboutText:"How to use it, FAQ and videos.",aboutBtn:"See the app page",tabCalc:"Calculator",tabMais:"More",h1:"Exchange rate and IOF calculator",sub:"What you really pay for dollars, euros and crypto in Brazil — with spread, IOF and fees.",crypto:"Crypto",
   amountFx:"How much you will spend",how:"How you will pay",card:"Credit card",prepaid:"Prepaid card",global:"Global account",cash:"Cash (exchange office)",
   bank:"Your bank",account:"Your account",prepaidCard:"Your card",spreadL:"Your bank's spread",spreadHint:"See your statement or bank app. E.g. 4",
   cashL:"Rate the exchange office gave you",cashHint:"Empty = current tourist dollar",loadL:"Card top-up rate",loadHint:"The rate shown in the card app",
@@ -200,7 +202,7 @@ var T = {
   disclaimer:"Reference estimate using the current selling rate. The final amount depends on your bank on the day. Not investment advice.",
   appTitle:"Also as an app (Android)",appText:"Price alerts, morning summary, widgets and crypto average price.",appBtn:"Learn more",
   about:"About the app",privacy:"Privacy",source:"Rates: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
- ko:{tabCalc:"계산기",tabMais:"더 보기",h1:"환율·IOF 계산기",sub:"브라질에서 달러·유로·코인을 살 때 실제로 내는 돈 — 스프레드·IOF·수수료 포함.",crypto:"코인",
+ ko:{aboutTitle:"Duriup Câmbio 소개",aboutText:"쓰는 법, 자주 묻는 질문, 영상.",aboutBtn:"앱 소개 페이지 보기",tabCalc:"계산기",tabMais:"더 보기",h1:"환율·IOF 계산기",sub:"브라질에서 달러·유로·코인을 살 때 실제로 내는 돈 — 스프레드·IOF·수수료 포함.",crypto:"코인",
   amountFx:"쓸 금액",how:"결제 방법",card:"신용카드",prepaid:"선불카드",global:"글로벌 계좌",cash:"현금(환전소)",
   bank:"내 은행",account:"내 계좌",prepaidCard:"내 카드",spreadL:"내 은행 스프레드",spreadHint:"카드 명세서나 은행 앱에서 확인. 예: 4",
   cashL:"환전소에서 받은 시세",cashHint:"비우면 지금 여행자 달러 시세",loadL:"카드 충전 시세",loadHint:"카드 앱에 찍힌 시세",
@@ -212,7 +214,7 @@ var T = {
   disclaimer:"지금 매도 시세로 낸 참고용 추정치입니다. 최종 금액은 결제 당일 은행에 따라 다릅니다. 투자 권유가 아닙니다.",
   appTitle:"앱으로도 있어요(안드로이드)",appText:"가격 알림, 아침 요약, 위젯, 코인 평균 단가.",appBtn:"자세히",
   about:"앱 소개",privacy:"개인정보처리방침",source:"시세: AwesomeAPI · Binance · 브라질 중앙은행(PTAX)",ad:"Duriup"},
- zh:{tabCalc:"计算器",tabMais:"更多",h1:"汇率与 IOF 计算器",sub:"在巴西买美元、欧元和加密货币实际要付多少钱——含价差、IOF 和手续费。",crypto:"加密货币",
+ zh:{aboutTitle:"关于 Duriup Câmbio",aboutText:"使用方法、常见问题和视频。",aboutBtn:"查看应用页面",tabCalc:"计算器",tabMais:"更多",h1:"汇率与 IOF 计算器",sub:"在巴西买美元、欧元和加密货币实际要付多少钱——含价差、IOF 和手续费。",crypto:"加密货币",
   amountFx:"要花多少",how:"支付方式",card:"信用卡",prepaid:"预付卡",global:"全球账户",cash:"现金（兑换处）",
   bank:"你的银行",account:"你的账户",prepaidCard:"你的卡",spreadL:"你的银行价差",spreadHint:"可在账单或银行 App 中查看。例：4",
   cashL:"兑换处给你的汇率",cashHint:"留空 = 当前旅游美元汇率",loadL:"卡充值汇率",loadHint:"卡 App 上显示的汇率",
