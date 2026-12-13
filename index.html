@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 1210 kit 1.4.6(파일 교체만): 첫 화면 설치 띠(#dkInstall)·더 보기 줄 목록·언어 고르기 창(#langSheet)·뒤로 가기 탭 [기획부 1208 kit141 지시]. 1130 kit 1.2.0 + 방문 통계(stats:true). 1128 공용 웹부품 kit 1.1.0: 아래 탭 계산기·Mais, 띠·의견·아이폰 안내·Mais 칸은 /kit/duriup-kit.js (원본 AppDev/_공용/웹부품).
+<script>(function(){var t='';try{t=localStorage.getItem('cambio.web.theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]</script>
+<!-- 1213 kit 1.4.9: 머리줄 오른쪽 = kit 단추((?) 사용법 · ☀️/🌙 테마 · 🌐 언어), 옛 언어 글자 줄·언어 창(#langSheet) 지움, 테마 두 가지([data-theme=dark]), 사용법 howto/ 5단계 [KIL 1213].
+     1210 kit 1.4.6(파일 교체만): 첫 화면 설치 띠(#dkInstall)·더 보기 줄 목록·언어 고르기 창(#langSheet)·뒤로 가기 탭 [기획부 1208 kit141 지시]. 1130 kit 1.2.0 + 방문 통계(stats:true). 1128 공용 웹부품 kit 1.1.0: 아래 탭 계산기·Mais, 띠·의견·아이폰 안내·Mais 칸은 /kit/duriup-kit.js (원본 AppDev/_공용/웹부품).
      1127 웹 배포 공동지시: cambio.duriup.com.br 첫 화면 "환율·IOF 계산기" 한 장.
      원본은 이 파일. python site/build_site.py 가 site/index.html 로 복사한다.
      계산식은 앱 calc/.../CambioCalculator.kt 와 같다(기준액 → 스프레드 → IOF). 시세·세율은 우리 서버 /v1/rates·/v1/config. -->
@@ -13,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0e7a46">
+<meta name="theme-color" content="#0e7a46" id="metaTheme">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Câmbio">
 <meta property="og:title" content="Calculadora de câmbio e IOF — Duriup Câmbio">
@@ -21,7 +23,7 @@
 <meta property="og:image" content="https://cambio.duriup.com.br/icons/icon-512.png">
 <style>
 :root{--bg:#f3f4f1;--card:#fff;--chip:#f3f4f1;--seg:#e6e8e3;--t1:#0b0f0d;--t2:#5b635e;--t3:#6b736e;--bd:#ebede8;--green:#0e7a46;--up:#0e6b3e;--upbg:#ddf3e6;--down:#b42318;--now:#1d4ed8;--nowbg:#eaf1ff;--warnbg:#fff1dc;--warn:#7a4100;--btn:#0b0f0d;--btnt:#fff;--surf:var(--card);--surf2:var(--chip);--surf3:var(--seg);--bg2:var(--card);--bd2:#d9dcd5;--green2:#0b6339;--greenT:#ddf3e6;--greenB:#9fd8b8;--onAccent:#fff;--sh:0 8px 28px rgba(16,48,32,.10)}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0f0d;--card:#161c19;--chip:#222a26;--seg:#1c2320;--t1:#f2f4f2;--t2:#aeb6b1;--t3:#949c97;--bd:#262e2a;--green:#5fd497;--up:#8fe3b5;--upbg:#1f3a2b;--down:#ff8a80;--now:#8ab4ff;--nowbg:#1a2433;--warnbg:#3a2b14;--warn:#ffc978;--btn:#f2f4f2;--btnt:#0b0f0d;--bd2:#36403b;--green2:#4cc285;--greenT:#1f3a2b;--greenB:#2f6a4a;--onAccent:#0b0f0d;--sh:0 8px 28px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{--bg:#0b0f0d;--card:#161c19;--chip:#222a26;--seg:#1c2320;--t1:#f2f4f2;--t2:#aeb6b1;--t3:#949c97;--bd:#262e2a;--green:#5fd497;--up:#8fe3b5;--upbg:#1f3a2b;--down:#ff8a80;--now:#8ab4ff;--nowbg:#1a2433;--warnbg:#3a2b14;--warn:#ffc978;--btn:#f2f4f2;--btnt:#0b0f0d;--bd2:#36403b;--green2:#4cc285;--greenT:#1f3a2b;--greenB:#2f6a4a;--onAccent:#0b0f0d;--sh:0 8px 28px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -29,10 +31,6 @@ main{max-width:560px;margin:0 auto;padding:16px 16px 24px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--t1);font-size:17px}
 .brand img{width:34px;height:34px;border-radius:9px;background:#fff}
-.langs{display:flex;gap:4px}
-.langs button{border:1px solid var(--bd);background:var(--card);color:var(--t1);border-radius:8px;padding:5px 8px;font-weight:700;font-size:13px;cursor:pointer}
-.langs button.on{background:var(--green);color:#fff;border-color:var(--green)}
-@media (prefers-color-scheme:dark){.langs button.on{color:#0b0f0d}}
 h1{font-size:22px;line-height:1.25;margin:18px 0 4px}
 .sub{color:var(--t2);margin:0 0 14px;font-size:15px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-top:12px}
@@ -71,11 +69,6 @@ label.f{display:block;font-size:13px;color:var(--t2);font-weight:600;margin:14px
 .app p{margin:0;font-size:14px;color:var(--t2)}
 .app a.go{margin-left:auto;flex:none}
 a{color:var(--green)}
-.lsh{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}.lsh.hidden{display:none}
-.lsh-b{background:var(--card);color:var(--t1);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-.lsh-b h2{margin:0 0 10px;font-size:18px}
-#langList button{display:flex;justify-content:space-between;width:100%;border:1px solid var(--bd);background:var(--chip);color:var(--t1);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
-#langList button.on{border-color:var(--green);background:var(--greenT)}
 .btn{display:inline-block;background:var(--btn);color:var(--btnt);text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px;border:0;cursor:pointer;font-family:inherit}
 h2{font-size:16px;margin:0 0 4px}
 footer{text-align:center;font-size:13px;color:var(--t3);margin-top:18px}
@@ -91,7 +84,7 @@ footer a{color:var(--t2)}
 <main>
 <header>
   <a class="brand" href="/"><img src="/icons/icon-192.png" alt="">Duriup Câmbio</a>
-  <div class="langs" id="langs"></div>
+  <span id="dkHead"></span><!-- 머리줄 단추 = kit: (?) 사용법 · ☀️/🌙 테마 · 🌐 언어, 모든 앱 같은 모양 [KIL 1213] -->
 </header>
 
 <section id="pCalc">
@@ -152,7 +145,6 @@ footer a{color:var(--t2)}
 </section>
 
 <div id="dkStrip"></div>
-<div id="langSheet" class="lsh hidden"><div class="lsh-b"><h2 id="langTitle"></h2><div id="langList"></div><button type="button" class="btn" id="langClose" style="width:100%;margin-top:12px"></button></div></div>
 
 <footer>
   <a href="https://duriup.com.br/apps/duriup-cambio/?src=cambio-mais" data-t="about"></a> · <a id="priv" href="/privacidade/" data-t="privacy"></a> · <a href="mailto:contato@duriup.com.br">contato@duriup.com.br</a><br>
@@ -164,7 +156,7 @@ footer a{color:var(--t2)}
   <button type="button" data-tab="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/></svg><span data-t="tabCalc"></span></button>
   <button type="button" data-tab="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-t="tabMais"></span></button>
 </nav>
-<script defer src="/kit/duriup-kit.js?v=8"></script>
+<script defer src="/kit/duriup-kit.js?v=9"></script>
 
 <script>
 (function(){
@@ -269,8 +261,6 @@ function chip(label,on,fn){var b=document.createElement("button");b.type="button
 function renderStatic(){
  var lang=LANGS.filter(function(l){return l[0]==st.lang})[0];
  document.documentElement.lang=lang[1];
- el("langs").innerHTML="";
- LANGS.forEach(function(l){var b=chip(l[2],l[0]==st.lang,function(){st.lang=l[0];save();renderAll()});el("langs").appendChild(b)});
  document.querySelectorAll("[data-t]").forEach(function(n){n.textContent=t(n.getAttribute("data-t"))});
  el("priv").href="/privacidade/?lang="+st.lang;
  el("appLink").href="/baixar/?lang="+st.lang;
@@ -367,12 +357,26 @@ function renderAll(){renderStatic();renderRates();renderForm();renderTabs();if(w
 var tab=(location.hash=="#mais")?"mais":"calc",kitOn=false;
 function renderTabs(){el("pCalc").hidden=tab!="calc";el("pMais").hidden=tab!="mais";
  document.querySelectorAll("#tabs button").forEach(function(b){b.className=b.dataset.tab==tab?"on":"";b.onclick=function(){tab=b.dataset.tab;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0);if(window.DuriupKit&&kitOn)DuriupKit.navTab(tab)}})}
-// 1208 더 보기 "언어" 줄 → 언어 고르기 창(뒤로 가기는 kit nav overlays 가 닫음)
-function openLang(){el("langTitle").textContent=({pt:"Idioma",es:"Idioma",en:"Language",ko:"언어",zh:"语言"})[st.lang]||"Idioma";el("langClose").textContent=({pt:"Fechar",es:"Cerrar",en:"Close",ko:"닫기",zh:"关闭"})[st.lang]||"Fechar";
- var box=el("langList");box.innerHTML="";var NM={pt:"Português",es:"Español",en:"English",ko:"한국어",zh:"中文"};
- LANGS.forEach(function(l){var b=document.createElement("button");b.type="button";b.className=l[0]==st.lang?"on":"";b.innerHTML="<span></span><span>"+(l[0]==st.lang?"✓":"")+"</span>";b.firstChild.textContent=NM[l[0]];b.onclick=function(){st.lang=l[0];save();el("langSheet").classList.add("hidden");renderAll()};box.appendChild(b)});
- el("langSheet").classList.remove("hidden")}
-el("langClose").onclick=function(){el("langSheet").classList.add("hidden")};el("langSheet").addEventListener("click",function(e){if(e.target===this)this.classList.add("hidden")});
+// 1213 kit 1.4.9: 언어 창(머리 🌐·더 보기 언어 줄)은 kit — 앱은 바꾸는 함수만 [KIL 1213]
+function setLang(c){if(!T[c])return;st.lang=c;save();renderAll()}
+// 테마 = 밝게·어둡게 두 가지(시스템 없음). <head> 첫 스크립트가 처음 값을 붙여 둠 [KIL 1213]
+var curTheme=document.documentElement.getAttribute("data-theme")=="dark"?"dark":"light";
+function applyTheme(m){curTheme=m=="dark"?"dark":"light";document.documentElement.setAttribute("data-theme",curTheme);ls("cambio.web.theme",curTheme);
+ el("metaTheme").setAttribute("content",curTheme=="dark"?"#0b0f0d":"#0e7a46");if(window.DuriupKit&&DuriupKit.themeSync)DuriupKit.themeSync()}
+el("metaTheme").setAttribute("content",curTheme=="dark"?"#0b0f0d":"#0e7a46");
+// 사용법(머리 (?)·더 보기 → 도움말 → 사용법): 단계마다 실제 화면 그림 howto/{언어}-{n}.webp(밝은 화면) + 짧은 글 [KIL 1213]
+var HOWTO_T=[
+ {t:{pt:"1. Veja a cotação de agora",es:"1. Mira la cotización de ahora",en:"1. See the current rate",ko:"1. 지금 시세 보기",zh:"1. 查看当前汇率"},
+  d:{pt:"No topo da Calculadora aparecem Dólar, Dólar turismo e Euro, atualizados a cada minuto.",es:"Arriba en la Calculadora salen Dólar, Dólar turismo y Euro, actualizados cada minuto.",en:"At the top of the Calculator you see Dollar, Tourist dollar and Euro, updated every minute.",ko:"계산기 맨 위에 달러·여행자 달러·유로 시세가 나와요. 1분마다 바뀌어요.",zh:"计算器顶部显示美元、旅游美元和欧元，每分钟更新。"}},
+ {t:{pt:"2. Escolha a moeda e o valor",es:"2. Elige la moneda y el valor",en:"2. Pick the currency and amount",ko:"2. 화폐와 금액 고르기",zh:"2. 选择币种和金额"},
+  d:{pt:"Toque em US$ ou € e digite em “Quanto você vai gastar”.",es:"Toca US$ o € y escribe en “Cuánto vas a gastar”.",en:"Tap US$ or € and type in “How much you will spend”.",ko:"US$ 나 € 를 누르고 ‘쓸 금액’ 칸에 금액을 넣어요.",zh:"点 US$ 或 €，在“要花多少”里输入金额。"}},
+ {t:{pt:"3. Diga como vai pagar",es:"3. Di cómo vas a pagar",en:"3. Say how you will pay",ko:"3. 결제 방법 고르기",zh:"3. 选择支付方式"},
+  d:{pt:"Em “Como você vai pagar”, toque em Cartão de crédito, Cartão pré-pago, Conta global ou Dinheiro e escolha seu banco.",es:"En “Cómo vas a pagar”, toca Tarjeta de crédito, Tarjeta prepago, Cuenta global o Efectivo y elige tu banco.",en:"Under “How you will pay”, tap Credit card, Prepaid card, Global account or Cash, then pick your bank.",ko:"‘결제 방법’에서 신용카드·선불카드·글로벌 계좌·현금 중 하나를 누르고, 내 은행을 골라요.",zh:"在“支付方式”里点信用卡、预付卡、全球账户或现金，再选你的银行。"}},
+ {t:{pt:"4. Veja quanto você paga",es:"4. Mira cuánto pagas",en:"4. See what you pay",ko:"4. 내는 돈 보기",zh:"4. 查看要付多少"},
+  d:{pt:"Em “Você paga” sai o total em reais, com spread, IOF e a cotação efetiva.",es:"En “Pagas” sale el total en reales, con spread, IOF y la cotización efectiva.",en:"“You pay” shows the total in reais, with spread, IOF and the effective rate.",ko:"‘내는 돈’에 스프레드·IOF 를 더한 헤알 총액과 실제 시세가 나와요.",zh:"“你需支付”显示含价差和 IOF 的雷亚尔总额，以及实际汇率。"}},
+ {t:{pt:"5. Cripto: quanto você recebe",es:"5. Cripto: cuánto recibes",en:"5. Crypto: what you get",ko:"5. 코인: 받는 수량",zh:"5. 加密货币：能得到多少"},
+  d:{pt:"Em Cripto, escolha a moeda, digite quanto vai investir e a corretora. “Você recebe” mostra a quantidade já sem a taxa.",es:"En Cripto, elige la moneda, escribe cuánto vas a invertir y el exchange. “Recibes” muestra la cantidad ya sin la comisión.",en:"In Crypto, pick the coin, type how much you will invest and the broker. “You receive” shows the amount after the fee.",ko:"코인을 누르고 코인·투자 금액·거래소를 고르면 ‘받는 수량’에 수수료를 뺀 수량이 나와요.",zh:"点加密货币，选币种、输入投资金额并选交易所，“你将得到”显示扣除手续费后的数量。"}}];
+var HOWTO=HOWTO_T.map(function(s,k){var im={};LANGS.forEach(function(l){im[l[0]]="/howto/"+l[0]+"-"+(k+1)+".webp"});return {img:im,t:s.t,d:s.d}});
 var SHARE={pt:"Calculadora grátis de câmbio e IOF: quanto você paga de verdade no dólar, euro e cripto (cartão, pré-pago, conta global, espécie). ",
  es:"Calculadora gratis de cambio e IOF: cuánto pagas de verdad por el dólar, el euro y las cripto en Brasil. ",
  en:"Free FX & IOF calculator: what you really pay for dollars, euros and crypto in Brazil. ",
@@ -383,12 +387,15 @@ function startKit(){if(!window.DuriupKit)return;kitOn=true;
   houseUrl:"https://sortemax.duriup.com.br/house-ads.json",email:"contato@duriup.com.br",
   stripMount:"#dkStrip",storePrefix:"cambio_dk_",
   installMount:"#dkInstall",icon:"/icons/icon-192.png",appStart:"utm_source=pwa", // 1208 kit 1.4.1+ 설치 띠·더 보기 설치 줄(manifest start_url /?utm_source=pwa)
-  nav:{tab:tab,overlays:["#langSheet"],showTab:function(id){tab=id;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0)}},
+  nav:{tab:tab,showTab:function(id){tab=id;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0)}},
   stats:true}); // 1130 방문 통계(GA 공용 속성, kit 기본 측정 ID)·?src= 꼬리표 — 처리방침에 GA 장 있음
  DuriupKit.mountMais({mount:"#dkMais",shareUrl:"https://cambio.duriup.com.br/",shareQr:"/icons/qr-site.svg",
   shareText:function(l){return (SHARE[l]||SHARE.pt)+"https://cambio.duriup.com.br/"},shareTitle:"Duriup Câmbio",
-  notifyUrl:API+"/v1/notify",notifyKey:"cambio.web.notify",version:"web-1.2",
-  lang:{onClick:openLang},aboutUrl:"https://duriup.com.br/apps/duriup-cambio/?src=cambio-mais",privacyUrl:"/privacidade/",hideOnMais:"main > footer"});
+  notifyUrl:API+"/v1/notify",notifyKey:"cambio.web.notify",version:"web-1.3",
+  // kit 1.4.9: 언어 창·테마 스위치·사용법 화면은 kit 가 그림 — 앱은 바꾸는 함수와 사용법 내용만 [KIL 1213]
+  lang:{set:setLang},theme:{get:function(){return curTheme},set:applyTheme},howto:{steps:HOWTO},
+  aboutUrl:"https://duriup.com.br/apps/duriup-cambio/?src=cambio-mais",privacyUrl:"/privacidade/",hideOnMais:"main > footer"});
+ DuriupKit.mountHead({mount:"#dkHead"}); // 머리줄 (?) = 사용법 · 테마 · 언어 [KIL 1213]
 }
 window.addEventListener("load",startKit);
 
