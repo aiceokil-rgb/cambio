@@ -86,6 +86,8 @@ footer a{color:var(--t2)}
 .tabs button{flex:1;max-width:200px;border:0;background:transparent;color:var(--t3);font:inherit;font-size:12px;font-weight:700;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button.on{color:var(--green)}
 .tabs svg{width:22px;height:22px}
+#tabs #dk-nv{align-self:center;margin:0 4px 0 0;padding-right:4px;border-right:1px solid var(--bd)}
+#tabs #dk-nv button{flex:none;width:42px!important;max-width:none;height:44px}
 #dkStrip{margin-top:14px}
 /* [1225 새 화면] 금액 → 계산하기 → 내는 돈을 붙여, 자판이 올라와도 같이 보이게 */
 .go{display:flex;gap:8px}.go .inp{flex:1;min-width:0}
@@ -215,7 +217,7 @@ html body .dk-sh textarea{font-size:16px}
   <button type="button" data-tab="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/></svg><span data-t="tabCalc"></span></button>
   <button type="button" data-tab="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-t="tabMais"></span></button>
 </nav>
-<script defer src="/kit/duriup-kit.js?v=1416"></script>
+<script defer src="/kit/duriup-kit.js?v=1419"></script>
 
 <script>
 (function(){
@@ -307,7 +309,7 @@ var q=new URLSearchParams(location.search).get("lang");
 if(q&&T[q])st.lang=q;else if(!ls("cambio.web")){var nl=(navigator.language||"pt").slice(0,2);if(T[nl])st.lang=nl}
 var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
-var live=false,down=false,okAt=0,BUILD="8f85ff1af8";
+var live=false,down=false,okAt=0,BUILD="1f18d1b4d3";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -452,7 +454,7 @@ function renderAll(){el(st.mode=="coin"?"coinRes":"fiatRes").appendChild(el("res
 // 1128 공용 웹부품 kit 1.1.0: 맨 끝 탭 Mais(칸 순서는 kit 가 정함), 서로 광고 띠·의견·아이폰 안내도 kit
 var tab=(location.hash=="#mais")?"mais":"calc",kitOn=false;
 function renderTabs(){el("pCalc").hidden=tab!="calc";el("pMais").hidden=tab!="mais";
- document.querySelectorAll("#tabs button").forEach(function(b){b.className=b.dataset.tab==tab?"on":"";b.onclick=function(){tab=b.dataset.tab;if(updReady)el("upd").hidden=false;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0);if(window.DuriupKit&&kitOn)DuriupKit.navTab(tab)}})}
+ document.querySelectorAll("#tabs [data-tab]").forEach(function(b){b.className=b.dataset.tab==tab?"on":"";b.onclick=function(){tab=b.dataset.tab;if(updReady)el("upd").hidden=false;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0);if(window.DuriupKit&&kitOn)DuriupKit.navTab(tab)}})}
 // 1213 kit 1.4.9: 언어 창(머리 🌐·더 보기 언어 줄)은 kit — 앱은 바꾸는 함수만 [KIL 1213]
 function setLang(c){if(!T[c])return;st.lang=c;save();renderAll()}
 // 테마 = 밝게·어둡게 두 가지(시스템 없음). <head> 첫 스크립트가 처음 값을 붙여 둠 [KIL 1213]
@@ -477,7 +479,7 @@ function startKit(){if(!window.DuriupKit)return;kitOn=true;
   houseUrl:"https://sortemax.duriup.com.br/house-ads.json",email:"contato@duriup.com.br",
   stripMount:"#dkStrip",storePrefix:"cambio_dk_",
   installMount:"#dkInstall",icon:"/icons/icon-192.png",appStart:"utm_source=pwa", // 1208 kit 1.4.1+ 설치 띠·더 보기 설치 줄(manifest start_url /?utm_source=pwa)
-  nav:{home:"calc",direct:true,tab:tab,showTab:function(id){tab=id;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0)}},
+  nav:{home:"calc",direct:true,arrows:"head",arrowsHead:"#tabs",/* 1225 kit 1.4.19 ‹ › = 탭 줄 안 왼쪽 — 떠 있으면 첫 화면의 내는 돈을 가림 */tab:tab,showTab:function(id){tab=id;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0)}},
   stats:true}); // 1130 방문 통계(GA 공용 속성, kit 기본 측정 ID)·?src= 꼬리표 — 처리방침에 GA 장 있음
  DuriupKit.mountMais({mount:"#dkMais",shareUrl:"https://cambio.duriup.com.br/",shareQr:"/icons/qr-site.svg",
   shareText:function(l){return (SHARE[l]||SHARE.pt)+"https://cambio.duriup.com.br/"},shareTitle:"Duriup Câmbio",
@@ -523,6 +525,11 @@ if("serviceWorker" in navigator&&BUILD.charAt(0)!="_"){window.addEventListener("
  setInterval(function(){if(document.visibilityState=="visible")updCheck()},1800000)}
 
 INPUTS.forEach(function(id){el(id).addEventListener("input",function(){pressed=false;badAmt(false);calc()})});
+// 칸에 들어올 때 한 번 옛 숫자를 통째로 선택 — 50 을 치면 10050 이 아니라 50 [KIL 1225]. 이미 들어와 있을 때 다시 누르면 보통처럼 커서만
+INPUTS.forEach(function(id){var n=el(id),fresh=false;function all(){if(document.activeElement==n)try{n.setSelectionRange(0,n.value.length)}catch(e){}}
+ n.addEventListener("focus",function(){fresh=true;setTimeout(all,0)});
+ n.addEventListener("click",function(){if(!fresh)return;fresh=false;all();setTimeout(all,30)}); // 손을 뗄 때 커서가 놓이므로 그 뒤에 한 번 더
+ n.addEventListener("input",function(){fresh=false})});
 ["amt","inv"].forEach(function(id){el(id).addEventListener("focus",function(){settle(function(){return document.activeElement==el(id)})});
  el(id).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();goCalc()}})});
 document.querySelectorAll(".calcGo").forEach(function(b){b.onclick=goCalc});
