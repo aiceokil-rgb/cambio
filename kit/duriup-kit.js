@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.21 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.22 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -17,6 +17,7 @@
  *     1.4.13 [KIL·기획부 1218]: 더 보기 맨 아래(바닥 위)에 두 줄 — "{by} — do bolso ao negócio."(표어는 어느 언어든 포어 그대로) · "{oth}" → duriup.com.br/apps/ (새 창, utm). 글 T2·링크 T1 밑줄
  *     1.4.14 [기획부·KIL 1219, 검증실 1219]: 더 보기 맨 아래 둘째 줄("다른 무료 앱 보기") 뺌 — "Mais apps da Duriup" 줄과 뜻 겹침. 대신 앱 목록 창 맨 아래(닫기 위)에 "Ver todos no site ›"(5개 언어) → duriup.com.br/apps/ (utm_campaign=mais_lema 그대로, 통계 mais_row row=site_apps 그대로). 표어 줄은 그대로. ko 표기 Duriup 으로 하나(moreTitle·by)
  *     1.4.15 [KIL 1219·1222]: 나가기 쉽게 — ① init nav.home: 어디서든 뒤로 가기 많아야 두 번(다른 탭 → 첫 화면 → 나감) ② 머리줄 = (?) · Sair 두 개(테마·언어는 더 보기 줄로) ③ Sair = "Sair do app?" Sim/Não → 앱은 닫고, 못 닫는 곳(브라우저)은 닫는 법 그림 (GA exit_tap) ④ 더 보기 표어 아래 "Parcerias e criadores" 메일·인스타 (GA partner_tap)
+ *     1.4.22 [1226 Cambio 실측·기획부]: 창 높이 vh→dvh(삼성 인터넷에서 창 윗줄이 잘림) · 갈 곳이 없으면 ‹ › 숨김 · 설치 띠 한국어는 낱말 단위로 줄 바꿈
  *     1.4.21 [1226 검증실]: 삼성 인터넷은 CloseWatcher 가 뒤로 단추에 안 옴 → 기록 칸 방식(cwOK) · 설치되면 안내 창을 닫음 · 손님 설치 안내 3번→4번 · ‹ › 가 탭 줄 위에 뜬 막대도 비킴 · ‹ › 빈 자리는 늘 맨 아래 · 주소가 바뀌면 kit 창을 닫음 · 바로 나가기가 문지기 칸도 셈
  *     1.4.20 [KIL 1225]: 다른 우리 앱에서 온 손님이 "지금 업데이트"로 다시 열면(앞 주소 = 자기 자신) "설치됨"으로 보고 띠를 숨기던 것 고침. 그때 잘못 남은 표시(pwa2)도 안 믿음.
  *     1.4.19 [KIL 1225]: 뒤로 가기 = 바로 전에 보던 화면, 첫 화면에서는 "한 번 더 누르면 나가요" 뒤 2.5초 안에 한 번 더 누를 때만 나감. ‹ › 단추는 화면 아래 왼쪽(띠가 아래 붙은 앱은 띠 안). 앞 앱으로 돌아가기 줄.
@@ -71,7 +72,7 @@ function css(){
  '.dk-fbbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--greenB,var(--bd2,rgba(127,127,127,.3)));background:var(--greenT,transparent);color:inherit;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}'+
  '.dk-ov,.dk-ovn{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}'+
  '@media(min-width:600px){.dk-ov,.dk-ovn{align-items:center}}'+
- '.dk-sh{width:100%;max-width:440px;max-height:86vh;overflow:auto;background:var(--bg2,var(--surf,#fff));color:var(--t1,#111);border-radius:20px;padding:18px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.45}'+
+ '.dk-sh{width:100%;max-width:440px;max-height:86vh;max-height:86dvh;overflow:auto;background:var(--bg2,var(--surf,#fff));color:var(--t1,#111);border-radius:20px;padding:18px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.45}'+
  '.dk-sh h3{margin:0 0 4px;font-size:18px}.dk-sh p.dk-sub{margin:0 0 12px;color:var(--t2,inherit);opacity:.9}'+
  '.dk-sh textarea{width:100%;box-sizing:border-box;min-height:110px;border:1px solid var(--dk-fi-bd,rgba(128,128,128,.55));border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--surf2,transparent);color:inherit;resize:vertical}'+
  '.dk-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}'+
@@ -506,7 +507,7 @@ var ST=[],PI=0,HY=0,HW=null,HX=0,HT=0,HG=0,HU='',HE=null;
 function cwOK(){return typeof window.CloseWatcher==='function'&&!/; wv\)|SamsungBrowser/.test(navigator.userAgent||'');} // 웹뷰·삼성 인터넷은 뒤로 단추가 CloseWatcher 로 안 옴 [회사폰 삼성 29 실측 1225]
 function hiCW(){return cwOK()&&/Android/i.test(navigator.userAgent||'');} // 안 되는 곳은 기록 칸으로
 function hiInit(){window.addEventListener('scroll',function(){HY=window.scrollY;},{passive:true}); // 앱이 화면을 바꾸는 도중에 재면 이미 줄어 있음 → 굴릴 때마다 적어 둠
- if(NAV.opt.arrowsAd){var ss=document.createElement('style');ss.textContent=NAV.opt.arrowsAd+'{margin-left:104px!important}';document.head.appendChild(ss);}
+ if(NAV.opt.arrowsAd){var ss=document.createElement('style');ss.textContent='html:not(.dk-nv-off) '+NAV.opt.arrowsAd+'{margin-left:104px!important}';document.head.appendChild(ss);}
  if(window.MutationObserver){var mo=function(){new MutationObserver(hiLater).observe(document.body,{childList:true,subtree:true});};if(document.body)mo();else document.addEventListener('DOMContentLoaded',mo);}
  ['resize','focusin','focusout','click','scroll'].forEach(function(v){window.addEventListener(v,hiLater,{passive:true});});
  ST=[{t:NAV.cur,y:0}];PI=0;
@@ -540,6 +541,7 @@ function hiUI(){if(!NAV.opt.hist||!document.body)return;var w=NAV.opt.arrows,n=d
  n.className='dk-nv-'+w;var h=w==='head'&&document.querySelector(NAV.opt.arrowsHead),st=C.stripMount&&C.stripMount.querySelector&&C.stripMount.querySelector('.dk-strip');
  if(st&&!hiFix(st))st=null;
  if(h){if(h.firstElementChild!==n)h.insertBefore(n,h.firstChild);}else if(st){if(st.firstElementChild!==n)st.insertBefore(n,st.firstChild);}else if(n.parentElement!==document.body){document.body.appendChild(n);}
+ var no=PI<1&&!OPEN.length&&PI>=ST.length-1;n.classList.toggle('dk-nv-no',no);document.documentElement.classList.toggle('dk-nv-off',no); // 1.4.22: 갈 곳이 없으면 숨김
  var so=n.parentElement===document.body;n.classList.toggle('dk-nv-solo',so);if(so)hiPos();else{var os=document.getElementById('dk-nv-sp');if(os)os.remove();} // 띠·머리줄에 들어가면 빈 자리도 치움
  var b=n.children[0],f=n.children[1];b.disabled=PI<1&&!OPEN.length;f.disabled=PI>=ST.length-1;b.setAttribute('aria-label',ti('bkB'));f.setAttribute('aria-label',ti('bkF'));
  var rt=document.querySelector('.dk-ret');if(rt)rt.hidden=NAV.cur!==NAV.base;}
@@ -548,7 +550,7 @@ function hiFix(e){for(;e&&e!==document.body;e=e.parentElement)if(/fixed|sticky/.
 var HP=0,HB=null;
 function hiPos(){var n=document.getElementById('dk-nv');if(!n||!n.classList.contains('dk-nv-solo'))return;
  var a=document.activeElement,ty=a&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||a.tagName==='INPUT'&&!/checkbox|radio|button|submit|range|file/.test(a.type)||a.isContentEditable);
- n.hidden=!!(OPEN.length||ty);if(n.hidden)return;n.style.visibility='hidden';
+ n.hidden=!!(OPEN.length||ty);if(n.classList.contains('dk-nv-no')){var q0=document.getElementById('dk-nv-sp');if(q0)q0.remove();return;}if(n.hidden)return;n.style.visibility='hidden';
  if(!n.style.bottom)n.style.bottom='72px';var w=innerWidth,V=Math.round(n.getBoundingClientRect().bottom+parseFloat(n.style.bottom)),y=V,k=0,xs=[24,70,w/2],bar=null,ad=NAV.opt.arrowsAd&&document.querySelector(NAV.opt.arrowsAd);
  var nh=(n.offsetHeight||46)+8;
  for(;k<4;k++){var top=y;xs.forEach(function(x){[3,nh/2,nh].forEach(function(up){var e=document.elementFromPoint(x,y-up),f=e&&!n.contains(e)&&hiFix(e);if(!f)return;var b=f.getBoundingClientRect();if(b.height<innerHeight*.45&&b.top<top&&b.bottom>=y-nh){top=b.top;bar=bar||f;}});});if(top>=y)break;y=top;}
@@ -809,6 +811,7 @@ function renderInstallBits(){
  if(m){if(!show){m.innerHTML='';}else if(!m.firstChild){
   m.innerHTML='<div class="dk-ibar"><img alt="" src="'+esc(C.icon||'icons/icon-192.png')+'"><div><b></b><span></span></div><button type="button" class="dk-p" data-dk-go></button><button type="button" class="dk-ix" aria-label="✕">✕</button></div>';
   m.querySelector('b').textContent=ti(io?'barTI':'barT');m.querySelector('span').textContent=ti('barS');m.querySelector('[data-dk-go]').textContent=ti(io?'barGoI':'barGo'); // 아이폰: "홈 화면에 추가"
+  [m.querySelector('b'),m.querySelector('span')].forEach(function(e){if(/[가-힣]/.test(e.textContent))e.style.wordBreak='keep-all';}); // 1.4.22: "설치하/기" 로 끊기지 않게
   m.querySelector('[data-dk-go]').onclick=function(){openInstall('bar');};
   m.querySelector('.dk-ix').onclick=function(){ls('ibar_hide',String(Date.now()));m.innerHTML='';tr('install_bar_close',{});};
   tr('install_bar_shown',{kind:k});}}
@@ -821,7 +824,7 @@ function cssInst(){
  '#dk-bye{border:1.5px solid rgba(255,255,255,.35);position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);background:#101814;color:#fff;font-size:1rem;font-weight:700;padding:14px 20px;border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.18s;z-index:100000;max-width:84vw;text-align:center;width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;word-break:keep-all;text-wrap:balance}#dk-bye.on{opacity:1;transform:translate(-50%,-50%)}'+
  '#dk-nv{display:flex;flex:none;pointer-events:auto}#dk-nv button{width:40px;height:44px;border:0;background:none;color:inherit;color:'+T1+';padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:12px}#dk-nv button:active{background:'+S3+'}#dk-nv svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#dk-nv button:disabled{opacity:.25;cursor:default}'+
  '.dk-strip #dk-nv{margin-left:-6px;border-right:1px solid '+BD+';padding-right:2px}.dk-nv-head{margin:0 -4px 0 -8px}.dk-nv-head button{width:34px!important}'+
- '.dk-nv-solo{position:fixed;left:10px;bottom:72px;background:linear-gradient(var(--surf,var(--card,transparent)),var(--surf,var(--card,transparent))),var(--bg,Canvas);border:1px solid '+BD+';border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:18}#dk-nv[hidden]{display:none}'+
+ '.dk-nv-solo{position:fixed;left:10px;bottom:72px;background:linear-gradient(var(--surf,var(--card,transparent)),var(--surf,var(--card,transparent))),var(--bg,Canvas);border:1px solid '+BD+';border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:18}#dk-nv[hidden]{display:none}#dk-nv.dk-nv-no{display:none!important}'+
  '.dk-ret{display:block;width:100%;min-height:44px;margin:0 0 10px;padding:9px 14px;text-align:left;font:inherit;font-size:.9rem;font-weight:700;color:'+T1+';background:'+S3+';border:1px solid '+BD+';border-radius:14px;cursor:pointer}.dk-ret[hidden]{display:none}'+
  '.dk-ibar{display:flex;align-items:center;gap:10px;background:var(--surf,#fff);border:1px solid '+GB+';border-radius:16px;padding:9px 10px;margin:0 0 10px;box-shadow:var(--sh,0 6px 18px rgba(0,0,0,.08))}'+
  '.dk-ibar img{width:38px;height:38px;border-radius:10px;flex:none}.dk-ibar div{flex:1;min-width:0}.dk-ibar b{display:block;font-size:.9rem;color:'+T1+'}.dk-ibar span{display:block;font-size:.74rem;color:'+T2+'}'+
@@ -855,11 +858,11 @@ function cssInst(){
  '.dk-sw{position:relative;flex:none;width:44px;height:26px;margin-left:auto;border-radius:99px;background:var(--bd2,rgba(127,127,127,.38));transition:background .2s}.dk-sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}'+
  '.dk-l-r[aria-checked=true] .dk-sw{background:'+G+'}.dk-l-r[aria-checked=true] .dk-sw i{left:21px}'+
  /* 사용법 넘겨 보기 */
- '.dk-hw{display:flex;flex-direction:column;max-height:calc(100vh - 40px)}.dk-hw-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}.dk-hw-hd h3{flex:1;margin:0}.dk-hw-n{color:'+T2+';font-size:.82rem;font-weight:600}'+
+ '.dk-hw{display:flex;flex-direction:column;max-height:calc(100vh - 40px);max-height:calc(100dvh - 64px)}.dk-hw-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}.dk-hw-hd h3{flex:1;margin:0}.dk-hw-n{color:'+T2+';font-size:.82rem;font-weight:600}'+
  '.dk-hw-x{background:none;border:none;color:'+T2+';font-size:1.5rem;min-width:44px;min-height:44px;cursor:pointer}'+
  '.dk-hw-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;flex:1;min-height:0}.dk-hw-tr::-webkit-scrollbar{display:none}'+
  '.dk-hw-s{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0}'+
- '.dk-hw-s img{display:block;width:auto;max-width:100%;max-height:52vh;border-radius:16px;border:1px solid '+BD+';box-shadow:0 4px 16px rgba(0,0,0,.12);background:'+S2+'}'+
+ '.dk-hw-s img{display:block;width:auto;max-width:100%;max-height:52vh;max-height:max(120px,min(52vh,calc(100dvh - 310px)));border-radius:16px;border:1px solid '+BD+';box-shadow:0 4px 16px rgba(0,0,0,.12);background:'+S2+'}'+
  '.dk-hw-s b{display:block;font-size:1.08rem;margin:14px 0 4px}.dk-hw-s p{margin:0;color:'+T2+';font-size:.92rem;line-height:1.5;max-width:340px}'+
  '.dk-hw-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 10px}.dk-hw-dots i{width:7px;height:7px;border-radius:99px;background:'+BD+';transition:all .2s}.dk-hw-dots i.on{width:20px;background:'+G+'}'+
  '.dk-hw-ft{display:flex;gap:8px}.dk-hw-ft .dk-btn{flex:1;font-size:.9rem}.dk-hw-ft .dk-p{flex:2}'+
@@ -1035,7 +1038,7 @@ function openHowto(start){
   '</div><div class="dk-hw-dots">'+st.map(function(){return '<i></i>';}).join('')+'</div><div class="dk-hw-ft"><button type="button" class="dk-btn" data-dk-hw-p>'+esc(ti('hwPrev'))+'</button><button type="button" class="dk-p" data-dk-hw-n></button></div></div>';
  tr('howto_open',{});
  sheet(h,function(b,close){var tr_=b.querySelector('.dk-hw-tr'),dots=b.querySelectorAll('.dk-hw-dots i'),pv=b.querySelector('[data-dk-hw-p]'),nx=b.querySelector('[data-dk-hw-n]'),cnt=b.querySelector('.dk-hw-n');
-  b.style.maxHeight='calc(100vh - 24px)';
+  b.style.maxHeight='calc(100vh - 24px)';b.style.maxHeight='calc(100dvh - 24px)';
   function show(k){i=k;dots.forEach(function(d,j){d.classList.toggle('on',j===i);});cnt.textContent=(i+1)+' / '+n;pv.style.visibility=i?'visible':'hidden';nx.textContent=i===n-1?ti('hwDone'):ti('hwNext')+' →';}
   function go(k){tr_.scrollTo({left:k*tr_.clientWidth+k*12,behavior:'smooth'});show(k);}
   var tmr;tr_.addEventListener('scroll',function(){clearTimeout(tmr);tmr=setTimeout(function(){var k=Math.round(tr_.scrollLeft/(tr_.clientWidth+12));if(k!==i)show(k);},80);});
@@ -1078,7 +1081,7 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.21',
+ version:'1.4.22',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);

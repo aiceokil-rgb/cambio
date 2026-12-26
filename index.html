@@ -223,7 +223,7 @@ html body .dk-sh textarea{font-size:16px}
   <button type="button" data-tab="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/></svg><span data-t="tabCalc"></span></button>
   <button type="button" data-tab="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-t="tabMais"></span></button>
 </nav>
-<script defer src="/kit/duriup-kit.js?v=1421"></script>
+<script defer src="/kit/duriup-kit.js?v=1422"></script>
 
 <script>
 (function(){
@@ -315,7 +315,7 @@ var q=new URLSearchParams(location.search).get("lang");
 if(q&&T[q])st.lang=q;else if(!ls("cambio.web")){var nl=(navigator.language||"pt").slice(0,2);if(T[nl])st.lang=nl}
 var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
-var live=false,down=false,okAt=0,BUILD="483032bc8c";
+var live=false,down=false,okAt=0,BUILD="75d966c069";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -467,7 +467,7 @@ function calcMain(){
  out.innerHTML='<div class="say">'+t(m[0]=="card"?"sCard":"sBuy").replace("{a}",(st.mode=="eur"?"€ ":"US$ ")+num(amount,amount%1?2:0))+doneTag()+'</div><div class="total">'+brl(r.total)+"</div>"+tag()+extra+note+
   '<div class="via">'+t(m[0])+(p?" · "+presetName(p)+(p.spread==null?spTag(m,p):""):"")+"</div>"+(kind=="cash"&&st.mode=="usd"?vetBox():"")+
   '<ul class="lines">'+line(t("base"),brl(r.base))+(r.sp>0?line(t("spread"),brl(r.sp)):"")+line(t("iof")+" ("+num(iof*100,iof*100%1?1:0)+"%)",brl(r.io))+
-  line(t("eff"),"R$ "+num(r.total/amount,4))+"</ul>";
+  (amount?line(t("eff"),"R$ "+num(r.total/amount,4)):"")+"</ul>";
 }
 
 function renderAll(){el(st.mode=="coin"?"coinRes":"fiatRes").appendChild(el("result"));el("amtLabel").textContent=t(st.mode=="eur"?"lEur":"lUsd");renderStatic();showErr(down&&!live);renderRates();renderForm();renderTabs();chart();worldList();if(hist)loadExtra();if(window.DuriupKit&&kitOn)DuriupKit.relang()}
@@ -547,10 +547,10 @@ if("serviceWorker" in navigator&&BUILD.charAt(0)!="_"){window.addEventListener("
 
 INPUTS.forEach(function(id){el(id).addEventListener("input",function(){pressed=false;badAmt(false);calc()})});
 // 칸에 들어올 때 한 번 옛 숫자를 통째로 선택 — 50 을 치면 10050 이 아니라 50 [KIL 1225]. 이미 들어와 있을 때 다시 누르면 보통처럼 커서만
-INPUTS.forEach(function(id){var n=el(id),fresh=false;function all(){if(document.activeElement==n)try{n.setSelectionRange(0,n.value.length)}catch(e){}}
- n.addEventListener("focus",function(){fresh=true;setTimeout(all,0)});
+INPUTS.forEach(function(id){var n=el(id),fresh=false,typed=false;function all(){if(!typed&&document.activeElement==n)try{n.setSelectionRange(0,n.value.length)}catch(e){}}
+ n.addEventListener("focus",function(){fresh=true;typed=false;setTimeout(all,0)});
  n.addEventListener("click",function(){if(!fresh)return;fresh=false;all();setTimeout(all,30)}); // 손을 뗄 때 커서가 놓이므로 그 뒤에 한 번 더
- n.addEventListener("input",function(){fresh=false})});
+ n.addEventListener("input",function(){fresh=false;typed=true})}); // 치기 시작하면 다시 선택하지 않음(첫 숫자가 지워짐)
 ["amt","inv"].forEach(function(id){el(id).addEventListener("focus",function(){settle(function(){return document.activeElement==el(id)})});
  el(id).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();goCalc()}})});
 document.querySelectorAll(".calcGo").forEach(function(b){b.onclick=goCalc});
