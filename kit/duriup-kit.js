@@ -17,6 +17,7 @@
  *     1.4.13 [KIL·기획부 1218]: 더 보기 맨 아래(바닥 위)에 두 줄 — "{by} — do bolso ao negócio."(표어는 어느 언어든 포어 그대로) · "{oth}" → duriup.com.br/apps/ (새 창, utm). 글 T2·링크 T1 밑줄
  *     1.4.14 [기획부·KIL 1219, 검증실 1219]: 더 보기 맨 아래 둘째 줄("다른 무료 앱 보기") 뺌 — "Mais apps da Duriup" 줄과 뜻 겹침. 대신 앱 목록 창 맨 아래(닫기 위)에 "Ver todos no site ›"(5개 언어) → duriup.com.br/apps/ (utm_campaign=mais_lema 그대로, 통계 mais_row row=site_apps 그대로). 표어 줄은 그대로. ko 표기 Duriup 으로 하나(moreTitle·by)
  *     1.4.15 [KIL 1219·1222]: 나가기 쉽게 — ① init nav.home: 어디서든 뒤로 가기 많아야 두 번(다른 탭 → 첫 화면 → 나감) ② 머리줄 = (?) · Sair 두 개(테마·언어는 더 보기 줄로) ③ Sair = "Sair do app?" Sim/Não → 앱은 닫고, 못 닫는 곳(브라우저)은 닫는 법 그림 (GA exit_tap) ④ 더 보기 표어 아래 "Parcerias e criadores" 메일·인스타 (GA partner_tap)
+ *     1.4.20 [KIL 1225]: 다른 우리 앱에서 온 손님이 "지금 업데이트"로 다시 열면(앞 주소 = 자기 자신) "설치됨"으로 보고 띠를 숨기던 것 고침. 그때 잘못 남은 표시(pwa2)도 안 믿음.
  *     1.4.19 [KIL 1225]: 뒤로 가기 = 바로 전에 보던 화면, 첫 화면에서는 "한 번 더 누르면 나가요" 뒤 2.5초 안에 한 번 더 누를 때만 나감. ‹ › 단추는 화면 아래 왼쪽(띠가 아래 붙은 앱은 띠 안). 앞 앱으로 돌아가기 줄.
  *             nav.home+direct 인 앱은 저절로, 나머지는 nav.hist:true. 앱이 만든 창은 layer·layerOff, 주소로 화면을 옮기는 앱은 navReplace(이름, 밑에 깔 화면).
  *     1.4.18 [KIL 1225 급함]: 설치 띠 — 설치한 우리 앱(Play·웹앱) 안에서 다른 우리 앱을 열면 standalone 이 참이라 "이미 설치됨"으로 보고 표시까지 남기던 것을 고침(guest). 잘못 남은 옛 표시는 저절로 지움
@@ -720,13 +721,16 @@ function startHit(){var s=C.appStart;if(!s)return false;
 function guest(){
  if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')||startHit()||inPlayApp())return false;
  var k=C.storePrefix+'guest';try{if(sessionStorage.getItem(k))return true;
-  if(!standalone()||!/^https?:/.test(document.referrer)||new URL(document.referrer).origin===location.origin)return false;sessionStorage.setItem(k,'1');}catch(e){return false;}return true;}
+  if(!standalone()||!/^https?:/.test(document.referrer))return false;
+  if(new URL(document.referrer).origin===location.origin){var q=new URLSearchParams(Q0),m=q.get('utm_medium');if(q.get('utm_source')!=='house'||!m||m===C.app||appMarkKind()==='pwa')return false;} // 1.4.20 새로 고침·업데이트 뒤엔 앞 주소가 자기 자신 → 우리 앱 링크 꼬리표로 가름(아이콘으로 연 적 있으면 깔린 것)
+sessionStorage.setItem(k,'1');}catch(e){return false;}return true;}
 function ownApp(){return standalone()&&!guest();}
-function appMark(kind){ls('app',(kind==='pwa'?'pwa2':kind)+'|'+Date.now());} // pwa2 = 1.4.18 부터의 표시. 옛 pwa 는 손님에게도 남았던 것이라 kit 로 설치한 기록(inst_at)이 있을 때만 믿음
+function appMark(kind){ls('app',(kind==='pwa'?'pwa3':kind)+'|'+Date.now());} // pwa3 = 1.4.20 부터의 표시. 옛 pwa·pwa2 는 손님에게도 남았던 것이라 kit 로 설치한 기록(inst_at)이 있을 때만 믿음
 function appMarkKind(){var v=String(ls('app')||'').split('|');if(!v[0]||Date.now()-(+v[1]||0)>=30*864e5)return '';
- if(v[0]==='pwa'&&!ls('inst_at')){appUnmark();return '';}return v[0]==='pwa2'?'pwa':v[0];}
+ if(/^pwa2?$/.test(v[0])&&!ls('inst_at')){appUnmark();return '';}return /^pwa/.test(v[0])?'pwa':v[0];}
 function appUnmark(){try{localStorage.removeItem(C.storePrefix+'app');}catch(e){}}
-function appCheck(){if(DKENV)return;if(guest()&&appMarkKind()==='pwa')appUnmark();var k=inPlayApp()?'play':ownApp()&&/^android-app:/.test(document.referrer)?'twa':(ownApp()||startHit())?'pwa':'';if(k)appMark(k);} // twa = Play 로 깐 앱(playPackage 를 안 준 앱도). 손님으로 와도 지우지 않음
+function appCheck(){if(DKENV)return;if(guest()&&appMarkKind()==='pwa')appUnmark();var k=inPlayApp()?'play':ownApp()&&/^android-app:/.test(document.referrer)?'twa':(ownApp()&&!selfRef()||startHit())?'pwa':'';if(k)appMark(k);}
+function selfRef(){try{return new URL(document.referrer).origin===location.origin;}catch(e){return false;}} // 새로 고침 뒤엔 깔린 것인지 확실하지 않음 → 30일 표시는 안 남김 // twa = Play 로 깐 앱(playPackage 를 안 준 앱도). 손님으로 와도 지우지 않음
 function hasApp(){return ownApp()||inPlayApp()||!!appMarkKind();}
 function storeFor(){var s=C.storeUrl;if(!s)return '';if(typeof s==='string')s={android:s};var u=navigator.userAgent||'';
  if(/Android/i.test(u))return s.android||'';if(isIOS())return s.ios||'';return '';}
@@ -1067,7 +1071,7 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.19',
+ version:'1.4.20',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
