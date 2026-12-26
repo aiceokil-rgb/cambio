@@ -1,7 +1,7 @@
 /* Duriup Câmbio — 인터넷이 없어도 계산기가 열리게 [KIL 1224 ok].
  * VERSION 은 site/build_site.py 가 파일 내용으로 도장 찍는다(손으로 고치지 않음). 원본 docs/web/sw.js.
  * 화면 파일만 다룬다. 시세·세율(다른 주소 서버)은 건드리지 않음 — 저장 시세와 그 시각 표시는 화면(calculadora.html)이 한다. */
-var VERSION = 'cambio-28dfed5354';
+var VERSION = 'cambio-56bde78022';
 var SHELL = ["/", "/kit/duriup-kit.js?v=1420", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/qr-site.svg", "/privacidade/", "/baixar/"];
 var WAIT = 4000; // 신호가 약하면 4초 뒤 저장해 둔 화면으로
 self.addEventListener('install', function (e) {

@@ -29,6 +29,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 main{max-width:560px;margin:0 auto;padding:16px 16px 24px}
+body .dk-ret{margin-top:10px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--t1);font-size:17px}
 .brand img{width:34px;height:34px;border-radius:9px;background:#fff}
@@ -309,7 +310,7 @@ var q=new URLSearchParams(location.search).get("lang");
 if(q&&T[q])st.lang=q;else if(!ls("cambio.web")){var nl=(navigator.language||"pt").slice(0,2);if(T[nl])st.lang=nl}
 var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
-var live=false,down=false,okAt=0,BUILD="28dfed5354";
+var live=false,down=false,okAt=0,BUILD="56bde78022";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
