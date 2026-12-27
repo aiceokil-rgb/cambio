@@ -2,12 +2,12 @@
  * v 와 아래 "내용" 줄은 site/build_site.py 가 도장 찍는다(손으로 고치지 않음). 원본 docs/web/sw.js.
  * v = docs/web/novidades.json 맨 앞 판. 화면이 바뀌었는데 판을 안 올리면 빌드가 멈춘다.
  * 화면 파일만 다룬다. 시세·세율(다른 주소 서버)은 건드리지 않음 — 저장 시세와 그 시각 표시는 화면(calculadora.html)이 한다. */
-// 내용 cambio-f11b71c12b   (옛 방식으로 켜 둔 화면은 이 글자를 보고 "새 버전" 띠를 띄움)
-importScripts('/kit/dk-sw.js?v=1505');
+// 내용 cambio-001fd55de7   (옛 방식으로 켜 둔 화면은 이 글자를 보고 "새 버전" 띠를 띄움)
+importScripts('/kit/dk-sw.js?v=1506');
 dkSW({
-  app: 'cambio', v: '1.5.5',
+  app: 'cambio', v: '1.5.6',
   // 페이지가 실제로 부르는 주소 그대로(?v 포함)
-  shell: ["/", "/index.html", "/kit/duriup-kit.js?v=1505", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/qr-site.svg", "/privacidade/", "/baixar/"],
+  shell: ["/", "/index.html", "/kit/duriup-kit.js?v=1506", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/qr-site.svg", "/privacidade/", "/baixar/"],
   old: function (k) { return /^cambio-[0-9a-f]{10}$/.test(k); }, // 옛 판 캐시만 지움(cambio-data 는 남김)
   live: function (u) { return u.pathname === '/vet.json'; }      // 다달이 바뀌는 자료 — 판에 묶지 않음(아래에서 처리)
 });
