@@ -187,6 +187,14 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 #note .acts{display:flex;gap:8px;margin-top:10px}#note .acts button{flex:1;min-width:0;min-height:46px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--t1)}
 #note .acts button.main{background:var(--green);border-color:var(--green);color:var(--card)}
 @media (max-width:340px){#nm{flex-wrap:wrap}#nm button{flex:1 1 45%}}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.jump button{flex:1 1 30%;min-width:0;min-height:38px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--green);font:inherit;font-size:13px;font-weight:700;line-height:1.2;padding:6px 4px;cursor:pointer;word-break:keep-all}
+#budget,#note,#buy{scroll-margin-top:10px}
+#budget h2{font-size:19px;margin:0 0 4px}#budget .inp{background:var(--card);border-color:var(--bd2)}
+#budget .two{display:flex;gap:8px}#budget .two>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+#budget .share{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:14px;font-weight:700}
+#gOut .board{margin-top:14px;padding:14px}#gOut .lab{font-size:14px;color:rgba(255,255,255,.78)}
+#gOut .tot{white-space:nowrap;font-size:clamp(26px,9vw,42px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+#gOut .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-top:1px solid rgba(255,255,255,.18)}#gOut .ln b{white-space:nowrap}#gOut .ln small{display:block;font-size:11.5px;color:rgba(255,255,255,.75)}
 @media (max-width:340px){.board{padding:12px 10px 10px}.board .go button{padding:0 10px}.step button{width:32px}.step input{width:50px}.crow .df b{font-size:17px}}
 </style>
 </head>
@@ -278,6 +286,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 
 <section id="pTrip" hidden>
 <h2 data-t="cmpTitle" style="font-size:19px;margin:6px 0 10px"></h2>
+<div class="jump"><button type="button" data-to="budget" data-t="jBud"></button><button type="button" data-to="note" data-t="nTitle"></button><button type="button" data-to="buy" data-t="jBuy"></button></div>
 <div class="seg" id="tmode"><button data-m="usd">US$</button><button data-m="eur">€</button></div>
 <div class="board">
   <label class="f" id="tLabel" for="tamt"></label>
@@ -286,6 +295,20 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 </div>
 <div class="hint" data-t="cmpNote"></div>
 <div class="under" id="tunder"></div>
+
+<div class="card" id="budget">
+  <h2 data-t="gTitle"></h2>
+  <div class="hint" data-t="gLead"></div>
+  <label class="f" data-t="gDay" for="gd"></label><div class="inp small"><em id="gdCur">US$</em><input id="gd" inputmode="decimal" autocomplete="off"></div>
+  <div class="two">
+    <div><label class="f" data-t="gDays" for="gn"></label><div class="inp small"><input id="gn" inputmode="numeric" autocomplete="off"></div></div>
+    <div><label class="f" data-t="gPeople" for="gp"></label><div class="inp small"><input id="gp" inputmode="numeric" autocomplete="off" placeholder="1"></div></div>
+  </div>
+  <div class="share"><span data-t="gShare"></span><div class="step" id="gStep"><button type="button" id="gMinus">−</button><b id="gPct" style="min-width:56px;text-align:center"></b><button type="button" id="gPlus">+</button></div></div>
+  <div class="hint" id="gRest"></div>
+  <div id="gOut"></div>
+  <div class="hint" data-t="gNote"></div>
+</div>
 
 <div class="card" id="note">
   <h2 data-t="nTitle"></h2>
@@ -432,7 +455,7 @@ var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
 var live=false,down=false,okAt=0;
 // 판 번호 — build_site.py 가 novidades.json 맨 앞 v 를 도장 찍는다(sw.js 의 v 와 같음). 손으로 고치지 않음
-var VER="1.7.0";
+var VER="1.7.1";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -700,11 +723,35 @@ el("nSave").onclick=function(){var f=noteFile();if(!noteBlob)return;
  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&canFile(f))return noteShare(f);
  var a=document.createElement("a");a.href=URL.createObjectURL(noteBlob);a.download="cambio-"+cur()+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)};
 
+// ---------- 여행 탭: 여행 예산 ----------
+Object.assign(T.pt,{"jBud": "Orçamento", "jBuy": "Comprar lá fora", "gTitle": "Orçamento da viagem", "gLead": "Quanto juntar em reais. Fica salvo só neste aparelho.", "gDay": "Por dia, cada pessoa", "gDays": "Dias", "gPeople": "Pessoas", "gShare": "No cartão de crédito", "gRest": "O resto ({p}) em dinheiro.", "gTot": "Total da viagem ({fx})", "gCard": "Cartão ({p})", "gCash": "Dinheiro ({p})", "gEach": "Por pessoa", "gNote": "Estimativa com a cotação de agora; hotel e passagem não entram se você não somar no valor por dia."});
+Object.assign(T.es,{"jBud": "Presupuesto", "jBuy": "Comprar afuera", "gTitle": "Presupuesto del viaje", "gLead": "Cuánto juntar en reales. Se guarda solo en este equipo.", "gDay": "Por día, cada persona", "gDays": "Días", "gPeople": "Personas", "gShare": "Con tarjeta de crédito", "gRest": "El resto ({p}) en efectivo.", "gTot": "Total del viaje ({fx})", "gCard": "Tarjeta ({p})", "gCash": "Efectivo ({p})", "gEach": "Por persona", "gNote": "Estimación con la cotización de ahora; hotel y pasaje no entran si no los sumas al valor por día."});
+Object.assign(T.en,{"jBud": "Budget", "jBuy": "Buy abroad", "gTitle": "Trip budget", "gLead": "How many reais to set aside. Saved on this device only.", "gDay": "Per day, per person", "gDays": "Days", "gPeople": "People", "gShare": "On credit card", "gRest": "The rest ({p}) in cash.", "gTot": "Whole trip ({fx})", "gCard": "Card ({p})", "gCash": "Cash ({p})", "gEach": "Per person", "gNote": "Estimate at the current rate; hotel and flights are not included unless you add them to the daily amount."});
+Object.assign(T.ko,{"jBud": "여행 예산", "jBuy": "사 올까", "gTitle": "여행 예산", "gLead": "헤알로 얼마를 준비할지. 이 폰에만 저장돼요.", "gDay": "한 사람 하루", "gDays": "며칠", "gPeople": "몇 명", "gShare": "신용카드로", "gRest": "나머지 {p}는 현금.", "gTot": "여행 전체 ({fx})", "gCard": "카드 ({p})", "gCash": "현금 ({p})", "gEach": "한 사람 몫", "gNote": "지금 시세로 낸 어림값이에요. 숙박·항공권은 하루 금액에 넣지 않으면 빠져요."});
+Object.assign(T.zh,{"jBud": "旅行预算", "jBuy": "国外购物", "gTitle": "旅行预算", "gLead": "需要准备多少雷亚尔。只保存在本机。", "gDay": "每人每天", "gDays": "天数", "gPeople": "人数", "gShare": "用信用卡", "gRest": "其余 {p} 用现金。", "gTot": "全程合计（{fx}）", "gCard": "刷卡（{p}）", "gCash": "现金（{p}）", "gEach": "每人", "gNote": "按当前汇率估算；住宿和机票若未计入每日金额则不包含。"});
+var BUD_IDS=["gd","gn","gp"],budShare=70;
+function saveBud(){var o={share:budShare};BUD_IDS.forEach(function(id){o[id]=el(id).value});ls("cambio.web.budget",JSON.stringify(o))}
+(function(){try{var o=JSON.parse(localStorage.getItem("cambio.web.budget")||"null");if(!o)return;BUD_IDS.forEach(function(id){if(typeof o[id]=="string")el(id).value=o[id]});if(o.share>=0&&o.share<=100)budShare=o.share}catch(e){}})();
+function renderBudget(){var c=cur(),out=el("gOut"),p1=budShare+"%",p2=(100-budShare)+"%";
+ el("gdCur").textContent=sym().trim();el("gPct").textContent=p1;el("gRest").textContent=t("gRest").replace("{p}",p2);
+ var day=parse(el("gd").value),days=parse(el("gn").value),ppl=parse(el("gp").value)||1,qc=quote("card",c),qd=quote("cash",c);
+ if(!day||!days||!qc||!qd){out.innerHTML="";return}
+ var fx=day*days*ppl,fc=fx*budShare/100,fd=fx-fc;
+ if((fc&&qc.err)||(fd&&qd.err)){out.innerHTML='<div class="hint">'+t("needRate")+"</div>";return}
+ var vc=fc?fc*qc.unit:0,vd=fd?fd*qd.unit:0,line=function(label,f,v,q){return '<div class="ln"><span>'+label+" · "+sym().trim()+"\u00a0"+num(f,2)+(q?'<small></small>':"")+"</span><b>"+brl(v)+"</b></div>"};
+ out.innerHTML='<div class="board"><div class="lab"></div><div class="tot">'+brl(vc+vd)+"</div>"+line(t("gCard").replace("{p}",p1),fc,vc,qc)+line(t("gCash").replace("{p}",p2),fd,vd,qd)+(ppl>1?'<div class="ln"><span>'+t("gEach")+"</span><b>"+brl((vc+vd)/ppl)+"</b></div>":"")+"</div>";
+ out.querySelector(".lab").textContent=t("gTot").replace("{fx}",sym()+num(fx,2));
+ var sm=out.querySelectorAll(".ln small");sm[0].textContent=whoOf(qc);sm[1].textContent=whoOf(qd);
+}
+function budStep(d){budShare=Math.max(0,Math.min(100,budShare+d));saveBud();renderBudget()}
+el("gMinus").onclick=function(){budStep(-10)};el("gPlus").onclick=function(){budStep(10)};
+document.querySelectorAll(".jump button").forEach(function(b){b.onclick=function(){el(b.dataset.to).scrollIntoView({behavior:"smooth",block:"start"})}});
+
 // ---------- 여행 탭: 네 방법을 한꺼번에 ----------
 function renderTrip(){var c=cur(),a=parse(el("amt").value),cols=el("cols");
  el("tcur").textContent=rev?"R$":sym().trim();el("tLabel").textContent=t(rev?"lBrl":c=="eur"?"lEur":"lUsd");
  if(document.activeElement!=el("tamt"))el("tamt").value=el("amt").value;
- cols.innerHTML="";el("tunder").innerHTML="";renderBuy();renderNote();
+ cols.innerHTML="";el("tunder").innerHTML="";renderBuy();renderNote();renderBudget();
  if(!a)return;var r=ranked(c,a),list=r.ok;if(!list.length)return;
  var b=list[0],max=Math.max.apply(null,list.map(valOf));
  var best=function(q){return Math.abs(valOf(q)-valOf(b))<0.005};
@@ -799,10 +846,11 @@ INPUTS.forEach(function(id){el(id).addEventListener("input",function(){pressed=f
 el("custom").addEventListener("input",function(){var k=el("customBox").dataset.kind;if(k)typed[k+"."+cur()]=this.value;pressed=false;calc()});
 el("tamt").addEventListener("input",function(){el("amt").value=this.value;pressed=false;badAmt(false);if(st.mode!="coin")calc();else renderTrip()});
 BUY_IDS.forEach(function(id){el(id).addEventListener("input",function(){saveBuy();renderBuy()});el(id).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}})});
+BUD_IDS.forEach(function(id){el(id).addEventListener("input",function(){saveBud();renderBudget()});el(id).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}})});
 el("bself").addEventListener("change",function(){buy.self=this.checked;saveBuy();renderBuy()});
 el("tamt").addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}});
 // 칸에 들어올 때 한 번 옛 숫자를 통째로 선택 — 50 을 치면 10050 이 아니라 50 [KIL 1225]. 이미 들어와 있을 때 다시 누르면 보통처럼 커서만
-INPUTS.concat(["custom","tamt","pct"],BUY_IDS).forEach(function(id){var n=el(id),fresh=false,typed=false;function all(){if(!typed&&document.activeElement==n)try{n.setSelectionRange(0,n.value.length)}catch(e){}}
+INPUTS.concat(["custom","tamt","pct"],BUY_IDS,BUD_IDS).forEach(function(id){var n=el(id),fresh=false,typed=false;function all(){if(!typed&&document.activeElement==n)try{n.setSelectionRange(0,n.value.length)}catch(e){}}
  n.addEventListener("focus",function(){fresh=true;typed=false;setTimeout(all,0)});
  n.addEventListener("click",function(){if(!fresh)return;fresh=false;all();setTimeout(all,30)}); // 손을 뗄 때 커서가 놓이므로 그 뒤에 한 번 더
  n.addEventListener("input",function(){fresh=false;typed=true})}); // 치기 시작하면 다시 선택하지 않음(첫 숫자가 지워짐)

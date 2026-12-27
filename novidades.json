@@ -1,5 +1,27 @@
 [
  {
+  "v": "1.7.1",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Não dava para saber quanto juntar para a viagem",
+     "es": "No se sabía cuánto juntar para el viaje",
+     "en": "You could not tell how much to set aside for a trip",
+     "ko": "여행에 헤알을 얼마 준비할지 알 수 없었어요",
+     "zh": "不知道旅行要准备多少雷亚尔"
+    },
+    "f": {
+     "pt": "Aba Viagem: orçamento por dia, dias e pessoas, cartão e dinheiro",
+     "es": "Pestaña Viaje: presupuesto por día, días y personas, tarjeta y efectivo",
+     "en": "Trip tab: budget by day, days and people, card and cash",
+     "ko": "여행 탭: 하루 금액·날 수·사람으로 카드와 현금 예산",
+     "zh": "旅行页：按每天金额、天数和人数算刷卡与现金预算"
+    }
+   }
+  ]
+ },
+ {
   "v": "1.7.0",
   "urgent": false,
   "items": [
