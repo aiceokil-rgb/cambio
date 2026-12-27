@@ -1,0 +1,40 @@
+[
+ {
+  "v": "1.5",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "A faixa dos outros apps ficava só no fim da página, e a parte de baixo era diferente em cada app nosso",
+     "es": "La franja de otras apps quedaba al final de la página, y la parte de abajo era distinta en cada app nuestra",
+     "en": "The other-apps strip was only at the end of the page, and the bottom looked different in each of our apps",
+     "ko": "다른 앱 띠는 화면 맨 끝에만 있었고, 아래 모양이 우리 앱마다 달랐어요",
+     "zh": "其他应用的推荐条只在页面最底部，而且我们各个应用的底部样子都不一样"
+    },
+    "f": {
+     "pt": "Agora a faixa fica logo acima das abas, e ‹ › fica embaixo à esquerda",
+     "es": "Ahora la franja está justo encima de las pestañas, y ‹ › abajo a la izquierda",
+     "en": "The strip now sits right above the tabs, and ‹ › is at the bottom left",
+     "ko": "띠는 아래 탭 바로 위에, ‹ › 는 왼쪽 아래에 두었어요",
+     "zh": "推荐条现在固定在标签栏上方，‹ › 在左下方"
+    }
+   },
+   {
+    "p": {
+     "pt": "A versão nova podia entrar sem você saber",
+     "es": "La versión nueva podía entrar sin que lo supieras",
+     "en": "A new version could arrive without you knowing",
+     "ko": "새 버전이 모르는 사이에 바뀔 수 있었어요",
+     "zh": "新版本可能在你不知情时就换上了"
+    },
+    "f": {
+     "pt": "Agora você vê o que mudou e só atualiza quando tocar em Atualizar",
+     "es": "Ahora ves qué cambió y solo se actualiza cuando tocas Actualizar",
+     "en": "Now you see what changed, and it updates only when you tap Update",
+     "ko": "무엇이 바뀌는지 먼저 보고, [업데이트]를 누를 때만 바뀌어요",
+     "zh": "现在会先告诉你改了什么，点“更新”后才会更换"
+    }
+   }
+  ]
+ }
+]

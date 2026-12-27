@@ -6,6 +6,7 @@
      1213 kit 1.4.9: 머리줄 오른쪽 = kit 단추((?) 사용법 · ☀️/🌙 테마 · 🌐 언어), 옛 언어 글자 줄·언어 창(#langSheet) 지움, 테마 두 가지([data-theme=dark]), 사용법 howto/ 5단계 [KIL 1213].
      1210 kit 1.4.6(파일 교체만): 첫 화면 설치 띠(#dkInstall)·더 보기 줄 목록·언어 고르기 창(#langSheet)·뒤로 가기 탭 [기획부 1208 kit141 지시]. 1130 kit 1.2.0 + 방문 통계(stats:true). 1128 공용 웹부품 kit 1.1.0: 아래 탭 계산기·Mais, 띠·의견·아이폰 안내·Mais 칸은 /kit/duriup-kit.js (원본 AppDev/_공용/웹부품).
      1127 웹 배포 공동지시: cambio.duriup.com.br 첫 화면 "환율·IOF 계산기" 한 장.
+     1227 kit 1.5.0 [KIL 1227]: 아래 탭 56px · 홍보 띠는 탭 바로 위 고정 · ‹ › 는 띠 위 왼쪽(모두 kit 가 자리를 정함). 새 판은 kit 업데이트 창의 [업데이트]를 누를 때만(sw.js + kit/dk-sw.js, 내용 novidades.json).
      원본은 이 파일. python site/build_site.py 가 site/index.html 로 복사한다.
      계산식은 앱 calc/.../CambioCalculator.kt 와 같다(기준액 → 스프레드 → IOF). 시세·세율은 우리 서버 /v1/rates·/v1/config. -->
 <meta charset="UTF-8">
@@ -27,9 +28,9 @@
 :root[data-theme=dark]{--bg:#0b0f0d;--card:#161c19;--chip:#222a26;--seg:#1c2320;--t1:#f2f4f2;--t2:#aeb6b1;--t3:#949c97;--bd:#262e2a;--green:#5fd497;--up:#8fe3b5;--upbg:#1f3a2b;--down:#ff8a80;--now:#8ab4ff;--nowbg:#1a2433;--warnbg:#3a2b14;--warn:#ffc978;--btn:#f2f4f2;--btnt:#0b0f0d;--bd2:#36403b;--green2:#4cc285;--greenT:#1f3a2b;--greenB:#2f6a4a;--onAccent:#0b0f0d;--sh:0 8px 28px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;padding-bottom:calc(var(--dk-bottom,56px) + 60px)}
 main{max-width:560px;margin:0 auto;padding:16px 16px 24px}
-body .dk-ret,#pMais,#dkInstall:first-child .dk-ibar{margin-top:10px}
+#pMais,#dkInstall:first-child .dk-ibar{margin-top:10px}
 /* [1226] 삼성 인터넷처럼 위아래 막대가 있으면 kit 의 100vh 가 보이는 높이보다 커서 창 윗줄(제목·닫기)이 잘림 → 보이는 높이(dvh)로 */
 body .dk-ov .dk-sh{max-height:calc(100dvh - 24px)!important}body .dk-hw{max-height:calc(100dvh - 64px)}body .dk-hw-s img{max-height:max(120px,min(52vh,calc(100dvh - 310px)))}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -72,10 +73,6 @@ label.f{display:block;font-size:13px;color:var(--t2);font-weight:600;margin:14px
 /* [1224] 저장해 둔 시세(끊김) = 흐리게 + 주황 띠 — 지금 시세처럼 보이지 않게 */
 .rates.old .rate{border:1px dashed var(--bd2)}.rates.old .rate span{color:var(--t3)}
 .savedtag{display:inline-block;margin:6px 6px 0 0;background:var(--warnbg);color:var(--warn);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700}
-#upd{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:21;max-width:536px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--btn);color:var(--btnt);border-radius:14px;padding:12px 8px 12px 16px;box-shadow:var(--sh);font-size:15px;font-weight:700}
-#upd[hidden]{display:none}
-#upd span{flex:1}#upd button{border:0;font:inherit;cursor:pointer;min-height:44px;border-radius:10px;padding:0 14px}
-#updGo{background:var(--green);color:var(--onAccent)}#updX{background:transparent;color:inherit;font-size:18px}
 .app{display:flex;gap:12px;align-items:center}
 .app img{width:52px;height:52px;border-radius:12px;background:#fff;flex:none}
 .app p{margin:0;font-size:14px;color:var(--t2)}
@@ -89,9 +86,6 @@ footer a{color:var(--t2)}
 .tabs button{flex:1;max-width:200px;border:0;background:transparent;color:var(--t3);font:inherit;font-size:12px;font-weight:700;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button.on{color:var(--green)}
 .tabs svg{width:22px;height:22px}
-#tabs #dk-nv{align-self:center;margin:0 4px 0 0;padding-right:4px;border-right:1px solid var(--bd)}
-#tabs #dk-nv button{flex:none;width:42px!important;max-width:none;height:44px}
-#dkStrip{margin-top:14px}
 /* [1225 새 화면] 금액 → 계산하기 → 내는 돈을 붙여, 자판이 올라와도 같이 보이게 */
 .go{display:flex;gap:8px}.go .inp{flex:1;min-width:0}
 .go button{flex:none;border:0;border-radius:12px;background:var(--green);color:var(--onAccent);font:inherit;font-weight:800;padding:0 16px;min-height:52px;cursor:pointer}
@@ -127,6 +121,8 @@ footer a{color:var(--t2)}
 .world b{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* [1222] 아이폰: kit 의견 칸(.dk-sh textarea)은 font:inherit 로 14px → 사파리가 확대함. 16px 이상으로(kit 스타일이 뒤에 붙어 선택자를 세게) */
 html body .dk-sh textarea{font-size:16px}
+/* [1227] kit 1.5.0 업데이트 창 글이 word-break:keep-all 이라 띄어쓰기 없는 중국어가 창 밖으로 잘림 → 중국어만 풀어 줌(kit 이 고치면 지움) */
+html:lang(zh-Hans) .dk-u li p{word-break:normal}
 </style>
 </head>
 <body>
@@ -210,27 +206,24 @@ html body .dk-sh textarea{font-size:16px}
 <div id="dkMais"></div>
 </section>
 
-<div id="dkStrip"></div>
-
 <footer>
   <a href="https://duriup.com.br/apps/duriup-cambio/?src=cambio-mais" data-t="about"></a> · <a id="priv" href="/privacidade/" data-t="privacy"></a> · <a href="mailto:contato@duriup.com.br">contato@duriup.com.br</a><br>
   <span data-t="source"></span>
 </footer>
 </main>
 
-<div id="upd" role="status" hidden><span data-t="updMsg"></span><button type="button" id="updGo" data-t="updGo"></button><button type="button" id="updX" aria-label="✕">✕</button></div>
 <nav class="tabs" id="tabs">
   <button type="button" data-tab="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/></svg><span data-t="tabCalc"></span></button>
   <button type="button" data-tab="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-t="tabMais"></span></button>
 </nav>
-<script defer src="/kit/duriup-kit.js?v=1422"></script>
+<script defer src="/kit/duriup-kit.js?v=1500"></script>
 
 <script>
 (function(){
 var API = "https://duriup-cambio.duriup-cambio-server.workers.dev";
 var LANGS = [["pt","pt-BR","PT"],["es","es","ES"],["en","en","EN"],["ko","ko","KO"],["zh","zh-Hans","中文"]];
 var T = {
- pt:{vetT:"Banco Central: média de {m}, não é a cotação de hoje",vetB:"{n} casas de câmbio e bancos, com impostos e tarifas: o comum foi {a} sobre o dólar comercial; o mais caro, {b}. Perto de US$ 100 sai mais caro: em média {c}.",vetL:"Ver no Banco Central",exTag:" (exemplo)",calcGo:"Calcular",amtErr:"Digite um valor maior que zero, por exemplo 100.",ready:"✓ Calculado",lUsd:"Quantos dólares você precisa",lEur:"Quantos euros você precisa",sBuy:"Para comprar {a}, você paga",sCard:"Para gastar {a} no cartão, você paga",sCoin:"Comprando com {a}, você recebe",echo:"Você paga {v}",chUsd:"Dólar comercial em reais",chEur:"Euro comercial em reais",ch30:"em 30 dias",chNo:"O gráfico aparece quando houver internet.",wTitle:"Quanto vale US$ 1",wNote:"Cotação de referência de {d}, sem taxas nem IOF.",unconf:"Spread não confirmado em fonte oficial do banco — confira no app ou na fatura.",savedH:"Sem conexão — esta não é a cotação de agora",savedD:"Usando a última cotação salva: {t}. Ela atualiza sozinha quando a internet voltar.",savedTag:"Cotação salva de {t}",cashHintOff:"Vazio = dólar turismo salvo de {t}",cashHintEOff:"Vazio = euro turismo salvo de {t} (aprox.)",tourUsedOff:"Cotação usada: dólar turismo salvo, já com IOF (estimativa)",tourUsedEOff:"Cotação usada: euro turismo salvo, já com IOF (estimativa)",discOff:"Estimativa com a última cotação salva ({t}), não com a de agora. O valor final depende do seu banco no dia da compra. Não é recomendação de investimento.",updMsg:"Nova versão disponível",updGo:"Atualizar agora",
+ pt:{vetT:"Banco Central: média de {m}, não é a cotação de hoje",vetB:"{n} casas de câmbio e bancos, com impostos e tarifas: o comum foi {a} sobre o dólar comercial; o mais caro, {b}. Perto de US$ 100 sai mais caro: em média {c}.",vetL:"Ver no Banco Central",exTag:" (exemplo)",calcGo:"Calcular",amtErr:"Digite um valor maior que zero, por exemplo 100.",ready:"✓ Calculado",lUsd:"Quantos dólares você precisa",lEur:"Quantos euros você precisa",sBuy:"Para comprar {a}, você paga",sCard:"Para gastar {a} no cartão, você paga",sCoin:"Comprando com {a}, você recebe",echo:"Você paga {v}",chUsd:"Dólar comercial em reais",chEur:"Euro comercial em reais",ch30:"em 30 dias",chNo:"O gráfico aparece quando houver internet.",wTitle:"Quanto vale US$ 1",wNote:"Cotação de referência de {d}, sem taxas nem IOF.",unconf:"Spread não confirmado em fonte oficial do banco — confira no app ou na fatura.",savedH:"Sem conexão — esta não é a cotação de agora",savedD:"Usando a última cotação salva: {t}. Ela atualiza sozinha quando a internet voltar.",savedTag:"Cotação salva de {t}",cashHintOff:"Vazio = dólar turismo salvo de {t}",cashHintEOff:"Vazio = euro turismo salvo de {t} (aprox.)",tourUsedOff:"Cotação usada: dólar turismo salvo, já com IOF (estimativa)",tourUsedEOff:"Cotação usada: euro turismo salvo, já com IOF (estimativa)",discOff:"Estimativa com a última cotação salva ({t}), não com a de agora. O valor final depende do seu banco no dia da compra. Não é recomendação de investimento.",
   aboutTitle:"Sobre o Duriup Câmbio",aboutText:"Como usar, perguntas frequentes e vídeos.",aboutBtn:"Ver página do app",tabCalc:"Calculadora",tabMais:"Mais",h1:"Calculadora de câmbio e IOF",sub:"Quanto você paga de verdade no dólar, no euro e em cripto — com spread, IOF e taxas.",crypto:"Cripto",
   amountFx:"Quanto você vai gastar",how:"Como você vai pagar",card:"Cartão de crédito",prepaid:"Cartão pré-pago",global:"Conta global",cash:"Dinheiro (casa de câmbio)",
   bank:"Seu banco",account:"Sua conta",prepaidCard:"Seu cartão",spreadL:"Spread do seu banco",spreadHint:"Veja na fatura ou no app do banco. Ex.: 4",
@@ -243,7 +236,7 @@ var T = {
   disclaimer:"Estimativa de referência com a cotação de venda de agora. O valor final depende do seu banco no dia da compra. Não é recomendação de investimento.",
   appTitle:"Também como app (Android)",appText:"Alertas de preço, resumo da manhã, widgets e preço médio de cripto.",appBtn:"Saiba mais",
   about:"Sobre o app",privacy:"Privacidade",source:"Cotações: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
- es:{vetT:"Banco Central: promedio de {m}, no es la cotización de hoy",vetB:"{n} casas de cambio y bancos, con impuestos y tarifas: lo común fue {a} sobre el dólar comercial; el más caro, {b}. Cerca de US$ 100 sale más caro: en promedio {c}.",vetL:"Ver en el Banco Central",exTag:" (ejemplo)",calcGo:"Calcular",amtErr:"Escribe un valor mayor que cero, por ejemplo 100.",ready:"✓ Calculado",lUsd:"Cuántos dólares necesitas",lEur:"Cuántos euros necesitas",sBuy:"Para comprar {a}, pagas",sCard:"Para gastar {a} con la tarjeta, pagas",sCoin:"Comprando con {a}, recibes",echo:"Pagas {v}",chUsd:"Dólar comercial en reales",chEur:"Euro comercial en reales",ch30:"en 30 días",chNo:"El gráfico aparece cuando haya internet.",wTitle:"Cuánto vale US$ 1",wNote:"Cotización de referencia del {d}, sin comisiones ni IOF.",unconf:"Spread no confirmado en una fuente oficial del banco — revísalo en la app o en la factura.",savedH:"Sin conexión — esta no es la cotización de ahora",savedD:"Usando la última cotización guardada: {t}. Se actualiza sola cuando vuelva internet.",savedTag:"Cotización guardada del {t}",cashHintOff:"Vacío = dólar turismo guardado del {t}",cashHintEOff:"Vacío = euro turismo guardado del {t} (aprox.)",tourUsedOff:"Cotización usada: dólar turismo guardado, IOF incluido (estimación)",tourUsedEOff:"Cotización usada: euro turismo guardado, IOF incluido (estimación)",discOff:"Estimación con la última cotización guardada ({t}), no con la de ahora. El valor final depende de tu banco el día de la compra. No es recomendación de inversión.",updMsg:"Nueva versión disponible",updGo:"Actualizar ahora",
+ es:{vetT:"Banco Central: promedio de {m}, no es la cotización de hoy",vetB:"{n} casas de cambio y bancos, con impuestos y tarifas: lo común fue {a} sobre el dólar comercial; el más caro, {b}. Cerca de US$ 100 sale más caro: en promedio {c}.",vetL:"Ver en el Banco Central",exTag:" (ejemplo)",calcGo:"Calcular",amtErr:"Escribe un valor mayor que cero, por ejemplo 100.",ready:"✓ Calculado",lUsd:"Cuántos dólares necesitas",lEur:"Cuántos euros necesitas",sBuy:"Para comprar {a}, pagas",sCard:"Para gastar {a} con la tarjeta, pagas",sCoin:"Comprando con {a}, recibes",echo:"Pagas {v}",chUsd:"Dólar comercial en reales",chEur:"Euro comercial en reales",ch30:"en 30 días",chNo:"El gráfico aparece cuando haya internet.",wTitle:"Cuánto vale US$ 1",wNote:"Cotización de referencia del {d}, sin comisiones ni IOF.",unconf:"Spread no confirmado en una fuente oficial del banco — revísalo en la app o en la factura.",savedH:"Sin conexión — esta no es la cotización de ahora",savedD:"Usando la última cotización guardada: {t}. Se actualiza sola cuando vuelva internet.",savedTag:"Cotización guardada del {t}",cashHintOff:"Vacío = dólar turismo guardado del {t}",cashHintEOff:"Vacío = euro turismo guardado del {t} (aprox.)",tourUsedOff:"Cotización usada: dólar turismo guardado, IOF incluido (estimación)",tourUsedEOff:"Cotización usada: euro turismo guardado, IOF incluido (estimación)",discOff:"Estimación con la última cotización guardada ({t}), no con la de ahora. El valor final depende de tu banco el día de la compra. No es recomendación de inversión.",
   aboutTitle:"Sobre Duriup Câmbio",aboutText:"Cómo usarla, preguntas frecuentes y videos.",aboutBtn:"Ver página de la app",tabCalc:"Calculadora",tabMais:"Más",h1:"Calculadora de cambio e IOF",sub:"Cuánto pagas de verdad por el dólar, el euro y las cripto en Brasil — con spread, IOF y comisiones.",crypto:"Cripto",
   amountFx:"Cuánto vas a gastar",how:"Cómo vas a pagar",card:"Tarjeta de crédito",prepaid:"Tarjeta prepago",global:"Cuenta global",cash:"Efectivo (casa de cambio)",
   bank:"Tu banco",account:"Tu cuenta",prepaidCard:"Tu tarjeta",spreadL:"Spread de tu banco",spreadHint:"Míralo en la factura o en la app del banco. Ej.: 4",
@@ -256,7 +249,7 @@ var T = {
   disclaimer:"Estimación de referencia con la cotización de venta actual. El valor final depende de tu banco el día de la compra. No es recomendación de inversión.",
   appTitle:"También como app (Android)",appText:"Alertas de precio, resumen de la mañana, widgets y precio medio de cripto.",appBtn:"Más información",
   about:"Sobre la app",privacy:"Privacidad",source:"Cotizaciones: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
- en:{vetT:"Central Bank: {m} average, not today’s rate",vetB:"{n} exchange offices and banks, taxes and fees included: the usual was {a} over the commercial dollar; the priciest, {b}. Around US$ 100 costs more: {c} on average.",vetL:"See it at the Central Bank",exTag:" (example)",calcGo:"Calculate",amtErr:"Enter an amount above zero, for example 100.",ready:"✓ Done",lUsd:"How many dollars you need",lEur:"How many euros you need",sBuy:"To buy {a}, you pay",sCard:"To spend {a} on your card, you pay",sCoin:"Buying with {a}, you get",echo:"You pay {v}",chUsd:"Commercial dollar in reais",chEur:"Commercial euro in reais",ch30:"in 30 days",chNo:"The chart appears when you are online.",wTitle:"What US$ 1 is worth",wNote:"Reference rate from {d}, before fees and IOF.",unconf:"Spread not confirmed by an official bank source — check your bank app or statement.",savedH:"No connection — this is not the current rate",savedD:"Using the last saved rate: {t}. It updates by itself when you are back online.",savedTag:"Saved rate from {t}",cashHintOff:"Empty = tourist dollar saved on {t}",cashHintEOff:"Empty = tourist euro saved on {t} (approx.)",tourUsedOff:"Rate used: saved tourist dollar, IOF included (estimate)",tourUsedEOff:"Rate used: saved tourist euro, IOF included (estimate)",discOff:"Estimate using the last saved rate ({t}), not the current one. The final amount depends on your bank on the day. Not investment advice.",updMsg:"New version available",updGo:"Update now",
+ en:{vetT:"Central Bank: {m} average, not today’s rate",vetB:"{n} exchange offices and banks, taxes and fees included: the usual was {a} over the commercial dollar; the priciest, {b}. Around US$ 100 costs more: {c} on average.",vetL:"See it at the Central Bank",exTag:" (example)",calcGo:"Calculate",amtErr:"Enter an amount above zero, for example 100.",ready:"✓ Done",lUsd:"How many dollars you need",lEur:"How many euros you need",sBuy:"To buy {a}, you pay",sCard:"To spend {a} on your card, you pay",sCoin:"Buying with {a}, you get",echo:"You pay {v}",chUsd:"Commercial dollar in reais",chEur:"Commercial euro in reais",ch30:"in 30 days",chNo:"The chart appears when you are online.",wTitle:"What US$ 1 is worth",wNote:"Reference rate from {d}, before fees and IOF.",unconf:"Spread not confirmed by an official bank source — check your bank app or statement.",savedH:"No connection — this is not the current rate",savedD:"Using the last saved rate: {t}. It updates by itself when you are back online.",savedTag:"Saved rate from {t}",cashHintOff:"Empty = tourist dollar saved on {t}",cashHintEOff:"Empty = tourist euro saved on {t} (approx.)",tourUsedOff:"Rate used: saved tourist dollar, IOF included (estimate)",tourUsedEOff:"Rate used: saved tourist euro, IOF included (estimate)",discOff:"Estimate using the last saved rate ({t}), not the current one. The final amount depends on your bank on the day. Not investment advice.",
   aboutTitle:"About Duriup Câmbio",aboutText:"How to use it, FAQ and videos.",aboutBtn:"See the app page",tabCalc:"Calculator",tabMais:"More",h1:"Exchange rate and IOF calculator",sub:"What you really pay for dollars, euros and crypto in Brazil — with spread, IOF and fees.",crypto:"Crypto",
   amountFx:"How much you will spend",how:"How you will pay",card:"Credit card",prepaid:"Prepaid card",global:"Global account",cash:"Cash (exchange office)",
   bank:"Your bank",account:"Your account",prepaidCard:"Your card",spreadL:"Your bank's spread",spreadHint:"See your statement or bank app. E.g. 4",
@@ -269,7 +262,7 @@ var T = {
   disclaimer:"Reference estimate using the current selling rate. The final amount depends on your bank on the day. Not investment advice.",
   appTitle:"Also as an app (Android)",appText:"Price alerts, morning summary, widgets and crypto average price.",appBtn:"Learn more",
   about:"About the app",privacy:"Privacy",source:"Rates: AwesomeAPI · Binance · Banco Central (PTAX)",ad:"Duriup"},
- ko:{vetT:"중앙은행 자료: {m} 평균, 오늘 시세가 아니에요",vetB:"환전소·은행 {n}곳, 세금·수수료까지 더해 보통은 상업 달러보다 {a}, 가장 비싼 곳은 {b}. 100달러쯤 적게 사면 더 비싸서 평균 {c}.",vetL:"중앙은행에서 보기",exTag:" (예)",calcGo:"계산하기",amtErr:"0보다 큰 금액을 넣어 주세요. 예: 100",ready:"✓ 계산했어요",lUsd:"필요한 달러",lEur:"필요한 유로",sBuy:"{a} 사려면 내는 돈",sCard:"{a} 카드로 쓰면 내는 돈",sCoin:"{a} 어치 사면 받는 코인",echo:"내는 돈 {v}",chUsd:"상업 달러(헤알)",chEur:"상업 유로(헤알)",ch30:"30일 동안",chNo:"인터넷이 되면 차트가 나와요.",wTitle:"US$ 1 은 얼마일까요",wNote:"{d} 기준 시세, 수수료·IOF 빼고.",unconf:"은행 공식 자료로 확인 안 된 스프레드예요 — 은행 앱이나 명세서에서 확인하세요.",savedH:"연결이 끊겼어요 — 지금 시세가 아니에요",savedD:"마지막으로 저장한 시세예요: {t}. 인터넷이 돌아오면 저절로 바뀌어요.",savedTag:"{t} 에 저장한 시세",cashHintOff:"비우면 {t} 에 저장한 여행자 달러 시세",cashHintEOff:"비우면 {t} 에 저장한 여행자 유로 시세(대략)",tourUsedOff:"쓴 시세: 저장한 여행자 달러, IOF 포함(어림값)",tourUsedEOff:"쓴 시세: 저장한 여행자 유로, IOF 포함(어림값)",discOff:"지금 시세가 아니라 마지막으로 저장한 시세({t})로 낸 참고용 추정치입니다. 최종 금액은 결제 당일 은행에 따라 다릅니다. 투자 권유가 아닙니다.",updMsg:"새 버전이 나왔어요",updGo:"지금 업데이트",
+ ko:{vetT:"중앙은행 자료: {m} 평균, 오늘 시세가 아니에요",vetB:"환전소·은행 {n}곳, 세금·수수료까지 더해 보통은 상업 달러보다 {a}, 가장 비싼 곳은 {b}. 100달러쯤 적게 사면 더 비싸서 평균 {c}.",vetL:"중앙은행에서 보기",exTag:" (예)",calcGo:"계산하기",amtErr:"0보다 큰 금액을 넣어 주세요. 예: 100",ready:"✓ 계산했어요",lUsd:"필요한 달러",lEur:"필요한 유로",sBuy:"{a} 사려면 내는 돈",sCard:"{a} 카드로 쓰면 내는 돈",sCoin:"{a} 어치 사면 받는 코인",echo:"내는 돈 {v}",chUsd:"상업 달러(헤알)",chEur:"상업 유로(헤알)",ch30:"30일 동안",chNo:"인터넷이 되면 차트가 나와요.",wTitle:"US$ 1 은 얼마일까요",wNote:"{d} 기준 시세, 수수료·IOF 빼고.",unconf:"은행 공식 자료로 확인 안 된 스프레드예요 — 은행 앱이나 명세서에서 확인하세요.",savedH:"연결이 끊겼어요 — 지금 시세가 아니에요",savedD:"마지막으로 저장한 시세예요: {t}. 인터넷이 돌아오면 저절로 바뀌어요.",savedTag:"{t} 에 저장한 시세",cashHintOff:"비우면 {t} 에 저장한 여행자 달러 시세",cashHintEOff:"비우면 {t} 에 저장한 여행자 유로 시세(대략)",tourUsedOff:"쓴 시세: 저장한 여행자 달러, IOF 포함(어림값)",tourUsedEOff:"쓴 시세: 저장한 여행자 유로, IOF 포함(어림값)",discOff:"지금 시세가 아니라 마지막으로 저장한 시세({t})로 낸 참고용 추정치입니다. 최종 금액은 결제 당일 은행에 따라 다릅니다. 투자 권유가 아닙니다.",
   aboutTitle:"Duriup Câmbio 소개",aboutText:"쓰는 법, 자주 묻는 질문, 영상.",aboutBtn:"앱 소개 페이지 보기",tabCalc:"계산기",tabMais:"더 보기",h1:"환율·IOF 계산기",sub:"브라질에서 달러·유로·코인을 살 때 실제로 내는 돈 — 스프레드·IOF·수수료 포함.",crypto:"코인",
   amountFx:"쓸 금액",how:"결제 방법",card:"신용카드",prepaid:"선불카드",global:"글로벌 계좌",cash:"현금(환전소)",
   bank:"내 은행",account:"내 계좌",prepaidCard:"내 카드",spreadL:"내 은행 스프레드",spreadHint:"카드 명세서나 은행 앱에서 확인. 예: 4",
@@ -282,7 +275,7 @@ var T = {
   disclaimer:"지금 매도 시세로 낸 참고용 추정치입니다. 최종 금액은 결제 당일 은행에 따라 다릅니다. 투자 권유가 아닙니다.",
   appTitle:"앱으로도 있어요(안드로이드)",appText:"가격 알림, 아침 요약, 위젯, 코인 평균 단가.",appBtn:"자세히",
   about:"앱 소개",privacy:"개인정보처리방침",source:"시세: AwesomeAPI · Binance · 브라질 중앙은행(PTAX)",ad:"Duriup"},
- zh:{vetT:"央行数据：{m}平均，不是今天的汇率",vetB:"{n} 家兑换处和银行，含税费。与商业美元相比：通常 {a}，最贵的 {b}。只买 100 美元左右更贵，平均 {c}。",vetL:"在央行网站查看",exTag:"（示例）",calcGo:"计算",amtErr:"请输入大于 0 的金额，例如 100。",ready:"✓ 已计算",lUsd:"需要多少美元",lEur:"需要多少欧元",sBuy:"购买 {a}，你需支付",sCard:"刷卡消费 {a}，你需支付",sCoin:"用 {a} 购买，你将得到",echo:"你需支付 {v}",chUsd:"商业美元（雷亚尔）",chEur:"商业欧元（雷亚尔）",ch30:"近 30 天",chNo:"联网后显示图表。",wTitle:"1 美元值多少",wNote:"{d} 参考汇率，未含手续费和 IOF。",unconf:"该价差未经银行官方来源确认 — 请在银行 App 或账单中核对。",savedH:"无网络连接 — 这不是当前汇率",savedD:"正在使用上次保存的汇率：{t}。恢复联网后会自动更新。",savedTag:"{t} 保存的汇率",cashHintOff:"留空 = {t} 保存的旅游美元汇率",cashHintEOff:"留空 = {t} 保存的旅游欧元汇率（约）",tourUsedOff:"所用汇率：已保存的旅游美元，已含 IOF（估算）",tourUsedEOff:"所用汇率：已保存的旅游欧元，已含 IOF（估算）",discOff:"按上次保存的汇率（{t}）估算，并非当前汇率。最终金额取决于你的银行当天的汇率。不构成投资建议。",updMsg:"有新版本",updGo:"立即更新",
+ zh:{vetT:"央行数据：{m}平均，不是今天的汇率",vetB:"{n} 家兑换处和银行，含税费。与商业美元相比：通常 {a}，最贵的 {b}。只买 100 美元左右更贵，平均 {c}。",vetL:"在央行网站查看",exTag:"（示例）",calcGo:"计算",amtErr:"请输入大于 0 的金额，例如 100。",ready:"✓ 已计算",lUsd:"需要多少美元",lEur:"需要多少欧元",sBuy:"购买 {a}，你需支付",sCard:"刷卡消费 {a}，你需支付",sCoin:"用 {a} 购买，你将得到",echo:"你需支付 {v}",chUsd:"商业美元（雷亚尔）",chEur:"商业欧元（雷亚尔）",ch30:"近 30 天",chNo:"联网后显示图表。",wTitle:"1 美元值多少",wNote:"{d} 参考汇率，未含手续费和 IOF。",unconf:"该价差未经银行官方来源确认 — 请在银行 App 或账单中核对。",savedH:"无网络连接 — 这不是当前汇率",savedD:"正在使用上次保存的汇率：{t}。恢复联网后会自动更新。",savedTag:"{t} 保存的汇率",cashHintOff:"留空 = {t} 保存的旅游美元汇率",cashHintEOff:"留空 = {t} 保存的旅游欧元汇率（约）",tourUsedOff:"所用汇率：已保存的旅游美元，已含 IOF（估算）",tourUsedEOff:"所用汇率：已保存的旅游欧元，已含 IOF（估算）",discOff:"按上次保存的汇率（{t}）估算，并非当前汇率。最终金额取决于你的银行当天的汇率。不构成投资建议。",
   aboutTitle:"关于 Duriup Câmbio",aboutText:"使用方法、常见问题和视频。",aboutBtn:"查看应用页面",tabCalc:"计算器",tabMais:"更多",h1:"汇率与 IOF 计算器",sub:"在巴西买美元、欧元和加密货币实际要付多少钱——含价差、IOF 和手续费。",crypto:"加密货币",
   amountFx:"要花多少",how:"支付方式",card:"信用卡",prepaid:"预付卡",global:"全球账户",cash:"现金（兑换处）",
   bank:"你的银行",account:"你的账户",prepaidCard:"你的卡",spreadL:"你的银行价差",spreadHint:"可在账单或银行 App 中查看。例：4",
@@ -315,7 +308,9 @@ var q=new URLSearchParams(location.search).get("lang");
 if(q&&T[q])st.lang=q;else if(!ls("cambio.web")){var nl=(navigator.language||"pt").slice(0,2);if(T[nl])st.lang=nl}
 var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
-var live=false,down=false,okAt=0,BUILD="75d966c069";
+var live=false,down=false,okAt=0;
+// 판 번호 — build_site.py 가 novidades.json 맨 앞 v 를 도장 찍는다(sw.js 의 v 와 같음). 손으로 고치지 않음
+var VER="1.5";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -475,7 +470,7 @@ function renderAll(){el(st.mode=="coin"?"coinRes":"fiatRes").appendChild(el("res
 // 1128 공용 웹부품 kit 1.1.0: 맨 끝 탭 Mais(칸 순서는 kit 가 정함), 서로 광고 띠·의견·아이폰 안내도 kit
 var tab=(location.hash=="#mais")?"mais":"calc",kitOn=false;
 function renderTabs(){el("pCalc").hidden=tab!="calc";el("pMais").hidden=tab!="mais";
- document.querySelectorAll("#tabs [data-tab]").forEach(function(b){b.className=b.dataset.tab==tab?"on":"";b.onclick=function(){tab=b.dataset.tab;if(updReady)el("upd").hidden=false;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0);if(window.DuriupKit&&kitOn)DuriupKit.navTab(tab)}})}
+ document.querySelectorAll("#tabs [data-tab]").forEach(function(b){b.className=b.dataset.tab==tab?"on":"";b.onclick=function(){tab=b.dataset.tab;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0);if(window.DuriupKit&&kitOn)DuriupKit.navTab(tab)}})}
 // 1213 kit 1.4.9: 언어 창(머리 🌐·더 보기 언어 줄)은 kit — 앱은 바꾸는 함수만 [KIL 1213]
 function setLang(c){if(!T[c])return;st.lang=c;save();renderAll()}
 // 테마 = 밝게·어둡게 두 가지(시스템 없음). <head> 첫 스크립트가 처음 값을 붙여 둠 [KIL 1213]
@@ -498,13 +493,15 @@ var SHARE={pt:"Calculadora grátis de câmbio e IOF: quanto você paga de verdad
 function startKit(){if(!window.DuriupKit)return;kitOn=true;
  DuriupKit.init({app:"cambio",appName:"Duriup Câmbio",lang:function(){return st.lang},
   houseUrl:"https://sortemax.duriup.com.br/house-ads.json",email:"contato@duriup.com.br",
-  stripMount:"#dkStrip",storePrefix:"cambio_dk_",
+  storePrefix:"cambio_dk_",
+  // 1227 kit 1.5 [KIL 1227]: 아래 탭·홍보 띠·‹ › 자리는 kit. 새 판 창도 kit(글자를 치는 중·다른 창이 열려 있으면 kit 가 미룸)
+  tabs:"#tabs",updates:VER.charAt(0)!="_"?{notes:"/novidades.json"}:null,
   installMount:"#dkInstall",icon:"/icons/icon-192.png",appStart:"utm_source=pwa", // 1208 kit 1.4.1+ 설치 띠·더 보기 설치 줄(manifest start_url /?utm_source=pwa)
-  nav:{home:"calc",direct:true,arrows:"head",arrowsHead:"#tabs",/* 1225 kit 1.4.19 ‹ › = 탭 줄 안 왼쪽 — 떠 있으면 첫 화면의 내는 돈을 가림 */tab:tab,showTab:function(id){tab=id;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0)}},
+  nav:{home:"calc",direct:true,tab:tab,showTab:function(id){tab=id;history.replaceState(history.state,"",tab=="mais"?"#mais":location.pathname+location.search);renderTabs();scrollTo(0,0)}},
   stats:true}); // 1130 방문 통계(GA 공용 속성, kit 기본 측정 ID)·?src= 꼬리표 — 처리방침에 GA 장 있음
  DuriupKit.mountMais({mount:"#dkMais",shareUrl:"https://cambio.duriup.com.br/",shareQr:"/icons/qr-site.svg",
   shareText:function(l){return (SHARE[l]||SHARE.pt)+"https://cambio.duriup.com.br/"},shareTitle:"Duriup Câmbio",
-  notifyUrl:API+"/v1/notify",notifyKey:"cambio.web.notify",version:"web-1.4",
+  notifyUrl:API+"/v1/notify",notifyKey:"cambio.web.notify",version:VER,
   // kit 1.4.9: 언어 창·테마 스위치·사용법 화면은 kit 가 그림 — 앱은 바꾸는 함수와 사용법 내용만 [KIL 1213]
   lang:{set:setLang},theme:{get:function(){return curTheme},set:applyTheme},howto:{steps:HOWTO},
   aboutUrl:"https://duriup.com.br/apps/duriup-cambio/?src=cambio-mais",privacyUrl:"/privacidade/",hideOnMais:"main > footer"});
@@ -530,20 +527,19 @@ function loadConfig(){return getJson(API+"/v1/config").then(function(c){useConfi
 window.addEventListener("offline",function(){live=false;down=true;renderLive()});
 window.addEventListener("online",function(){loadRates();loadConfig();loadVet()});
 // 뒤에 오래 있다 돌아오면 옛 값을 지금 것처럼 두지 않고 다시 받음
-document.addEventListener("visibilitychange",function(){if(document.visibilityState!="visible")return;if(Date.now()-okAt>120000){live=false;renderRates()}loadRates();updCheck()});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState!="visible")return;if(Date.now()-okAt>120000){live=false;renderRates()}loadRates()});
 
-// [1224] 새 판: 열 때마다 인터넷 먼저라 저절로 새 판. 켜 둔 화면·저장 화면이면 띠로 알림(닫아도 탭을 옮기면 다시) [앱-원칙 3]
-var updReady=false,updAt=0;
-function updCheck(){if(!("serviceWorker" in navigator)||BUILD.charAt(0)=="_"||Date.now()-updAt<60000)return;updAt=Date.now();
- fetch("/sw.js",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(x){var m=/cambio-([0-9a-f]{10})/.exec(x);if(m&&m[1]!=BUILD){updReady=true;el("upd").hidden=false}}).catch(function(){updAt=0})}
-el("updX").onclick=function(){el("upd").hidden=true};
+// [1227] 새 판은 sw.js(kit/dk-sw.js)가 받아 두고, kit 업데이트 창의 [업데이트]를 누를 때만 바뀐다 [KIL 1227]. 앱은 등록만(켜 둔 채 30분마다 새 판 확인도 kit)
 // [1225] 넣어 둔 숫자를 이 탭에만 잠깐 두었다가 새 판이 열리면 되살리고 지움(검증실 작음 1)
 var INPUTS=["amt","custom","inv","fee"];
-function keepInputs(){try{var o={};INPUTS.forEach(function(id){o[id]=el(id).value});sessionStorage.setItem("cambio.web.keep",JSON.stringify(o))}catch(e){}}
-function backInputs(){try{var o=JSON.parse(sessionStorage.getItem("cambio.web.keep")||"null");sessionStorage.removeItem("cambio.web.keep");if(o)INPUTS.forEach(function(id){if(typeof o[id]=="string")el(id).value=o[id]})}catch(e){}}
-el("updGo").onclick=function(){this.disabled=true;keepInputs();history.replaceState(history.state,"",location.pathname+location.search+(tab=="mais"?"#mais":""));/* 더 보기에 갔다 오면 #mais 가 남아 있음 — 보던 탭으로 */location.reload()};
-if("serviceWorker" in navigator&&BUILD.charAt(0)!="_"){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});setTimeout(updCheck,3000)});
- setInterval(function(){if(document.visibilityState=="visible")updCheck()},1800000)}
+function keepInputs(){try{var o={tab:tab};INPUTS.forEach(function(id){o[id]=el(id).value});sessionStorage.setItem("cambio.web.keep",JSON.stringify(o))}catch(e){}}
+function backInputs(){try{var o=JSON.parse(sessionStorage.getItem("cambio.web.keep")||"null");sessionStorage.removeItem("cambio.web.keep");if(!o)return;INPUTS.forEach(function(id){if(typeof o[id]=="string")el(id).value=o[id]});
+ if(o.tab=="calc"||o.tab=="mais"){tab=o.tab;history.replaceState(history.state,"",location.pathname+location.search+(tab=="mais"?"#mais":""))}}catch(e){}}
+// kit 업데이트 창의 [업데이트](·다시 해 보기)를 눌렀으면, 새 판으로 다시 읽히기 직전에 넣은 숫자·보던 탭을 보관
+var keepNext=false;
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".dk-u button.dk-up:not([data-dk-close])"))keepNext=true},true);
+window.addEventListener("pagehide",function(){if(keepNext)keepInputs()});
+if("serviceWorker" in navigator&&VER.charAt(0)!="_")window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});
 
 INPUTS.forEach(function(id){el(id).addEventListener("input",function(){pressed=false;badAmt(false);calc()})});
 // 칸에 들어올 때 한 번 옛 숫자를 통째로 선택 — 50 을 치면 10050 이 아니라 50 [KIL 1225]. 이미 들어와 있을 때 다시 누르면 보통처럼 커서만
