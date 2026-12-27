@@ -1,10 +1,11 @@
 [
 {
- "v": "1.5.7",
+ "v": "1.6.2",
  "urgent": false,
  "items": [
+  {"p": {"pt": "No iPhone apareciam avisos que eram só do Android", "es": "En iPhone aparecían avisos que eran solo de Android", "en": "iPhone showed update notes meant only for Android", "ko": "아이폰에 안드로이드 전용 안내가 보였어요", "zh": "iPhone 上会显示仅适用于安卓的说明"}, "f": {"pt": "Agora cada aparelho vê só o que é dele", "es": "Ahora cada teléfono ve solo lo suyo", "en": "Each phone now sees only what applies to it", "ko": "이제 내 휴대폰에 맞는 것만 보여요", "zh": "现在每部手机只看到与自己有关的内容"}},
   {
-   "p": {
+   "os": "android", "p": {
     "pt": "Não havia como pedir para testar o app Android antes",
     "es": "No había cómo pedir probar la app Android antes",
     "en": "There was no way to ask to try the Android app early",
