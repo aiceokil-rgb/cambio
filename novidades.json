@@ -1,4 +1,48 @@
 [
+{
+ "v": "1.5.7",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Não havia como pedir para testar o app Android antes",
+    "es": "No había cómo pedir probar la app Android antes",
+    "en": "There was no way to ask to try the Android app early",
+    "ko": "안드로이드 앱을 먼저 써 보겠다고 알릴 길이 없었어요",
+    "zh": "以前无法报名抢先试用安卓版应用"
+   },
+   "f": {
+    "pt": "Em “Avisos de novidades” agora dá para marcar que quer testar antes",
+    "es": "En las novedades por correo ya puedes marcar que quieres probarla antes",
+    "en": "News e-mail box now has a tick to try it early",
+    "ko": "새 소식 메일 칸에서 먼저 써 보기를 고를 수 있어요",
+    "zh": "现在可在新消息邮箱处勾选抢先试用"
+   }
+  }
+ ]
+},
+ {
+  "v": "1.6.1",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Não dava para saber se comprar lá fora compensa",
+     "es": "No se sabía si convenía comprar afuera",
+     "en": "You could not tell if buying abroad pays off",
+     "ko": "밖에서 사 오는 게 이득인지 알 수 없었어요",
+     "zh": "无法判断在国外买是否划算"
+    },
+    "f": {
+     "pt": "Aba Viagem: preço lá fora em reais, com cota e imposto",
+     "es": "Pestaña Viaje: precio de afuera en reales, con cupo e impuesto",
+     "en": "Trip tab: price abroad in reais, with allowance and tax",
+     "ko": "여행 탭: 밖에서 값을 헤알로, 면세 한도와 세금까지",
+     "zh": "旅行页：国外价格折合雷亚尔，含免税额和税"
+    }
+   }
+  ]
+ },
  {
   "v": "1.6.0",
   "urgent": false,
@@ -42,7 +86,7 @@
   "urgent": false,
   "items": [
    {
-    "p": {
+    "os": "android", "p": {
      "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
      "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
      "en": "Opening the ⋮ menu covered the install hint",
@@ -64,7 +108,7 @@
   "urgent": false,
   "items": [
    {
-    "p": {
+    "os": "android", "p": {
      "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
      "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
      "en": "Opened from another app, the Install button only repeated a popup",

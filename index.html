@@ -172,6 +172,16 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .crow .df{text-align:right;flex:none;font-variant-numeric:tabular-nums}.crow .df b{display:block;font-size:19px;line-height:1.15;white-space:nowrap}.crow.best .df b{color:var(--mint);font-size:16px}
 .crow .tr{height:8px;border-radius:8px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden}.crow .tr i{display:block;height:100%;border-radius:8px;background:rgba(255,255,255,.55)}.crow.best .tr i{background:var(--mint)}
 .bic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(126,240,176,.18);color:var(--mint);flex:none}
+#buy h2{font-size:19px;margin:0 0 4px}#buy .inp{background:var(--card);border-color:var(--bd2)}
+#buy .two{display:flex;gap:8px}#buy .two>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+#buy .chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.35}#buy .chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--green)}
+#buy .seg button{font-size:13px;line-height:1.25;word-break:keep-all;padding:8px 2px;min-width:0}
+@media (max-width:340px){#bm{flex-wrap:wrap}#bm button{flex:1 1 45%}}
+#bOut .board{margin-top:14px;padding:14px}#bOut .lab{font-size:14px;color:rgba(255,255,255,.78)}
+#bOut .tot{white-space:nowrap;font-size:clamp(26px,9vw,42px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+#bOut .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-top:1px solid rgba(255,255,255,.18)}#bOut .ln b{white-space:nowrap}
+#bOut .verd{margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:#ffd28a;color:#4a2b00;font-weight:800;font-size:15px}#bOut .verd.good{background:var(--mint);color:#063a20}
+#buy .src{font-size:12px;color:var(--t2);line-height:1.5;margin-top:10px}#buy .src a{color:var(--green);font-weight:700}
 @media (max-width:340px){.board{padding:12px 10px 10px}.board .go button{padding:0 10px}.step button{width:32px}.step input{width:50px}.crow .df b{font-size:17px}}
 </style>
 </head>
@@ -271,6 +281,24 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 </div>
 <div class="hint" data-t="cmpNote"></div>
 <div class="under" id="tunder"></div>
+
+<div class="card" id="buy">
+  <h2 data-t="bTitle"></h2>
+  <div class="hint" data-t="bLead"></div>
+  <div class="two">
+    <div><label class="f" data-t="bPrice" for="bp"></label><div class="inp small"><em id="bpCur">US$</em><input id="bp" inputmode="decimal" autocomplete="off"></div></div>
+    <div><label class="f" data-t="bTax" for="bt"></label><div class="inp small"><input id="bt" inputmode="decimal" autocomplete="off" placeholder="0"><u>%</u></div></div>
+  </div>
+  <label class="f" data-t="bBr" for="bb"></label><div class="inp small"><em>R$</em><input id="bb" inputmode="decimal" autocomplete="off"></div>
+  <label class="f" data-t="bOther" for="bo"></label><div class="inp small"><em>US$</em><input id="bo" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+  <label class="f" data-t="bWay"></label>
+  <div class="seg" id="bway"><button type="button" data-w="1000"></button><button type="button" data-w="500"></button></div>
+  <label class="f" data-t="bPay"></label>
+  <div class="seg" id="bm"><button type="button" data-m="card"></button><button type="button" data-m="prepaid"></button><button type="button" data-m="global"></button><button type="button" data-m="cash"></button></div>
+  <label class="chk"><input type="checkbox" id="bself"><span data-t="bSelf"></span></label>
+  <div id="bOut"></div>
+  <div class="src"><span data-t="bNotes"></span><br><span data-t="bSrc"></span> <a href="https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/viagens-internacionais/guia-do-viajante/entrada-no-brasil/bagagem-quadro-sintetico" target="_blank" rel="noopener">Receita Federal ↗</a></div>
+</div>
 </section>
 
 <section id="pMais" hidden>
@@ -288,7 +316,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
   <button type="button" data-tab="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-t="tabMais"></span></button>
 </nav>
 <div id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="grip"></div><div class="shead"><h3 id="stitle"></h3><button type="button" class="x" id="sclose">✕</button></div><div class="hint" id="shint" style="margin:0 0 8px"></div><div id="slist"></div></div></div>
-<script defer src="/kit/duriup-kit.js?v=1506"></script>
+<script defer src="/kit/duriup-kit.js?v=1507"></script>
 
 <script>
 (function(){
@@ -361,6 +389,13 @@ var T = {
   appTitle:"也有 App（安卓）",appText:"价格提醒、早间摘要、小组件和加密货币平均成本。",appBtn:"了解更多",
   about:"关于 App",privacy:"隐私政策",source:"行情：AwesomeAPI · Binance · 巴西央行（PTAX）",ad:"Duriup"}
 };
+// 여행 탭 "밖에서 사 올까" 글 — 한도·세율 근거 docs/research/1227-면세한도-Receita.md [KIL 1227]
+Object.assign(T.pt,{"bTitle": "Vale a pena comprar lá fora?", "bLead": "Quanto sai em reais, com o imposto se passar da cota.", "bPrice": "Preço lá fora", "bTax": "Imposto de venda lá", "bBr": "Preço no Brasil (opcional)", "bOther": "Outras compras que você traz (opcional)", "bWay": "Como você volta", "bAir": "Avião ou navio · US$ 1.000", "bLand": "Terra ou rio · US$ 500", "bPay": "Como você paga", "bSelf": "É meu único celular, relógio ou câmera, e volto usando (não entra na cota). Notebook e tablet entram.", "bTot": "Sai para você, em reais", "bBuy": "Compra ({who})", "bII": "Imposto de importação (50% do que passa)", "bNo": "Dentro da cota: sem imposto", "bEx": "Item de uso pessoal: fora da cota", "bCheap": "Lá fora fica {v} mais barato", "bDear": "No Brasil fica {v} mais barato", "bSame": "Dá no mesmo", "bFine": "Se passar da cota e não declarar: multa de mais {v}.", "bNotes": "Cota por pessoa, uma vez a cada 30 dias, não se soma entre a família. A loja franca da chegada tem cota própria de US$ 1.000. Estimativa: a Receita usa o câmbio do dia da declaração.", "bSrc": "Conferido em 27/12/2026:"});
+Object.assign(T.es,{"bTitle": "¿Conviene comprar afuera?", "bLead": "Cuánto sale en reales, con el impuesto si pasa del cupo.", "bPrice": "Precio afuera", "bTax": "Impuesto de venta allá", "bBr": "Precio en Brasil (opcional)", "bOther": "Otras compras que traes (opcional)", "bWay": "Cómo vuelves", "bAir": "Avión o barco · US$ 1.000", "bLand": "Tierra o río · US$ 500", "bPay": "Cómo pagas", "bSelf": "Es mi único celular, reloj o cámara y vuelvo usándolo (no entra en el cupo). Notebook y tablet sí entran.", "bTot": "Te sale, en reales", "bBuy": "Compra ({who})", "bII": "Impuesto de importación (50% del excedente)", "bNo": "Dentro del cupo: sin impuesto", "bEx": "Objeto de uso personal: fuera del cupo", "bCheap": "Afuera sale {v} más barato", "bDear": "En Brasil sale {v} más barato", "bSame": "Sale igual", "bFine": "Si pasas del cupo y no declaras: multa de {v} más.", "bNotes": "Cupo por persona, una vez cada 30 días, no se suma entre familiares. El free shop de llegada tiene cupo propio de US$ 1.000. Estimación: la aduana usa el cambio del día de la declaración.", "bSrc": "Verificado el 27/12/2026:"});
+Object.assign(T.en,{"bTitle": "Is it worth buying abroad?", "bLead": "What it costs in reais, with tax if you go over the allowance.", "bPrice": "Price abroad", "bTax": "Sales tax there", "bBr": "Price in Brazil (optional)", "bOther": "Other purchases you bring (optional)", "bWay": "How you come back", "bAir": "Plane or ship · US$ 1,000", "bLand": "Land or river · US$ 500", "bPay": "How you pay", "bSelf": "It is my only phone, watch or camera and I come back using it (not counted). Laptops and tablets do count.", "bTot": "Your cost in reais", "bBuy": "Purchase ({who})", "bII": "Import tax (50% of the excess)", "bNo": "Within the allowance: no tax", "bEx": "Personal-use item: not counted", "bCheap": "Buying abroad is {v} cheaper", "bDear": "Buying in Brazil is {v} cheaper", "bSame": "About the same", "bFine": "Over the allowance and not declared: a further fine of {v}.", "bNotes": "The allowance is per person, once every 30 days, and cannot be pooled in a family. The arrival duty-free shop has its own US$ 1,000. Estimate: customs uses the rate of the declaration day.", "bSrc": "Checked on 27 Dec 2026:"});
+Object.assign(T.ko,{"bTitle": "밖에서 사 올까?", "bLead": "헤알로 얼마인지, 면세 한도를 넘으면 세금까지.", "bPrice": "밖에서 값", "bTax": "그곳 판매세", "bBr": "브라질 값 (안 넣어도 됨)", "bOther": "함께 들고 오는 다른 물건 (안 넣어도 됨)", "bWay": "돌아오는 길", "bAir": "비행기·배 · US$ 1.000", "bLand": "육로·강 · US$ 500", "bPay": "내는 방법", "bSelf": "하나뿐인 전화기·시계·카메라이고 쓰면서 돌아옵니다(한도에서 빠짐). 노트북·태블릿은 들어갑니다.", "bTot": "내 돈(헤알)", "bBuy": "물건값 ({who})", "bII": "수입세 (넘는 몫의 50%)", "bNo": "한도 안: 세금 없음", "bEx": "개인 물건: 한도에서 빠짐", "bCheap": "밖에서 사면 {v} 더 싸요", "bDear": "브라질에서 사면 {v} 더 싸요", "bSame": "거의 같아요", "bFine": "한도를 넘고 신고하지 않으면 벌금 {v} 가 더 붙어요.", "bNotes": "한도는 한 사람 몫, 30일에 한 번, 가족끼리 합치지 못합니다. 도착 면세점은 따로 US$ 1.000. 어림값입니다: 세관은 신고한 날의 환율을 씁니다.", "bSrc": "2026년 12월 27일 확인:"});
+Object.assign(T.zh,{"bTitle": "在国外买划算吗？", "bLead": "折合多少雷亚尔；超过免税额时含税。", "bPrice": "国外价格", "bTax": "当地销售税", "bBr": "巴西价格（可不填）", "bOther": "一起带回的其他商品（可不填）", "bWay": "回国方式", "bAir": "飞机或轮船 · US$ 1.000", "bLand": "陆路或河运 · US$ 500", "bPay": "付款方式", "bSelf": "这是我唯一的手机、手表或相机，且使用着带回（不计入额度）。笔记本和平板要计入。", "bTot": "实际花费（雷亚尔）", "bBuy": "货款（{who}）", "bII": "进口税（超出部分的50%）", "bNo": "在额度内：免税", "bEx": "个人用品：不计入额度", "bCheap": "国外买便宜 {v}", "bDear": "巴西买便宜 {v}", "bSame": "差不多", "bFine": "超额且未申报：另加罚款 {v}。", "bNotes": "免税额按人计算，每30天一次，家人之间不能合并。入境免税店另有 US$ 1.000。仅为估算：海关按申报当天汇率。", "bSrc": "核对日期 2026-12-27："});
+
 // 앱 BuiltInFeeConfig 와 같은 내장값 — 서버 /v1/config 가 오면 덮어쓴다.
 var CFG = {iof:{card:0.035,prepaid:0.035,globalAccount:0.035,cash:0.035},
  cardSpread:[{id:"nubank",name:"Nubank",spread:0.04},{id:"inter",name:"Inter",spread:null},{id:"itau",name:"Itaú",spread:0.055},{id:"bradesco",name:"Bradesco",spread:0.053,unconfirmed:true},{id:"santander",name:"Santander",spread:0.06,unconfirmed:true},{id:"bb",name:"Banco do Brasil",spread:0.04},{id:"caixa",name:"Caixa",spread:0.04},{id:"c6",name:"C6 Bank",spread:0.0525},{id:"mercadopago",name:"Mercado Pago",spread:0},{id:"custom",name:"",spread:null}],
@@ -382,7 +417,7 @@ var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
 var live=false,down=false,okAt=0;
 // 판 번호 — build_site.py 가 novidades.json 맨 앞 v 를 도장 찍는다(sw.js 의 v 와 같음). 손으로 고치지 않음
-var VER="1.6.0";
+var VER="1.5.7";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -594,11 +629,33 @@ function calcMain(){
  if(r.kind=="cash"&&st.mode=="usd")under+=vetBox();
  el("under").innerHTML=under;
 }
+// ---------- 여행 탭: 밖에서 사 올까 ----------
+var BUY_IDS=["bp","bt","bb","bo"],buy={way:1000,m:null,self:false};
+function saveBuy(){var o={way:buy.way,m:buy.m,self:buy.self};BUY_IDS.forEach(function(id){o[id]=el(id).value});ls("cambio.web.buy",JSON.stringify(o))}
+(function(){try{var o=JSON.parse(localStorage.getItem("cambio.web.buy")||"null");if(!o)return;BUY_IDS.forEach(function(id){if(typeof o[id]=="string")el(id).value=o[id]});buy.way=o.way==500?500:1000;buy.m=o.m||null;buy.self=o.self===true}catch(e){}})();
+// Receita: 한도를 넘는 몫의 50%. 다른 물건이 한도를 먼저 쓰고, 이 물건 때문에 늘어난 넘는 몫만 이 물건의 세금
+function buyCalc(price,taxPct,other,way,self,unit,comm,commUsd){
+ var t=price*(1+taxPct/100),usd=t*comm/commUsd,over=self?0:Math.max(0,usd+other-way)-Math.max(0,other-way);
+ var cost=t*unit,tax=over*0.5*commUsd;return {t:t,over:over,cost:cost,tax:tax,fine:over*0.5*commUsd,total:cost+tax}}
+function renderBuy(){var c=cur(),m=buy.m||st.method,out=el("bOut");
+ el("bpCur").textContent=sym().trim();el("bself").checked=buy.self;
+ document.querySelectorAll("#bway button").forEach(function(b){b.textContent=t(b.dataset.w=="500"?"bLand":"bAir");b.className=+b.dataset.w==buy.way?"on":"";b.onclick=function(){buy.way=+b.dataset.w;saveBuy();renderBuy()}});
+ document.querySelectorAll("#bm button").forEach(function(b){b.textContent=t(MK[b.dataset.m]);b.className=b.dataset.m==m?"on":"";b.onclick=function(){buy.m=b.dataset.m;saveBuy();renderBuy()}});
+ var price=parse(el("bp").value),comm=rates?Number(rates[c]):0,commUsd=rates?Number(rates.usd):0,q=quote(m,c);
+ if(!price||!comm||!commUsd||!q){out.innerHTML="";return}
+ if(q.err){out.innerHTML='<div class="hint">'+t("needRate")+"</div>";return}
+ var x=buyCalc(price,parse(el("bt").value)||0,parse(el("bo").value)||0,buy.way,buy.self,q.unit,comm,commUsd),br=parse(el("bb").value),v="";
+ if(br){var d=br-x.total;v='<div class="verd'+(d>0.005?" good":"")+'">'+(Math.abs(d)<0.005?t("bSame"):t(d>0?"bCheap":"bDear").replace("{v}",brl(Math.abs(d))))+"</div>"}
+ out.innerHTML='<div class="board"><div class="lab">'+t("bTot")+'</div><div class="tot">'+brl(x.total)+"</div>"+v+'<div class="ln"><span class="bw"></span><b>'+brl(x.cost)+'</b></div>'+
+  (x.over>0?'<div class="ln"><span>'+t("bII")+" · US$ "+num(x.over,2)+" × 50%</span><b>"+brl(x.tax)+'</b></div><div class="ln"><span>'+t("bFine").replace("{v}",brl(x.fine))+"</span></div>":'<div class="ln"><span>'+t(buy.self?"bEx":"bNo")+"</span><b>"+brl(0)+"</b></div>")+"</div>";
+ out.querySelector(".bw").textContent=t("bBuy").replace("{who}",sym()+num(x.t,2)+" · "+whoOf(q));
+}
+
 // ---------- 여행 탭: 네 방법을 한꺼번에 ----------
 function renderTrip(){var c=cur(),a=parse(el("amt").value),cols=el("cols");
  el("tcur").textContent=rev?"R$":sym().trim();el("tLabel").textContent=t(rev?"lBrl":c=="eur"?"lEur":"lUsd");
  if(document.activeElement!=el("tamt"))el("tamt").value=el("amt").value;
- cols.innerHTML="";el("tunder").innerHTML="";
+ cols.innerHTML="";el("tunder").innerHTML="";renderBuy();
  if(!a)return;var r=ranked(c,a),list=r.ok;if(!list.length)return;
  var b=list[0],max=Math.max.apply(null,list.map(valOf));
  var best=function(q){return Math.abs(valOf(q)-valOf(b))<0.005};
@@ -692,9 +749,11 @@ if("serviceWorker" in navigator&&VER.charAt(0)!="_")window.addEventListener("loa
 INPUTS.forEach(function(id){el(id).addEventListener("input",function(){pressed=false;badAmt(false);calc()})});
 el("custom").addEventListener("input",function(){var k=el("customBox").dataset.kind;if(k)typed[k+"."+cur()]=this.value;pressed=false;calc()});
 el("tamt").addEventListener("input",function(){el("amt").value=this.value;pressed=false;badAmt(false);if(st.mode!="coin")calc();else renderTrip()});
+BUY_IDS.forEach(function(id){el(id).addEventListener("input",function(){saveBuy();renderBuy()});el(id).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}})});
+el("bself").addEventListener("change",function(){buy.self=this.checked;saveBuy();renderBuy()});
 el("tamt").addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}});
 // 칸에 들어올 때 한 번 옛 숫자를 통째로 선택 — 50 을 치면 10050 이 아니라 50 [KIL 1225]. 이미 들어와 있을 때 다시 누르면 보통처럼 커서만
-INPUTS.concat(["custom","tamt","pct"]).forEach(function(id){var n=el(id),fresh=false,typed=false;function all(){if(!typed&&document.activeElement==n)try{n.setSelectionRange(0,n.value.length)}catch(e){}}
+INPUTS.concat(["custom","tamt","pct"],BUY_IDS).forEach(function(id){var n=el(id),fresh=false,typed=false;function all(){if(!typed&&document.activeElement==n)try{n.setSelectionRange(0,n.value.length)}catch(e){}}
  n.addEventListener("focus",function(){fresh=true;typed=false;setTimeout(all,0)});
  n.addEventListener("click",function(){if(!fresh)return;fresh=false;all();setTimeout(all,30)}); // 손을 뗄 때 커서가 놓이므로 그 뒤에 한 번 더
  n.addEventListener("input",function(){fresh=false;typed=true})}); // 치기 시작하면 다시 선택하지 않음(첫 숫자가 지워짐)
