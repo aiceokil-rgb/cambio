@@ -182,6 +182,11 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 #bOut .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-top:1px solid rgba(255,255,255,.18)}#bOut .ln b{white-space:nowrap}
 #bOut .verd{margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:#ffd28a;color:#4a2b00;font-weight:800;font-size:15px}#bOut .verd.good{background:var(--mint);color:#063a20}
 #buy .src{font-size:12px;color:var(--t2);line-height:1.5;margin-top:10px}#buy .src a{color:var(--green);font-weight:700}
+#note h2{font-size:19px;margin:0 0 4px}#note .seg button{font-size:13px;line-height:1.25;word-break:keep-all;padding:8px 2px;min-width:0}
+#nCanvas{display:block;width:100%;height:auto;margin-top:12px;border-radius:14px}
+#note .acts{display:flex;gap:8px;margin-top:10px}#note .acts button{flex:1;min-width:0;min-height:46px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--t1)}
+#note .acts button.main{background:var(--green);border-color:var(--green);color:var(--card)}
+@media (max-width:340px){#nm{flex-wrap:wrap}#nm button{flex:1 1 45%}}
 @media (max-width:340px){.board{padding:12px 10px 10px}.board .go button{padding:0 10px}.step button{width:32px}.step input{width:50px}.crow .df b{font-size:17px}}
 </style>
 </head>
@@ -281,6 +286,16 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 </div>
 <div class="hint" data-t="cmpNote"></div>
 <div class="under" id="tunder"></div>
+
+<div class="card" id="note">
+  <h2 data-t="nTitle"></h2>
+  <div class="hint" data-t="nLead"></div>
+  <label class="f" data-t="bPay"></label>
+  <div class="seg" id="nm"><button type="button" data-m="card"></button><button type="button" data-m="prepaid"></button><button type="button" data-m="global"></button><button type="button" data-m="cash"></button></div>
+  <canvas id="nCanvas" width="1080" height="1360" role="img"></canvas>
+  <div class="hint" id="nMsg"></div>
+  <div class="acts"><button type="button" class="main" id="nSend" data-t="nSend"></button><button type="button" id="nSave" data-t="nSave"></button></div>
+</div>
 
 <div class="card" id="buy">
   <h2 data-t="bTitle"></h2>
@@ -417,7 +432,7 @@ var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
 var live=false,down=false,okAt=0;
 // 판 번호 — build_site.py 가 novidades.json 맨 앞 v 를 도장 찍는다(sw.js 의 v 와 같음). 손으로 고치지 않음
-var VER="1.6.2";
+var VER="1.7.0";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -651,11 +666,45 @@ function renderBuy(){var c=cur(),m=buy.m||st.method,out=el("bOut");
  out.querySelector(".bw").textContent=t("bBuy").replace("{who}",sym()+num(x.t,2)+" · "+whoOf(q));
 }
 
+// ---------- 여행 탭: 여행 쪽지(그림 한 장) ----------
+Object.assign(T.pt,{"nTitle": "Cola de viagem", "nLead": "Quanto é em reais, num cartão só. Funciona sem internet.", "nSend": "Enviar (WhatsApp)", "nSave": "Salvar imagem", "nRate": "Cotação de {t}", "nEst": "Estimativa, com spread e IOF"});
+Object.assign(T.es,{"nTitle": "Chuleta de viaje", "nLead": "Cuánto es en reales, en una sola tarjeta. Funciona sin internet.", "nSend": "Enviar (WhatsApp)", "nSave": "Guardar imagen", "nRate": "Cotización del {t}", "nEst": "Estimación, con spread e IOF"});
+Object.assign(T.en,{"nTitle": "Travel cheat sheet", "nLead": "What it is in reais, on one card. Works offline.", "nSend": "Send (WhatsApp)", "nSave": "Save image", "nRate": "Rate of {t}", "nEst": "Estimate, with spread and IOF"});
+Object.assign(T.ko,{"nTitle": "여행 쪽지", "nLead": "헤알로 얼마인지 한 장에. 인터넷 없이도 보여요.", "nSend": "보내기 (WhatsApp)", "nSave": "그림 저장", "nRate": "{t} 시세", "nEst": "어림값 — 수수료(스프레드)·IOF 포함"});
+Object.assign(T.zh,{"nTitle": "旅行小抄", "nLead": "折合多少雷亚尔，一张看清。没网也能看。", "nSend": "发送 (WhatsApp)", "nSave": "保存图片", "nRate": "{t} 汇率", "nEst": "估算，含点差和 IOF"});
+var NOTE_V=[1,5,10,20,50,100,200],noteM=ls("cambio.web.note")||null,noteBlob=null,noteText="";
+function noteRows(unit){return NOTE_V.map(function(v){return [v,v*unit]})}
+function renderNote(){var c=cur(),m=noteM||st.method,cv=el("nCanvas"),q=quote(m,c);
+ document.querySelectorAll("#nm button").forEach(function(b){b.textContent=t(MK[b.dataset.m]);b.className=b.dataset.m==m?"on":"";b.onclick=function(){noteM=b.dataset.m;ls("cambio.web.note",noteM);renderNote()}});
+ var ok=!!(q&&!q.err);cv.hidden=!ok;el("nSend").disabled=el("nSave").disabled=!ok;el("nMsg").textContent=q&&q.err?t("needRate"):"";
+ noteBlob=null;noteText="";if(!ok)return;
+ var g=cv.getContext("2d"),W=1080,H=1360,F="system-ui,-apple-system,Segoe UI,Roboto,sans-serif",sy=sym().trim();
+ function tx(str,x,y,size,weight,color,align,max){g.font=weight+" "+size+"px "+F;g.fillStyle=color;g.textAlign=align||"left";g.fillText(str,x,y,max||960)}
+ var when=t("nRate").replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—"),who=t(MK[m])+" · "+whoOf(q),rows=noteRows(q.unit);
+ g.fillStyle="#0f5c39";g.fillRect(0,0,W,H);
+ tx("Duriup Câmbio",60,100,46,"700","#7ef0b0");tx(t("nTitle"),60,190,72,"800","#ffffff");tx(who,60,248,34,"400","#cfe8da");
+ g.fillStyle="#ffffff";g.fillRect(40,290,1000,868);
+ rows.forEach(function(x,i){var y=290+i*124;if(i%2){g.fillStyle="#eef6f1";g.fillRect(40,y,1000,124)}
+  tx(sy+" "+x[0],80,y+80,52,"700","#3f4a44","left",360);tx(brl(x[1]),1000,y+84,66,"800","#0b0f0d","right",560)});
+ tx(when,60,1216,34,"700","#ffffff");tx(t("nEst"),60,1264,30,"400","#cfe8da");tx("cambio.duriup.com.br",60,1326,44,"800","#7ef0b0");
+ noteText=t("nTitle")+" — "+who+"\n"+rows.map(function(x){return sy+" "+x[0]+" = "+brl(x[1])}).join("\n")+"\n"+when+"\nhttps://cambio.duriup.com.br/?src=cola";
+ cv.setAttribute("aria-label",noteText);
+ // 공유 창은 누른 그 자리에서 열려야 해서 그림 파일을 미리 만들어 둠
+ var mine=noteText;if(cv.toBlob)cv.toBlob(function(bl){if(mine==noteText)noteBlob=bl},"image/png")}
+function noteFile(){try{return noteBlob&&window.File?new File([noteBlob],"cambio.png",{type:"image/png"}):null}catch(e){return null}}
+function canFile(f){return !!(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}
+function noteShare(f){navigator.share({files:[f]}).catch(function(){})}
+el("nSend").onclick=function(){var f=noteFile();if(canFile(f))return noteShare(f);window.open("https://wa.me/?text="+encodeURIComponent(noteText),"_blank","noopener")};
+el("nSave").onclick=function(){var f=noteFile();if(!noteBlob)return;
+ // 아이폰은 내려받기가 화면을 덮어 버릴 수 있어 공유 창의 "이미지 저장"을 씀
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&canFile(f))return noteShare(f);
+ var a=document.createElement("a");a.href=URL.createObjectURL(noteBlob);a.download="cambio-"+cur()+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)};
+
 // ---------- 여행 탭: 네 방법을 한꺼번에 ----------
 function renderTrip(){var c=cur(),a=parse(el("amt").value),cols=el("cols");
  el("tcur").textContent=rev?"R$":sym().trim();el("tLabel").textContent=t(rev?"lBrl":c=="eur"?"lEur":"lUsd");
  if(document.activeElement!=el("tamt"))el("tamt").value=el("amt").value;
- cols.innerHTML="";el("tunder").innerHTML="";renderBuy();
+ cols.innerHTML="";el("tunder").innerHTML="";renderBuy();renderNote();
  if(!a)return;var r=ranked(c,a),list=r.ok;if(!list.length)return;
  var b=list[0],max=Math.max.apply(null,list.map(valOf));
  var best=function(q){return Math.abs(valOf(q)-valOf(b))<0.005};

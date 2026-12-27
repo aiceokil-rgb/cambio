@@ -1,27 +1,65 @@
 [
-{
- "v": "1.6.2",
- "urgent": false,
- "items": [
-  {"p": {"pt": "No iPhone apareciam avisos que eram só do Android", "es": "En iPhone aparecían avisos que eran solo de Android", "en": "iPhone showed update notes meant only for Android", "ko": "아이폰에 안드로이드 전용 안내가 보였어요", "zh": "iPhone 上会显示仅适用于安卓的说明"}, "f": {"pt": "Agora cada aparelho vê só o que é dele", "es": "Ahora cada teléfono ve solo lo suyo", "en": "Each phone now sees only what applies to it", "ko": "이제 내 휴대폰에 맞는 것만 보여요", "zh": "现在每部手机只看到与自己有关的内容"}},
-  {
-   "os": "android", "p": {
-    "pt": "Não havia como pedir para testar o app Android antes",
-    "es": "No había cómo pedir probar la app Android antes",
-    "en": "There was no way to ask to try the Android app early",
-    "ko": "안드로이드 앱을 먼저 써 보겠다고 알릴 길이 없었어요",
-    "zh": "以前无法报名抢先试用安卓版应用"
-   },
-   "f": {
-    "pt": "Em “Avisos de novidades” agora dá para marcar que quer testar antes",
-    "es": "En las novedades por correo ya puedes marcar que quieres probarla antes",
-    "en": "News e-mail box now has a tick to try it early",
-    "ko": "새 소식 메일 칸에서 먼저 써 보기를 고를 수 있어요",
-    "zh": "现在可在新消息邮箱处勾选抢先试用"
+ {
+  "v": "1.7.0",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Na viagem, era preciso abrir a conta a cada preço",
+     "es": "En el viaje había que hacer la cuenta en cada precio",
+     "en": "On a trip you had to calculate every price",
+     "ko": "여행 중에는 값마다 다시 셈해야 했어요",
+     "zh": "旅行中每个价格都要重新算"
+    },
+    "f": {
+     "pt": "Aba Viagem: cola de US$ 1 a 200 para salvar ou enviar",
+     "es": "Pestaña Viaje: chuleta de US$ 1 a 200 para guardar o enviar",
+     "en": "Trip tab: a US$ 1–200 cheat sheet to save or send",
+     "ko": "여행 탭: US$ 1~200 쪽지를 저장하거나 보내기",
+     "zh": "旅行页：US$ 1–200 小抄，可保存或发送"
+    }
    }
-  }
- ]
-},
+  ]
+ },
+ {
+  "v": "1.6.2",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "No iPhone apareciam avisos que eram só do Android",
+     "es": "En iPhone aparecían avisos que eran solo de Android",
+     "en": "iPhone showed update notes meant only for Android",
+     "ko": "아이폰에 안드로이드 전용 안내가 보였어요",
+     "zh": "iPhone 上会显示仅适用于安卓的说明"
+    },
+    "f": {
+     "pt": "Agora cada aparelho vê só o que é dele",
+     "es": "Ahora cada teléfono ve solo lo suyo",
+     "en": "Each phone now sees only what applies to it",
+     "ko": "이제 내 휴대폰에 맞는 것만 보여요",
+     "zh": "现在每部手机只看到与自己有关的内容"
+    }
+   },
+   {
+    "os": "android",
+    "p": {
+     "pt": "Não havia como pedir para testar o app Android antes",
+     "es": "No había cómo pedir probar la app Android antes",
+     "en": "There was no way to ask to try the Android app early",
+     "ko": "안드로이드 앱을 먼저 써 보겠다고 알릴 길이 없었어요",
+     "zh": "以前无法报名抢先试用安卓版应用"
+    },
+    "f": {
+     "pt": "Em “Avisos de novidades” agora dá para marcar que quer testar antes",
+     "es": "En las novedades por correo ya puedes marcar que quieres probarla antes",
+     "en": "News e-mail box now has a tick to try it early",
+     "ko": "새 소식 메일 칸에서 먼저 써 보기를 고를 수 있어요",
+     "zh": "现在可在新消息邮箱处勾选抢先试用"
+    }
+   }
+  ]
+ },
  {
   "v": "1.6.1",
   "urgent": false,
@@ -87,7 +125,8 @@
   "urgent": false,
   "items": [
    {
-    "os": "android", "p": {
+    "os": "android",
+    "p": {
      "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
      "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
      "en": "Opening the ⋮ menu covered the install hint",
@@ -109,7 +148,8 @@
   "urgent": false,
   "items": [
    {
-    "os": "android", "p": {
+    "os": "android",
+    "p": {
      "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
      "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
      "en": "Opened from another app, the Install button only repeated a popup",
