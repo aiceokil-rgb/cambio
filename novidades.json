@@ -1,108 +1,146 @@
 [
-{
- "v": "1.5.6",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
-    "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
-    "en": "Opening the ⋮ menu covered the install hint",
-    "ko": "⋮ 메뉴를 열면 설치 안내 글이 가려졌어요",
-    "zh": "打开 ⋮ 菜单后安装提示被挡住"
+ {
+  "v": "1.6.0",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Os bancos ocupavam cinco linhas e o valor ficava longe",
+     "es": "Los bancos ocupaban cinco filas y el total quedaba lejos",
+     "en": "Banks took five rows and the total was far away",
+     "ko": "은행 단추가 다섯 줄이라 한눈에 안 들어왔어요",
+     "zh": "银行按钮占了五行，总额看不全"
+    },
+    "f": {
+     "pt": "Tela nova: valor, total, forma e banco à vista; a taxa muda com − +",
+     "es": "Pantalla nueva: monto, total, forma y banco a la vista; cambia el % con − +",
+     "en": "New screen: amount, total, method and bank in view; change the rate with − +",
+     "ko": "새 화면: 금액·내는 돈·방법·은행이 한눈에, 비율은 − + 로",
+     "zh": "新界面：金额、总额、方式和银行一屏可见，费率用 − + 调整"
+    }
    },
-   "f": {
-    "pt": "A dica agora fica abaixo do menu e continua à vista",
-    "es": "La indicación ahora queda debajo del menú y sigue a la vista",
-    "en": "The hint now sits below the menu and stays visible",
-    "ko": "안내 글을 메뉴 아래에 두어 계속 보여요",
-    "zh": "提示移到菜单下方，一直看得见"
+   {
+    "p": {
+     "pt": "Não dava para comparar as formas nem fazer a conta ao contrário",
+     "es": "No se podía comparar ni hacer la cuenta al revés",
+     "en": "You could not compare methods or calculate backwards",
+     "ko": "방법끼리 견주거나 거꾸로 셈할 수 없었어요",
+     "zh": "无法比较支付方式，也不能反向计算"
+    },
+    "f": {
+     "pt": "Aba Viagem compara as 4 formas; o botão ⇅ faz a conta de reais para dólar",
+     "es": "La pestaña Viaje compara las 4; el botón ⇅ calcula de reales a dólares",
+     "en": "The Trip tab compares all 4; ⇅ calculates from reais to dollars",
+     "ko": "여행 탭에서 네 방법 비교, ⇅ 로 헤알 → 달러 셈",
+     "zh": "“旅行”页比较 4 种方式；⇅ 可由雷亚尔反算"
+    }
    }
-  }
- ]
-},
-{
- "v": "1.5.5",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
-    "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
-    "en": "Opened from another app, the Install button only repeated a popup",
-    "ko": "다른 앱 안에서 열면 [설치]를 눌러도 알림창만 되풀이됐어요",
-    "zh": "从其他应用内打开时，点“安装”只是反复弹窗"
+  ]
+ },
+ {
+  "v": "1.5.6",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
+     "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
+     "en": "Opening the ⋮ menu covered the install hint",
+     "ko": "⋮ 메뉴를 열면 설치 안내 글이 가려졌어요",
+     "zh": "打开 ⋮ 菜单后安装提示被挡住"
+    },
+    "f": {
+     "pt": "A dica agora fica abaixo do menu e continua à vista",
+     "es": "La indicación ahora queda debajo del menú y sigue a la vista",
+     "en": "The hint now sits below the menu and stays visible",
+     "ko": "안내 글을 메뉴 아래에 두어 계속 보여요",
+     "zh": "提示移到菜单下方，一直看得见"
+    }
+   }
+  ]
+ },
+ {
+  "v": "1.5.5",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
+     "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
+     "en": "Opened from another app, the Install button only repeated a popup",
+     "ko": "다른 앱 안에서 열면 [설치]를 눌러도 알림창만 되풀이됐어요",
+     "zh": "从其他应用内打开时，点“安装”只是反复弹窗"
+    },
+    "f": {
+     "pt": "Agora uma seta aponta para o menu ⋮ e mostra o que tocar",
+     "es": "Ahora una flecha señala el menú ⋮ y dice qué tocar",
+     "en": "Now an arrow points to the ⋮ menu and shows what to tap",
+     "ko": "이제 화살표가 ⋮ 를 가리키고 누를 이름을 알려줘요",
+     "zh": "现在箭头指向 ⋮ 菜单并告诉你点哪里"
+    }
+   }
+  ]
+ },
+ {
+  "v": "1.5.4",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Uma caixa vazia aparecia em volta do botão de instalar",
+     "es": "Aparecía un recuadro vacío alrededor del botón de instalar",
+     "en": "An empty box showed around the install button",
+     "ko": "설치 단추 둘레에 빈 테두리 상자가 보였어요",
+     "zh": "安装按钮周围出现空白边框"
+    },
+    "f": {
+     "pt": "Agora só o botão aparece",
+     "es": "Ahora solo se ve el botón",
+     "en": "Now only the button shows",
+     "ko": "이제 단추만 보여요",
+     "zh": "现在只显示按钮"
+    }
+   }
+  ]
+ },
+ {
+  "v": "1.5.3",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "As setas ‹ › cobriam textos e botões",
+     "es": "Las flechas ‹ › tapaban textos y botones",
+     "en": "The ‹ › arrows covered text and buttons",
+     "ko": "‹ › 화살표가 글과 단추를 가렸어요",
+     "zh": "‹ › 箭头挡住了文字和按钮"
+    },
+    "f": {
+     "pt": "Somem na primeira tela e saem da frente nas outras",
+     "es": "Desaparecen en la primera pantalla y no estorban en las demás",
+     "en": "Hidden on the first screen and out of the way elsewhere",
+     "ko": "첫 화면에서는 숨고, 다른 화면에서는 굴리기 전에 비켜요",
+     "zh": "首页不显示，其他页面不再遮挡"
+    }
    },
-   "f": {
-    "pt": "Agora uma seta aponta para o menu ⋮ e mostra o que tocar",
-    "es": "Ahora una flecha señala el menú ⋮ y dice qué tocar",
-    "en": "Now an arrow points to the ⋮ menu and shows what to tap",
-    "ko": "이제 화살표가 ⋮ 를 가리키고 누를 이름을 알려줘요",
-    "zh": "现在箭头指向 ⋮ 菜单并告诉你点哪里"
+   {
+    "p": {
+     "pt": "Em telas estreitas, o aviso de instalar ficava alto",
+     "es": "En pantallas estrechas, el aviso de instalar era muy alto",
+     "en": "On narrow phones the install notice was too tall",
+     "ko": "좁은 폰에서 설치 띠가 두 줄로 커졌어요",
+     "zh": "窄屏手机上安装提示太高"
+    },
+    "f": {
+     "pt": "Agora cabe em uma linha",
+     "es": "Ahora cabe en una línea",
+     "en": "Now it fits in one row",
+     "ko": "이제 한 줄이에요",
+     "zh": "现在只占一行"
+    }
    }
-  }
- ]
-},
-{
- "v": "1.5.4",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Uma caixa vazia aparecia em volta do botão de instalar",
-    "es": "Aparecía un recuadro vacío alrededor del botón de instalar",
-    "en": "An empty box showed around the install button",
-    "ko": "설치 단추 둘레에 빈 테두리 상자가 보였어요",
-    "zh": "安装按钮周围出现空白边框"
-   },
-   "f": {
-    "pt": "Agora só o botão aparece",
-    "es": "Ahora solo se ve el botón",
-    "en": "Now only the button shows",
-    "ko": "이제 단추만 보여요",
-    "zh": "现在只显示按钮"
-   }
-  }
- ]
-},
-{
- "v": "1.5.3",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "As setas ‹ › cobriam textos e botões",
-    "es": "Las flechas ‹ › tapaban textos y botones",
-    "en": "The ‹ › arrows covered text and buttons",
-    "ko": "‹ › 화살표가 글과 단추를 가렸어요",
-    "zh": "‹ › 箭头挡住了文字和按钮"
-   },
-   "f": {
-    "pt": "Somem na primeira tela e saem da frente nas outras",
-    "es": "Desaparecen en la primera pantalla y no estorban en las demás",
-    "en": "Hidden on the first screen and out of the way elsewhere",
-    "ko": "첫 화면에서는 숨고, 다른 화면에서는 굴리기 전에 비켜요",
-    "zh": "首页不显示，其他页面不再遮挡"
-   }
-  },
-  {
-   "p": {
-    "pt": "Em telas estreitas, o aviso de instalar ficava alto",
-    "es": "En pantallas estrechas, el aviso de instalar era muy alto",
-    "en": "On narrow phones the install notice was too tall",
-    "ko": "좁은 폰에서 설치 띠가 두 줄로 커졌어요",
-    "zh": "窄屏手机上安装提示太高"
-   },
-   "f": {
-    "pt": "Agora cabe em uma linha",
-    "es": "Ahora cabe en una línea",
-    "en": "Now it fits in one row",
-    "ko": "이제 한 줄이에요",
-    "zh": "现在只占一行"
-   }
-  }
- ]
-},
+  ]
+ },
  {
   "v": "1.5.2",
   "urgent": false,
