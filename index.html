@@ -178,7 +178,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 #buy .seg button{font-size:13px;line-height:1.25;word-break:keep-all;padding:8px 2px;min-width:0}
 @media (max-width:340px){#bm{flex-wrap:wrap}#bm button{flex:1 1 45%}}
 #bOut .board{margin-top:14px;padding:14px}#bOut .lab{font-size:14px;color:rgba(255,255,255,.78)}
-#bOut .tot{white-space:nowrap;font-size:clamp(26px,9vw,42px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+#bOut .side{border:2px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 12px;margin-bottom:8px}#bOut .side span{display:block;font-size:14px;color:rgba(255,255,255,.85)}#bOut .side b{display:block;white-space:nowrap;font-size:clamp(21px,8vw,36px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}#bOut .side.win{border-color:var(--mint);background:rgba(255,255,255,.1)}#bOut .side.win b{color:var(--mint)}
 #bOut .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-top:1px solid rgba(255,255,255,.18)}#bOut .ln b{white-space:nowrap}
 #bOut .verd{margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:#ffd28a;color:#4a2b00;font-weight:800;font-size:15px}#bOut .verd.good{background:var(--mint);color:#063a20}
 #buy .src{font-size:12px;color:var(--t2);line-height:1.5;margin-top:10px}#buy .src a{color:var(--green);font-weight:700}
@@ -459,7 +459,7 @@ var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
 var live=false,down=false,okAt=0;
 // 판 번호 — build_site.py 가 novidades.json 맨 앞 v 를 도장 찍는다(sw.js 의 v 와 같음). 손으로 고치지 않음
-var VER="1.7.2";
+var VER="1.7.3";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -687,10 +687,10 @@ function renderBuy(){var c=cur(),m=buy.m||st.method,out=el("bOut");
  if(!price||!comm||!commUsd||!q){out.innerHTML="";return}
  if(q.err){out.innerHTML='<div class="hint">'+t("needRate")+"</div>";return}
  var x=buyCalc(price,parse(el("bt").value)||0,parse(el("bo").value)||0,buy.way,buy.self,q.unit,comm,commUsd),br=parse(el("bb").value),v="";
- if(br){var d=br-x.total;v='<div class="verd'+(d>0.005?" good":"")+'">'+(Math.abs(d)<0.005?t("bSame"):t(d>0?"bCheap":"bDear").replace("{v}",brl(Math.abs(d))))+"</div>"}
- out.innerHTML='<div class="board"><div class="lab">'+t("bTot")+'</div><div class="tot">'+brl(x.total)+"</div>"+v+'<div class="ln"><span class="bw"></span><b>'+brl(x.cost)+'</b></div>'+
-  (x.over>0?'<div class="ln"><span>'+t("bII")+" · US$ "+num(x.over,2)+" × 50%</span><b>"+brl(x.tax)+'</b></div><div class="ln"><span>'+t("bFine").replace("{v}",brl(x.fine))+"</span></div>":'<div class="ln"><span>'+t(buy.self?"bEx":"bNo")+"</span><b>"+brl(0)+"</b></div>")+"</div>";
- if(!br){var nb=document.createElement("div");nb.className="verd";nb.textContent=t("bNeedBr");var tot=out.querySelector(".tot");tot.parentNode.insertBefore(nb,tot.nextSibling)}
+ var d=br?br-x.total:0,same=br&&Math.abs(d)<0.005,side=function(cls,label,num,win){return '<div class="side'+(win?" win":"")+'"><span>'+label+'</span><b class="'+cls+'">'+brl(num)+"</b></div>"};
+ v=!br?t("bNeedBr"):same?t("bSame"):t(d>0?"bCheap":"bDear").replace("{v}",brl(Math.abs(d)));
+ out.innerHTML='<div class="board">'+side("tot",t("bAbroad"),x.total,br&&!same&&d>0)+(br?side("brv",t("bHome"),br,!same&&d<0):"")+'<div class="verd'+(br&&d>0.005?" good":"")+'">'+v+'</div><div class="ln"><span class="bw"></span><b>'+brl(x.cost)+'</b></div>'+
+  (x.over>0?'<div class="ln"><span>'+t("bII")+" · US$\u00a0"+num(x.over,2)+" × 50%</span><b>"+brl(x.tax)+'</b></div><div class="ln"><span>'+t("bFine").replace("{v}",brl(x.fine))+"</span></div>":'<div class="ln"><span>'+t(buy.self?"bEx":"bNo")+"</span><b>"+brl(0)+"</b></div>")+"</div>";
  out.querySelector(".bw").textContent=t("bBuy").replace("{who}",sym()+num(x.t,2)+" · "+whoOf(q));
 }
 
@@ -700,6 +700,12 @@ Object.assign(T.es,{"bLead": "Completa de ① a ④ y mira dónde sale más bara
 Object.assign(T.en,{"bLead": "Fill in ① to ④ and see where it is cheaper.", "bPrice": "① Price tag abroad", "bBr": "② Price of the same item in Brazil", "bWay": "③ How do you come back?", "bWayHint": "This only changes how much you can bring tax-free. It is not your fare.", "bAir": "Plane or ship", "bLand": "Car, bus, on foot or river", "bAirQ": "tax-free up to US$ 1,000", "bLandQ": "tax-free up to US$ 500", "bPayN": "④ How will you pay there?", "bMore": "Fill these in only if they apply", "bTax": "If the tag leaves out tax (e.g. USA): sales tax", "bOther": "If you already bought other things on this trip: how much (same allowance)", "bSelf": "If you are buying a phone, watch or camera, it will be your only one and you come back using it: no tax. Laptops and tablets are taxed.", "bNeedBr": "Fill in ② to see where it is cheaper.", "nH1": "Before you travel, choose below how you will pay.", "nH2": "Tap Save image. It stays in your photos and opens offline. On iPhone, pick “Save Image” in the sheet.", "nH3": "In a shop, saw {s} 20? The {s} 20 line shows it in reais."});
 Object.assign(T.ko,{"bLead": "①~④를 채우면 어디서 사는 게 싼지 나와요.", "bPrice": "① 밖에서 본 값표", "bBr": "② 같은 물건의 브라질 값", "bWay": "③ 브라질로 어떻게 돌아오나요?", "bWayHint": "세금 없이 들여올 수 있는 금액만 달라져요. 교통비를 넣는 칸이 아니에요.", "bAir": "비행기·배", "bLand": "차·버스·걷기·강", "bAirQ": "US$ 1.000까지 세금 없음", "bLandQ": "US$ 500까지 세금 없음", "bPayN": "④ 거기서 무엇으로 낼 건가요?", "bMore": "이런 경우에만 더 넣기", "bTax": "값표에 세금이 빠진 곳이면 (예: 미국): 판매세", "bOther": "이번 여행에서 이미 산 것이 있으면: 그 금액 (한도를 같이 써요)", "bSelf": "사려는 것이 전화기·시계·카메라이고, 하나뿐이며 쓰면서 돌아오면 세금이 없어요. 노트북·태블릿은 내요.", "bNeedBr": "②를 넣으면 어디서 사는 게 싼지 알려 드려요.", "nH1": "떠나기 전에, 아래에서 무엇으로 낼지 고르세요.", "nH2": "[그림 저장]을 누르면 사진첩에 남아 인터넷 없이 볼 수 있어요. 아이폰은 뜨는 창에서 “이미지 저장”.", "nH3": "가게에서 {s} 20 값표를 보면, {s} 20 줄이 헤알 값이에요."});
 Object.assign(T.zh,{"bLead": "填好 ①～④，就知道在哪买更便宜。", "bPrice": "① 国外价签上的价格", "bBr": "② 同一商品在巴西的价格", "bWay": "③ 怎么回巴西？", "bWayHint": "这只决定免税额是多少，不是让您填路费。", "bAir": "飞机或轮船", "bLand": "汽车、步行或河运", "bAirQ": "US$ 1.000 以内免税", "bLandQ": "US$ 500 以内免税", "bPayN": "④ 在当地怎么付款？", "bMore": "仅在以下情况再填", "bTax": "价签不含税时（如美国）：销售税", "bOther": "本次旅行已买过其他东西：金额（共用免税额）", "bSelf": "如果要买的是手机、手表或相机，而且是唯一一件、使用着带回：免税。笔记本和平板要交税。", "bNeedBr": "填上 ②，即可知道在哪买更便宜。", "nH1": "出发前，在下面选择付款方式。", "nH2": "点“保存图片”，会存到相册，没网也能看。iPhone 请在弹出窗口选“存储图像”。", "nH3": "在商店看到 {s} 20？看 {s} 20 那一行就是多少雷亚尔。"});
+
+Object.assign(T.pt,{"bAbroad": "Comprando lá fora (com impostos)", "bHome": "Comprando no Brasil", "bCheap": "Traga de lá fora: fica {v} mais barato.", "bDear": "Compre no Brasil: fica {v} mais barato."});
+Object.assign(T.es,{"bAbroad": "Comprando afuera (con impuestos)", "bHome": "Comprando en Brasil", "bCheap": "Tráelo de afuera: sale {v} más barato.", "bDear": "Cómpralo en Brasil: sale {v} más barato."});
+Object.assign(T.en,{"bAbroad": "Buying abroad (taxes included)", "bHome": "Buying in Brazil", "bCheap": "Buy it abroad: {v} cheaper.", "bDear": "Buy it in Brazil: {v} cheaper."});
+Object.assign(T.ko,{"bAbroad": "밖에서 사 오면 (세금까지)", "bHome": "브라질에서 사면", "bCheap": "밖에서 사 오세요. {v} 덜 들어요.", "bDear": "브라질에서 사세요. {v} 덜 들어요."});
+Object.assign(T.zh,{"bAbroad": "在国外买（含税）", "bHome": "在巴西买", "bCheap": "在国外买：便宜 {v}。", "bDear": "在巴西买：便宜 {v}。"});
 
 // ---------- 여행 탭: 여행 쪽지(그림 한 장) ----------
 Object.assign(T.pt,{"nTitle": "Cola de viagem", "nLead": "Quanto é em reais, num cartão só. Funciona sem internet.", "nSend": "Enviar (WhatsApp)", "nSave": "Salvar imagem", "nRate": "Cotação de {t}", "nEst": "Estimativa, com spread e IOF"});

@@ -1,5 +1,27 @@
 [
  {
+  "v": "1.7.3",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "No “comprar lá fora” não ficava claro o que era comparado",
+     "es": "En “comprar afuera” no se veía qué se comparaba",
+     "en": "In “buy abroad” it was unclear what was being compared",
+     "ko": "“사 올까” 결과에서 무엇과 무엇을 견주는지 헷갈렸어요",
+     "zh": "“国外购物”结果里看不清比较的是什么"
+    },
+    "f": {
+     "pt": "Agora os dois preços aparecem lado a lado, com o mais barato marcado",
+     "es": "Ahora aparecen los dos precios, con el más barato marcado",
+     "en": "Both prices are now shown, with the cheaper one highlighted",
+     "ko": "두 값을 나란히 보여 주고 싼 쪽을 표시해요",
+     "zh": "现在并排显示两个价格，并标出更便宜的一个"
+    }
+   }
+  ]
+ },
+ {
   "v": "1.7.2",
   "urgent": false,
   "items": [
