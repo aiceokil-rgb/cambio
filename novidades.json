@@ -1,5 +1,27 @@
 [
  {
+  "v": "1.7.2",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Não dava para entender como usar “comprar lá fora” e a cola de viagem",
+     "es": "No se entendía cómo usar “comprar afuera” y la chuleta",
+     "en": "It was unclear how to use “buy abroad” and the cheat sheet",
+     "ko": "“사 올까”와 여행 쪽지를 어떻게 쓰는지 알기 어려웠어요",
+     "zh": "看不懂“国外购物”和旅行小抄怎么用"
+    },
+    "f": {
+     "pt": "Passos numerados; o que raramente se usa ficou recolhido",
+     "es": "Pasos numerados; lo que casi no se usa quedó plegado",
+     "en": "Numbered steps; rarely used fields are folded away",
+     "ko": "번호 순서를 달고, 드물게 쓰는 칸은 접어 두었어요",
+     "zh": "加上步骤编号，很少用到的项目已收起"
+    }
+   }
+  ]
+ },
+ {
   "v": "1.7.1",
   "urgent": false,
   "items": [
