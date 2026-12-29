@@ -358,7 +358,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
   <button type="button" data-tab="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-t="tabMais"></span></button>
 </nav>
 <div id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="grip"></div><div class="shead"><h3 id="stitle"></h3><button type="button" class="x" id="sclose">✕</button></div><div class="hint" id="shint" style="margin:0 0 8px"></div><div id="slist"></div></div></div>
-<script defer src="/kit/duriup-kit.js?v=1507"></script>
+<script defer src="/kit/duriup-kit.js?v=1509"></script>
 
 <script>
 (function(){
@@ -459,7 +459,7 @@ var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
 var live=false,down=false,okAt=0;
 // 판 번호 — build_site.py 가 novidades.json 맨 앞 v 를 도장 찍는다(sw.js 의 v 와 같음). 손으로 고치지 않음
-var VER="1.7.3";
+var VER="1.7.4";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -751,7 +751,10 @@ Object.assign(T.zh,{"jBud": "旅行预算", "jBuy": "国外购物", "gTitle": "�
 var BUD_IDS=["gd","gn","gp"],budShare=70;
 function saveBud(){var o={share:budShare};BUD_IDS.forEach(function(id){o[id]=el(id).value});ls("cambio.web.budget",JSON.stringify(o))}
 (function(){try{var o=JSON.parse(localStorage.getItem("cambio.web.budget")||"null");if(!o)return;BUD_IDS.forEach(function(id){if(typeof o[id]=="string")el(id).value=o[id]});if(o.share>=0&&o.share<=100)budShare=o.share}catch(e){}})();
-function renderBudget(){var c=cur(),out=el("gOut"),p1=budShare+"%",p2=(100-budShare)+"%";
+/* 1.7.4 [본부 1229] 직접 셈한 뒤에만 kit 한 줄(여행 준비 목록). 저장해 둔 값이 저절로 보일 때는 안 띄움 */
+var budUsed=false;
+function renderBudget(){renderBudget0();if(window.DuriupKit&&DuriupKit.next)DuriupKit.next("cambio_trip",budUsed&&el("gOut").querySelector(".tot")?el("budget"):null)}
+function renderBudget0(){var c=cur(),out=el("gOut"),p1=budShare+"%",p2=(100-budShare)+"%";
  el("gdCur").textContent=sym().trim();el("gPct").textContent=p1;el("gRest").textContent=t("gRest").replace("{p}",p2);
  var day=parse(el("gd").value),days=parse(el("gn").value),ppl=parse(el("gp").value)||1,qc=quote("card",c),qd=quote("cash",c);
  if(!day||!days||!qc||!qd){out.innerHTML="";return}
@@ -762,7 +765,7 @@ function renderBudget(){var c=cur(),out=el("gOut"),p1=budShare+"%",p2=(100-budSh
  out.querySelector(".lab").textContent=t("gTot").replace("{fx}",sym()+num(fx,2));
  var sm=out.querySelectorAll(".ln small");sm[0].textContent=whoOf(qc);sm[1].textContent=whoOf(qd);
 }
-function budStep(d){budShare=Math.max(0,Math.min(100,budShare+d));saveBud();renderBudget()}
+function budStep(d){budUsed=true;budShare=Math.max(0,Math.min(100,budShare+d));saveBud();renderBudget()}
 el("gMinus").onclick=function(){budStep(-10)};el("gPlus").onclick=function(){budStep(10)};
 document.querySelectorAll(".jump button").forEach(function(b){b.onclick=function(){el(b.dataset.to).scrollIntoView({behavior:"smooth",block:"start"})}});
 
@@ -865,7 +868,7 @@ INPUTS.forEach(function(id){el(id).addEventListener("input",function(){pressed=f
 el("custom").addEventListener("input",function(){var k=el("customBox").dataset.kind;if(k)typed[k+"."+cur()]=this.value;pressed=false;calc()});
 el("tamt").addEventListener("input",function(){el("amt").value=this.value;pressed=false;badAmt(false);if(st.mode!="coin")calc();else renderTrip()});
 BUY_IDS.forEach(function(id){el(id).addEventListener("input",function(){saveBuy();renderBuy()});el(id).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}})});
-BUD_IDS.forEach(function(id){el(id).addEventListener("input",function(){saveBud();renderBudget()});el(id).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}})});
+BUD_IDS.forEach(function(id){el(id).addEventListener("input",function(){budUsed=true;saveBud();renderBudget()});el(id).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}})});
 el("bself").addEventListener("change",function(){buy.self=this.checked;saveBuy();renderBuy()});
 el("tamt").addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();this.blur()}});
 // 칸에 들어올 때 한 번 옛 숫자를 통째로 선택 — 50 을 치면 10050 이 아니라 50 [KIL 1225]. 이미 들어와 있을 때 다시 누르면 보통처럼 커서만

@@ -1,4 +1,26 @@
 [
+{
+ "v": "1.7.4",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Depois do orçamento da viagem não havia próximo passo",
+    "es": "Después del presupuesto del viaje no había un siguiente paso",
+    "en": "After the trip budget there was no next step",
+    "ko": "여행 예산을 셈한 뒤 이어서 할 일을 찾기 어려웠어요",
+    "zh": "算完旅行预算后没有下一步"
+   },
+   "f": {
+    "pt": "Aparece uma linha para montar a lista da viagem no Prioriza (dá para fechar)",
+    "es": "Aparece una línea para armar la lista del viaje en Prioriza (se puede cerrar)",
+    "en": "A line now links to a trip checklist in Prioriza (you can close it)",
+    "ko": "바로 아래 한 줄로 Prioriza 에서 여행 준비 목록을 만들 수 있어요 (닫을 수 있음)",
+    "zh": "下方一行可到 Prioriza 列出行清单（可关闭）"
+   }
+  }
+ ]
+},
  {
   "v": "1.7.3",
   "urgent": false,
