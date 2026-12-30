@@ -199,6 +199,22 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 #gOut .tot{white-space:nowrap;font-size:clamp(26px,9vw,42px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
 #gOut .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-top:1px solid rgba(255,255,255,.18)}#gOut .ln b{white-space:nowrap}#gOut .ln small{display:block;font-size:11.5px;color:rgba(255,255,255,.75)}
 @media (max-width:340px){.board{padding:12px 10px 10px}.board .go button{padding:0 10px}.step button{width:32px}.step input{width:50px}.crow .df b{font-size:17px}}
+/* 1230 큰글씨: 글자를 크게 한 폰 — 돈 숫자는 다 보이게, 좁으면 줄을 나눔(fitBig) */
+.step{height:auto;min-height:44px}.step input{width:3.4em}.step button{height:auto;min-height:44px;min-width:36px;width:auto;line-height:1}
+.crow.stack .ch{flex-wrap:wrap}.crow.stack .nm{flex:1 1 60%}.crow.stack .df{flex:1 1 100%;text-align:left}
+#note .acts{flex-wrap:wrap}#note .acts button{min-width:-moz-fit-content;min-width:fit-content;padding:6px 8px}
+.jump button{min-width:-moz-fit-content;min-width:fit-content}
+.world li,.world>div{flex-wrap:wrap}.world em{width:auto;min-width:3em}.world span{min-width:5em}.world b{margin-left:auto}
+.share{flex-wrap:wrap}
+.methods button{word-break:keep-all}
+#bm,#nm{flex-wrap:wrap}#buy #bm button,#note #nm button{flex:1 1 auto;min-width:-moz-fit-content;min-width:fit-content}
+#bway{flex-wrap:wrap}#buy #bway button{flex:1 1 9em}
+.go.stack{flex-wrap:wrap}.go.stack>.inp{flex:1 1 100%}.go.stack>button{flex:1 1 100%;min-height:52px}
+.methods.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bankrow.stack{flex-wrap:wrap}.bankrow.stack>*{flex:1 1 100%}.bankrow.stack .pick small,.bankrow.stack .pick b{white-space:normal}.bankrow.stack .step{justify-content:space-between}
+.rates{grid-template-columns:repeat(auto-fit,minmax(5.4em,1fr))}
+/* 1230 낮은 화면(아이폰 125% 등): 결과가 첫 화면에 보이게 */
+@media (max-height:520px){header{margin:0!important;padding-top:2px!important;padding-bottom:2px!important}.brand{font-size:14px;gap:6px}#mode{margin-top:4px}.board{padding-top:8px}.board label.f{margin-bottom:2px}.board .inp input{padding:4px 0}.board .mid{margin:-4px 0}.board .result{margin:0}.board .result .say{font-size:13px}#dkInstall{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -459,7 +475,7 @@ var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
 var live=false,down=false,okAt=0;
 // 판 번호 — build_site.py 가 novidades.json 맨 앞 v 를 도장 찍는다(sw.js 의 v 와 같음). 손으로 고치지 않음
-var VER="1.7.5";
+var VER="1.7.6";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -919,6 +935,24 @@ try{useConfig(JSON.parse(ls("cambio.web.config")||"null"))}catch(e){}
 if(navigator.onLine===false)down=true;
 backInputs();renderAll();renderLive();loadRates();loadConfig();loadVet();
 setInterval(loadRates,60000);
+})();
+</script>
+<script>
+/* 1230 큰글씨: 칸보다 긴 것만 손댄다 — 보통 크기 화면은 그대로 */
+(function(){
+  var over=function(e){return e.clientWidth>0&&e.scrollWidth>e.clientWidth+1};
+  var shrink=function(e){var px=parseFloat(getComputedStyle(e).fontSize),n=0;while(over(e)&&n++<30){px*=.93;e.style.fontSize=px+'px'}};
+  function fitBig(){
+    document.querySelectorAll('.go').forEach(function(g){var i=g.querySelector('input');if(!i)return;i.style.fontSize='';g.classList.remove('stack');if(over(i)){g.classList.add('stack');shrink(i)}});
+    var m=document.getElementById('methods');if(m){m.classList.remove('two');if([].some.call(m.querySelectorAll('button,button span'),over))m.classList.add('two')}
+    document.querySelectorAll('.bankrow').forEach(function(r){r.classList.remove('stack');if([].some.call(r.querySelectorAll('.pick small,.pick b,.step input'),over))r.classList.add('stack')});
+    document.querySelectorAll('.crow').forEach(function(r){r.classList.remove('stack');var n=r.querySelector('.nm');if(n&&n.clientWidth&&(n.clientWidth<parseFloat(getComputedStyle(n).fontSize)*6||[].some.call(r.querySelectorAll('.nm,.nm small'),over)))r.classList.add('stack')});
+    document.querySelectorAll('.total,#bOut .side b,#gOut .tot,.crow .df b,.rate span,#bOut .ln b,#gOut .ln b,#sheet .opt b').forEach(function(e){e.style.fontSize='';if(getComputedStyle(e).display==='inline')e.style.display='inline-block',e.style.maxWidth='100%';shrink(e)});
+  }
+  if(innerHeight<=520){var di=document.getElementById('dkInstall'),cc=document.getElementById('calcCard');if(di&&cc)cc.after(di)}
+  var wait=0,later=function(){if(!wait)wait=requestAnimationFrame(function(){wait=0;fitBig()})};
+  new MutationObserver(later).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open']});
+  addEventListener('resize',later);addEventListener('input',later);addEventListener('load',later);later();
 })();
 </script>
 </body>

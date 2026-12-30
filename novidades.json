@@ -1,48 +1,70 @@
 [
-{
- "v": "1.7.5",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Com letra grande ou tela pequena, o aviso de atualização cobria botões e os nomes apareciam cortados",
-    "es": "Con letra grande o pantalla pequeña, el aviso de actualización tapaba botones y los nombres salían cortados",
-    "en": "With large text or a small screen, the update notice covered buttons and names were cut off",
-    "ko": "글씨를 크게 하거나 화면이 작으면 업데이트 알림이 단추를 덮고 이름이 잘렸어요",
-    "zh": "使用大字体或小屏幕时，更新提示会挡住按钮，名称显示不全"
-   },
-   "f": {
-    "pt": "O aviso agora fica no topo sem cobrir nada, e as abas de baixo mostram o nome inteiro",
-    "es": "El aviso ahora está arriba sin tapar nada, y las pestañas de abajo muestran el nombre entero",
-    "en": "The notice now sits at the top without covering anything, and the bottom tabs show full names",
-    "ko": "알림은 이제 맨 위에 자리를 잡아 아무것도 안 가리고, 아래 탭 이름이 다 보여요",
-    "zh": "提示现在位于顶部、不遮挡内容，底部标签名称完整显示"
+ {
+  "v": "1.7.6",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Com a letra grande do celular, valores e campos ficavam cortados",
+     "es": "Con la letra grande del teléfono, se cortaban valores y campos",
+     "en": "With large phone text, amounts and fields were cut off",
+     "ko": "폰 글씨를 크게 하면 금액과 입력 칸이 잘렸어요",
+     "zh": "手机字体调大后，金额和输入框会被截断"
+    },
+    "f": {
+     "pt": "Agora os números aparecem inteiros e o que não cabe desce para a linha de baixo",
+     "es": "Ahora los números se ven completos y lo que no cabe baja a la línea siguiente",
+     "en": "Numbers now show in full and anything that doesn't fit moves to the next line",
+     "ko": "이제 숫자가 끝까지 보이고, 안 들어가면 다음 줄로 내려가요",
+     "zh": "现在数字完整显示，放不下的内容换到下一行"
+    }
    }
-  }
- ]
-},
-{
- "v": "1.7.4",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Depois do orçamento da viagem não havia próximo passo",
-    "es": "Después del presupuesto del viaje no había un siguiente paso",
-    "en": "After the trip budget there was no next step",
-    "ko": "여행 예산을 셈한 뒤 이어서 할 일을 찾기 어려웠어요",
-    "zh": "算完旅行预算后没有下一步"
-   },
-   "f": {
-    "pt": "Aparece uma linha para montar a lista da viagem no Prioriza (dá para fechar)",
-    "es": "Aparece una línea para armar la lista del viaje en Prioriza (se puede cerrar)",
-    "en": "A line now links to a trip checklist in Prioriza (you can close it)",
-    "ko": "바로 아래 한 줄로 Prioriza 에서 여행 준비 목록을 만들 수 있어요 (닫을 수 있음)",
-    "zh": "下方一行可到 Prioriza 列出行清单（可关闭）"
+  ]
+ },
+ {
+  "v": "1.7.5",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Com letra grande ou tela pequena, o aviso de atualização cobria botões e os nomes apareciam cortados",
+     "es": "Con letra grande o pantalla pequeña, el aviso de actualización tapaba botones y los nombres salían cortados",
+     "en": "With large text or a small screen, the update notice covered buttons and names were cut off",
+     "ko": "글씨를 크게 하거나 화면이 작으면 업데이트 알림이 단추를 덮고 이름이 잘렸어요",
+     "zh": "使用大字体或小屏幕时，更新提示会挡住按钮，名称显示不全"
+    },
+    "f": {
+     "pt": "O aviso agora fica no topo sem cobrir nada, e as abas de baixo mostram o nome inteiro",
+     "es": "El aviso ahora está arriba sin tapar nada, y las pestañas de abajo muestran el nombre entero",
+     "en": "The notice now sits at the top without covering anything, and the bottom tabs show full names",
+     "ko": "알림은 이제 맨 위에 자리를 잡아 아무것도 안 가리고, 아래 탭 이름이 다 보여요",
+     "zh": "提示现在位于顶部、不遮挡内容，底部标签名称完整显示"
+    }
    }
-  }
- ]
-},
+  ]
+ },
+ {
+  "v": "1.7.4",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Depois do orçamento da viagem não havia próximo passo",
+     "es": "Después del presupuesto del viaje no había un siguiente paso",
+     "en": "After the trip budget there was no next step",
+     "ko": "여행 예산을 셈한 뒤 이어서 할 일을 찾기 어려웠어요",
+     "zh": "算完旅行预算后没有下一步"
+    },
+    "f": {
+     "pt": "Aparece uma linha para montar a lista da viagem no Prioriza (dá para fechar)",
+     "es": "Aparece una línea para armar la lista del viaje en Prioriza (se puede cerrar)",
+     "en": "A line now links to a trip checklist in Prioriza (you can close it)",
+     "ko": "바로 아래 한 줄로 Prioriza 에서 여행 준비 목록을 만들 수 있어요 (닫을 수 있음)",
+     "zh": "下方一行可到 Prioriza 列出行清单（可关闭）"
+    }
+   }
+  ]
+ },
  {
   "v": "1.7.3",
   "urgent": false,
