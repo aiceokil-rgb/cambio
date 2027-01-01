@@ -374,7 +374,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
   <button type="button" data-tab="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-t="tabMais"></span></button>
 </nav>
 <div id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="grip"></div><div class="shead"><h3 id="stitle"></h3><button type="button" class="x" id="sclose">✕</button></div><div class="hint" id="shint" style="margin:0 0 8px"></div><div id="slist"></div></div></div>
-<script defer src="/kit/duriup-kit.js?v=1600"></script>
+<script defer src="/kit/duriup-kit.js?v=1740"></script>
 
 <script>
 (function(){
@@ -475,7 +475,7 @@ var rates=null;
 // [1224] live = 이번에 서버에서 받은 시세. 아니면 저장해 둔 것 — down(끊김 확인됨)이면 띠·꼬리표로 알림
 var live=false,down=false,okAt=0;
 // 판 번호 — build_site.py 가 novidades.json 맨 앞 v 를 도장 찍는다(sw.js 의 v 와 같음). 손으로 고치지 않음
-var VER="1.7.6";
+var VER="1.7.7";
 function stampOf(ms){return new Date(ms).toLocaleString(document.documentElement.lang,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function isSaved(){return down&&!live&&!!rates}
 function ts(k){return t(k).replace("{t}",rates&&rates.updatedAt?stampOf(rates.updatedAt):"—")}
@@ -837,6 +837,8 @@ function startKit(){if(!window.DuriupKit)return;kitOn=true;
   tabs:"#tabs",updates:VER.charAt(0)!="_"?{notes:"/novidades.json"}:null,
   installMount:"#dkInstall",icon:"/icons/icon-192.png",appStart:"utm_source=pwa", // 1208 kit 1.4.1+ 설치 띠·더 보기 설치 줄(manifest start_url /?utm_source=pwa)
   nav:{home:"calc",direct:true,tab:tab,overlays:["#sheet"],showTab:showTab},
+  // 1.7.4 [KIL 1231] 크롬이 아닌 브라우저에서 크롬으로 넘길 때, 적어 둔 것이 있으면 "따라가지 않아요"를 함께 보임
+  temDados:function(){return !!(localStorage.getItem("cambio.web.budget")||localStorage.getItem("cambio.web.buy")||localStorage.getItem("cambio.web.note"))},
   stats:true}); // 1130 방문 통계(GA 공용 속성, kit 기본 측정 ID)·?src= 꼬리표 — 처리방침에 GA 장 있음
  DuriupKit.mountMais({mount:"#dkMais",shareUrl:"https://cambio.duriup.com.br/",shareQr:"/icons/qr-site.svg",
   shareText:function(l){return (SHARE[l]||SHARE.pt)+"https://cambio.duriup.com.br/"},shareTitle:"Duriup Câmbio",

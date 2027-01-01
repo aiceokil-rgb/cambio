@@ -1,5 +1,43 @@
 [
  {
+  "v": "1.7.7",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Em alguns navegadores (como o Samsung Internet), o Android bloqueava a instalação",
+     "es": "En algunos navegadores (como Samsung Internet), Android bloqueaba la instalación",
+     "en": "In some browsers (like Samsung Internet), Android blocked the installation",
+     "ko": "삼성 인터넷 같은 일부 브라우저에서는 안드로이드가 설치를 막았어요",
+     "zh": "在部分浏览器（如三星浏览器）里，安卓会阻止安装"
+    },
+    "f": {
+     "pt": "Agora o app abre o Chrome para instalar",
+     "es": "Ahora la app abre Chrome para instalar",
+     "en": "The app now opens Chrome to install",
+     "ko": "이제 크롬을 열어 설치하게 해요",
+     "zh": "现在会打开 Chrome 来安装"
+    }
+   },
+   {
+    "p": {
+     "pt": "Letras pequenas para algumas pessoas",
+     "es": "Letras pequeñas para algunas personas",
+     "en": "Text was small for some people",
+     "ko": "글씨가 작게 느껴지는 분이 있었어요",
+     "zh": "有些人觉得字太小"
+    },
+    "f": {
+     "pt": "Em “Mais” dá para escolher o tamanho da letra",
+     "es": "En “Más” puedes elegir el tamaño de la letra",
+     "en": "You can now choose the text size in “More”",
+     "ko": "“더 보기”에서 글자 크기를 고를 수 있어요",
+     "zh": "现在可以在“更多”里选择字号"
+    }
+   }
+  ]
+ },
+ {
   "v": "1.7.6",
   "urgent": false,
   "items": [
