@@ -34,6 +34,7 @@
  *     1.7.2 [KIL 1231]: 더 보기 아래 표어를 새 표어로 · 탭 칸 안쪽 여백을 빼고 폭을 재서 한글 탭("물어보기")이 안 끊기게.
  *     1.7.4 [KIL 1231 급함]: 크롬이 아닌 안드로이드 브라우저(삼성 인터넷·오페라·엣지·파이어폭스 등)는 설치 창 대신 "크롬에서 열어 설치해요" · 초대 링크용 dk-antes.js 새로.
  *     1.7.5 [KIL 0101]: 처음 온 사람에게 "이번에 바뀐 것" 안 띄움 · 크롬으로 넘길 때 언어(dkl) · 지운 직후 크롬 탭에 "설치 방법"(⋮) · 아이폰 추가 전에 "적어 둔 것은 안 따라가요"
+ *     1.7.6 [KIL 0101 Turno]: dk-antes 로 넘길 때도 언어(dkl) · 아이폰 "아이콘으로 안 따라가요" 줄 끄기 avisoIcone:false
  *     1.7.3 [KIL 1231]: ‹ › 가 더 보기 줄·탭 없는 앱의 단추를 덮지 않게 · init adsExclude:[id] · 글자 크기 물음의 초록 단추는 다른 초록 단추와 같은 글자색(--onAccent, 없으면 흰색).
  *     1.7.0 [KIL 1230, 글자 크게]: 더 보기에 보통·크게·아주 크게(화면 폭을 좁게 알림, DuriupKit.textSize). 폰 글자를 키운 사람에게 한 번 물음.
  *     1.6.0 [KIL 1230, 큰 글씨·큰 화면]: 업데이트 알림은 떠 있지 않고 화면 맨 위에 자리 차지(updates.barMount 로 자리 지정) · ‹ › 는 밑에 누를 것·숫자가 있으면 비킴, 화면에 data-dk-noarrows 가 있거나 DuriupKit.arrows(false) 면 숨김 · 아래 탭·띠는 높이를 고정하지 않음(이름 두 줄, 글씨 상한 탭 1.3배·띠 1.2배) · --dk-tabh·--dk-bottom 은 잰 높이
@@ -242,7 +243,7 @@ function iosGuide(from,k){
   renderInstallBits();return;}
  var gu=guest()?1:0,br=k==='iosbr',v26=k==='ios26'||(k==='ios'&&safariVer()>=26);
  function st(ic,n,b,sm){return '<li><span class="dk-ic'+(ic.length>1?' dk-ic2':'')+'">'+ic.join('')+'</span><div><b>'+n+'. '+esc(ti(b))+'</b><small>'+esc(ti(sm))+'</small></div></li>';}
- var h='<h3>'+esc(ti('gT'))+'</h3><p class="dk-sub">'+esc(ti(gu?'giS':br?'gSb':'gS'))+'</p><p class="dk-sub"><b>'+esc(ti('iO'))+'</b></p><ol class="dk-steps">'+
+ var h='<h3>'+esc(ti('gT'))+'</h3><p class="dk-sub">'+esc(ti(gu?'giS':br?'gSb':'gS'))+'</p>'+(C.avisoIcone===false?'':'<p class="dk-sub"><b>'+esc(ti('iO'))+'</b></p>')+'<ol class="dk-steps">'+
   (gu?st(['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M16.500 7.500l-3 6-6 3 3-6z"/></svg>'],1,'gi0','gi0b'):'')+ // 1.4.18: 홈 화면 앱 안에서 열린 창(앱 안 사파리)의 공유에는 "홈 화면에 추가"가 없음 [아이폰 iOS 15 실측 1225] → 나침반으로 사파리부터
   (br?st([IC_SHARE],1+gu,'b1','b1b'):v26?st([IC_MORE,IC_SHARE],1+gu,'g1','g1b'):st([IC_SHARE],1+gu,'g1o','g1ob'))+
   st([IC_ADD],2+gu,'g2','g2b')+st([IC_OK],3+gu,v26?'g3':'g3o',br?'b3b':'g3b')+'</ol>'+
@@ -446,7 +447,7 @@ function bindMais(m){
   location.href='mailto:'+C.email+'?subject='+encodeURIComponent(tm('mailSubj',{t:tipo,n:nome}))+'&body='+encodeURIComponent(body);};
 }
 function mountMais(opt){
- setTimeout(dklApply,0);
+ setTimeout(dklApply,0);setTimeout(keepLang,50);
  for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))MC[k]=opt[k];
  if(typeof MC.mount==='string')MC.mount=document.querySelector(MC.mount);
  if(!MC._nw){MC._nw=1;var on=MC.onNotify;MC.onNotify=function(){if(on)try{on();}catch(e){}setTimeout(renderMais,1200);};}
@@ -823,6 +824,7 @@ Object.assign(TI.es,{oK:'Lo que ya hiciste en este navegador no pasa a Chrome.',
 Object.assign(TI.en,{oK:'What you already did in this browser does not move to Chrome.',oP:'If it asks what to open with, tap Chrome.',oT:'Open in Chrome to install',oS:'In this browser Android may block the install.',oNT:'No Chrome? Just use it here',oNo:'No need to install: everything works on this page. For an icon, use the browser menu and add the page to the Home screen.'});
 Object.assign(TI.ko,{oK:'이 브라우저에 적어 둔 것은 크롬으로 따라가지 않아요.',oP:'어느 것으로 열지 물으면 Chrome 을 누르세요.',oT:'크롬에서 열어 설치해요',oS:'이 브라우저에서는 안드로이드가 설치를 막을 수 있어요.',oNT:'크롬이 없으면 여기서 그냥 쓰세요',oNo:'설치하지 않아도 이 화면에서 다 돼요. 아이콘이 필요하면: 메뉴 → “현재 페이지 추가” → “홈 화면”.'});
 Object.assign(TI.zh,{oK:'你在此浏览器中已记录的内容不会带到 Chrome。',oP:'如果询问用什么打开，请选 Chrome。',oT:'用 Chrome 打开来安装',oS:'在此浏览器中，Android 可能会阻止安装。',oNT:'没有 Chrome？直接在这里用',oNo:'不安装也能正常使用。想要图标：在浏览器菜单里把本页添加到主屏幕。'});
+function keepLang(){try{if(C.lang)localStorage.setItem('dk_lang',L());}catch(e){}} // 1.7.6: dk-antes.js 가 크롬으로 넘길 때 읽음
 function dklApply(){var m=/[?&]dkl=(pt|es|en|ko|zh)\b/.exec(entrada()),set=C.setLang||MC.lang&&MC.lang.set;if(!m||!set)return; // 1.7.5: 앞 브라우저에서 고른 언어를 이어받음(한 번)
  try{if(sessionStorage.getItem(C.storePrefix+'dkl'))return;sessionStorage.setItem(C.storePrefix+'dkl','1');}catch(e){return;}
  if(L()!==m[1])set(m[1]);}
@@ -1373,8 +1375,45 @@ function nextShow(n,anchor){if(!anchor.isConnected)return;
  if(anchor.nextSibling!==d)anchor.insertAdjacentElement('afterend',d);
  if(fresh)tr('next_show',{to:n.to});}
 try{tsInit();}catch(e){}
+/* ── WhatsApp 열기 (1.7.7) [KIL 0101]: 안드로이드 삼성 인터넷 등은 wa.me 를 앱에 안 넘기고 웹페이지를 열어, WhatsApp Business 만 있는 폰은 "내려받기"로 감.
+ * whatsapp:// 는 두 앱이 다 받으므로 intent 로 부름(OrcaPix web/wa.js 실측). 앱이 자기 wa.js(window.WA)를 실었으면 그쪽에 맡김. PC·아이폰·앱 안 브라우저는 전과 같음 */
+var WT={pt:['Não abriu o WhatsApp','Este celular não tem WhatsApp (nem o Business), ou o navegador bloqueou.','Abrir o WhatsApp','Baixar o WhatsApp','Copiar o texto','Copiado'],
+ es:['No se abrió WhatsApp','Este teléfono no tiene WhatsApp (ni Business), o el navegador lo bloqueó.','Abrir WhatsApp','Descargar WhatsApp','Copiar el texto','Copiado'],
+ en:['WhatsApp did not open','This phone has no WhatsApp (or WhatsApp Business), or the browser blocked it.','Open WhatsApp','Get WhatsApp','Copy the text','Copied'],
+ ko:['WhatsApp 을 못 열었어요','이 폰에 WhatsApp(Business 포함)이 없거나, 브라우저가 막았어요.','WhatsApp 열기','WhatsApp 받기','글 복사','복사했어요'],
+ zh:['无法打开 WhatsApp','这部手机没有 WhatsApp(含 Business),或被浏览器拦截了。','打开 WhatsApp','下载 WhatsApp','复制文字','已复制']};
+var WARE=/^https:\/\/(?:wa\.me\/(\d*)|api\.whatsapp\.com\/send\/?)(?:\?([^#]*))?$/i;
+function waOn(){var u=navigator.userAgent||'';return /Android/i.test(u)&&!/; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|KAKAOTALK|musical_ly|TikTok/.test(u)&&!(window.WA&&window.WA.on);}
+function waParts(url){var m=WARE.exec(String(url||''));if(!m)return null;var q=m[2]||'';
+ var ph=m[1]||(/(?:^|&)phone=(\d+)/.exec(q)||[])[1]||'',tx=(/(?:^|&)text=([^&]*)/.exec(q)||[])[1]||'';return ph||tx?{phone:ph,text:tx}:null;}
+function waIntent(p){var a=[];if(p.phone)a.push('phone='+p.phone);if(p.text)a.push('text='+p.text);return 'intent://send?'+a.join('&')+'#Intent;scheme=whatsapp;end';}
+function waSheet(p,it){var w=WT[L()]||WT.pt,txt='';try{txt=decodeURIComponent(p.text.replace(/\+/g,' '));}catch(e){}
+ css();
+ sheet('<h3>'+esc(w[0])+'</h3><p class="dk-sub">'+esc(w[1])+'</p>'+
+  '<div class="dk-row"><a class="dk-p" data-dk-wago style="flex:1;text-align:center;text-decoration:none" href="'+esc(it)+'">'+esc(w[2])+'</a></div>'+
+  '<div class="dk-row" style="margin-top:6px"><a class="dk-s" style="flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.whatsapp">'+esc(w[3])+'</a>'+
+  (txt?'<button type="button" class="dk-s" style="flex:1" data-dk-wacp>'+esc(w[4])+'</button>':'')+'</div>'+
+  '<div class="dk-row" style="margin-top:6px"><button type="button" class="dk-s" style="flex:1" data-dk-close>'+esc(t('close'))+'</button></div>',
+  function(box){var c=box.querySelector('[data-dk-wacp]');if(c)c.onclick=function(){copyT(txt,function(){c.textContent=w[5];});};});
+ tr('wa_stuck',{});}
+function waOpen(url){var p=waOn()&&waParts(url);if(!p)return false;
+ var it=waIntent(p),left=false,mark=function(){left=true;};
+ window.addEventListener('blur',mark);window.addEventListener('pagehide',mark);document.addEventListener('visibilitychange',mark);
+ location.href=it;
+ setTimeout(function(){window.removeEventListener('blur',mark);window.removeEventListener('pagehide',mark);document.removeEventListener('visibilitychange',mark);
+  if(!left&&document.visibilityState==='visible')waSheet(p,it);},1800);
+ return true;}
+(function(){ // 앱을 고치지 않아도 세 길(링크 누르기·window.open·location.href)이 다 이 길을 씀
+ window.addEventListener('click',function(e){if(e.defaultPrevented||!waOn())return; // 앱·kit 의 누름 처리 뒤(빈 의견 막기 등)
+  var a=e.target.closest&&e.target.closest('a[href]');if(a&&waOpen(a.href))e.preventDefault();});
+ var open0=window.open;
+ window.open=function(u){if(waOn()&&waParts(u)){waOpen(String(u));return {closed:false,focus:function(){},close:function(){},location:{}};}return open0.apply(window,arguments);};
+ if(window.navigation&&window.navigation.addEventListener)window.navigation.addEventListener('navigate',function(e){
+  if(!e.cancelable||!waOn())return;var u=e.destination&&e.destination.url;if(!waParts(u))return;e.preventDefault();setTimeout(function(){waOpen(u);},0);});
+})();
 window.DuriupKit={next:next,textSize:function(v){if(v===0||v===1||v===2)tsSet(v,'app');return tsGet();},
- version:'1.7.5',
+ version:'1.7.7',
+ openWa:function(u){if(!waOpen(u))location.href=u;},
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
@@ -1387,7 +1426,7 @@ window.DuriupKit={next:next,textSize:function(v){if(v===0||v===1||v===2)tsSet(v,
   if(C.nav!==false)navInit(typeof C.nav==='object'?C.nav:{});
   iosPaint();css();cssInst();loadAds();renderFbButton();appCheck();if(C.updates)upInit();if(!inAppLinks.on){inAppLinks.on=true;inAppLinks();}if(document.body)inkWatch();else document.addEventListener("DOMContentLoaded",inkWatch);if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
   if(/[?&]dknoc=1/.test(entrada())&&envKind()==='other')setTimeout(function(){openInstall('nochrome');},600); // 크롬이 없어 되돌아온 폰
-  setTimeout(dklApply,0);
+  setTimeout(dklApply,0);setTimeout(keepLang,50);
   clearInterval(timer);timer=setInterval(rotate,C.rotateMs);
   document.addEventListener('click',function(e){
    var x=e.target.closest&&e.target.closest('[data-dk-feedback],[data-dk-install],[data-dk-apps]');if(!x)return;
@@ -1401,7 +1440,7 @@ window.DuriupKit={next:next,textSize:function(v){if(v===0||v===1||v===2)tsSet(v,
 layer:function(k,close){for(var i=0;i<OPEN.length;i++)if(OPEN[i].el===k)return;OPEN.push({el:k,close:close});hiUI();},
  layerOff:function(k){for(var i=OPEN.length-1;i>=0;i--)if(OPEN[i].el===k)OPEN.splice(i,1);hiUI();},navReplace:function(t,under){if(!NAV.opt||!NAV.opt.hist)return;NAV.cur=t;if(under&&under!==t){ST=[{t:under,y:0},{t:t,y:0}];PI=1;}else if(ST[PI])ST[PI].t=t;hiUI();},
  arrows:function(w){if(w===false||w===true){NAV.off=!w;dockSync();return;}NAV.opt.arrows=w;hiUI();headFit();},back:function(){return hiBack('btn');},forward:hiFwd,navState:function(){return {st:ST.map(function(x){return x.t;}),i:PI,open:OPEN.length,cw:!!HW,ask:HX,g:HG};},
- relang:function(){if(NAV.opt.hist)hiUI();renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}dockSync();upBar();},
+ relang:function(){keepLang();if(NAV.opt.hist)hiUI();renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}dockSync();upBar();},
  mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,src:src,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
  isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,openLang:openLang,howto:openHowto,exit:askExit,mountHead:mountHead,themeSync:themeSync,inkFix:inkFix,hasApp:hasApp,inPlayApp:inPlayApp,strings:T

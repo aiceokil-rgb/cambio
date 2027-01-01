@@ -1,5 +1,27 @@
 [
  {
+  "v": "1.7.9",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "No Samsung Internet, os botões do WhatsApp podiam abrir a página de download",
+     "es": "En Samsung Internet, los botones de WhatsApp podían abrir la página de descarga",
+     "en": "In Samsung Internet, WhatsApp buttons could open the download page",
+     "ko": "삼성 인터넷에서 WhatsApp 단추를 누르면 내려받기 화면이 뜰 수 있었어요",
+     "zh": "在三星浏览器中，WhatsApp 按钮可能打开下载页面"
+    },
+    "f": {
+     "pt": "Agora abrem o app do WhatsApp (comum ou Business)",
+     "es": "Ahora abren la app de WhatsApp (normal o Business)",
+     "en": "They now open the WhatsApp app (regular or Business)",
+     "ko": "이제 WhatsApp 앱이 바로 열려요 (일반·Business)",
+     "zh": "现在会直接打开 WhatsApp（普通版或 Business）"
+    }
+   }
+  ]
+ },
+ {
   "v": "1.7.8",
   "urgent": false,
   "items": [
