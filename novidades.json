@@ -1,5 +1,59 @@
 [
  {
+  "v": "1.7.8",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Ao passar para o Chrome, o idioma escolhido se perdia",
+     "es": "Al pasar a Chrome se perdía el idioma elegido",
+     "en": "The chosen language was lost when switching to Chrome",
+     "ko": "크롬으로 넘어가면 고른 언어가 사라졌어요",
+     "zh": "切换到 Chrome 时，所选语言会丢失"
+    },
+    "f": {
+     "pt": "Agora o Chrome abre no mesmo idioma",
+     "es": "Ahora Chrome abre en el mismo idioma",
+     "en": "Chrome now opens in the same language",
+     "ko": "이제 크롬도 같은 언어로 열려요",
+     "zh": "现在 Chrome 会以同一语言打开"
+    }
+   },
+   {
+    "p": {
+     "pt": "Depois de apagar o app, às vezes não havia botão para instalar",
+     "es": "Después de borrar la app, a veces no había botón para instalar",
+     "en": "After removing the app, sometimes there was no install button",
+     "ko": "앱을 지운 뒤에는 설치 단추가 안 보일 때가 있었어요",
+     "zh": "删除应用后，有时没有安装按钮"
+    },
+    "f": {
+     "pt": "Agora aparece “Como instalar”",
+     "es": "Ahora aparece “Cómo instalar”",
+     "en": "“How to install” now appears",
+     "ko": "이제 \"설치 방법\"이 보여요",
+     "zh": "现在会显示“安装方法”"
+    }
+   },
+   {
+    "p": {
+     "pt": "No iPhone, o que você anotou não passa para o ícone",
+     "es": "En iPhone, lo que anotaste no pasa al icono",
+     "en": "On iPhone, what you saved does not carry over to the icon",
+     "ko": "아이폰에서는 적어 둔 것이 홈 화면 아이콘으로 안 따라가요",
+     "zh": "在 iPhone 上，记录的内容不会带到主屏幕图标"
+    },
+    "f": {
+     "pt": "Agora o app avisa antes de adicionar",
+     "es": "Ahora la app lo avisa antes de añadir",
+     "en": "The app now tells you before adding",
+     "ko": "이제 추가하기 전에 알려 드려요",
+     "zh": "现在添加前会提醒你"
+    }
+   }
+  ]
+ },
+ {
   "v": "1.7.7",
   "urgent": false,
   "items": [
