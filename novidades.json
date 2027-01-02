@@ -1,5 +1,43 @@
 [
  {
+  "v": "1.7.10",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "O primeiro toque no aviso de atualização às vezes fechava a janela",
+     "es": "El primer toque en el aviso de actualización a veces cerraba la ventana",
+     "en": "The first tap on the update notice sometimes closed the window",
+     "ko": "업데이트 알림을 처음 누르면 창이 바로 닫힐 때가 있었어요",
+     "zh": "第一次点更新提示时，窗口有时会直接关闭"
+    },
+    "f": {
+     "pt": "Agora a janela fica aberta",
+     "es": "Ahora la ventana queda abierta",
+     "en": "The window now stays open",
+     "ko": "이제 창이 그대로 열려 있어요",
+     "zh": "现在窗口会保持打开"
+    }
+   },
+   {
+    "p": {
+     "pt": "Com o app já instalado, “Instalar agora” mostrava uma explicação confusa",
+     "es": "Con la app ya instalada, “Instalar ahora” mostraba una explicación confusa",
+     "en": "With the app already installed, “Install now” showed a confusing message",
+     "ko": "이미 설치했는데 [지금 설치]를 누르면 알기 어려운 말이 나왔어요",
+     "zh": "应用已安装时，点“立即安装”会显示难懂的说明"
+    },
+    "f": {
+     "pt": "Agora diz que já está instalado e onde abrir",
+     "es": "Ahora dice que ya está instalada y dónde abrirla",
+     "en": "It now says it is installed and where to open it",
+     "ko": "이제 설치돼 있다고 알려 주고 여는 곳을 안내해요",
+     "zh": "现在会提示已安装，并说明从哪里打开"
+    }
+   }
+  ]
+ },
+ {
   "v": "1.7.9",
   "urgent": false,
   "items": [
